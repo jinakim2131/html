@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>폼 연습06</title>
+</head>
+<body>
+<div id="container">
+    <h2>폼과 입력 태그 연습</h2>
+    <fieldset>
+        <legend>다양한 입력 태그</legend>
+        <form action="formPro.html" method="post">
+            <h4>1. 날짜 선택 태그</h4>
+            날짜 선택: <input type="date" name="" id="date01"><br>
+            날짜 선택: <input type="date" name="" id="date02" value="2025-07-20"><br>
+            월 선택: <input type="month"><br>
+            주 선택: <input type="week"><br>
+            <hr>
+            <h4>2. 시간 선택 태그</h4>
+            시간 선택: <input type="time"><br>
+            시간 선택: <input type="time" value="10:15"><br> <!-- 오전 -->
+            시간 선택: <input type="time" value="22:15"><br> <!-- 오후 -->
+            시간 선택: <input type="datetime-local"><br> <!-- 날짜와 시간 / datetime은 유럽시간이라 안나옴 -->
+            <hr>
+            <h4>3. 이미지 선택 태그</h4>
+            <img src="images/pic1.jpg"> <!-- 많이 사용하는 방법 -->
+            <input type="image" src="images/pic1.jpg"> <!-- 거의 사용하지 않는 방법 -->
+            <hr>
+            <h4>4. 파일 선택</h4>
+            첨부파일 선택: <input type="file">
+            <hr>
+            <h4>5. 값의 범위를 지정</h4>
+            <input type="range" value="0" max="10" min="0" step="2">
+            <hr>
+            <h4>6. search와 url</h4>
+            검색: <input type="search"><br> <!-- 입력하면 오른쪽에 x표시가 나타남 -->
+            URL: <input type="url"> <!-- http:// 넣어줘야 이동함 -->
+            <hr>
+            <h4>7. 색상 선택</h4>
+            색상 선택: <input type="color" name="" id="">
+            <hr>
+            <div>
+                <input type="submit" value="전송">
+            </div>
+        </form>
+    </fieldset>
+</div>    
+</body>
+</html>

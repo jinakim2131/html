@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가상 요소 01</title>
+    <style>
+        ul {
+            list-style-type: none;
+        }
+        .new::after {
+            content: "♥NEW♥";
+            padding: 2px 4px;
+            border-radius: 5px;
+            background-color: #f00;
+            color: #fff;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+        .old::before {
+            content: "★";
+            padding: 2px;
+            color: #00f;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+        p {
+            font-size: 1.5em;
+        }
+        p::first-line {
+            color: #00f;
+        }
+        p::first-letter {
+            font-size: 2em;
+            font-weight: bold;
+            background-color: beige;
+        }
+    </style>
+</head>
+<body>
+    <h2>컴퓨터 용품</h2>
+    <ul>
+        <li class="new">모니터</li>
+        <li class="old">키보드</li>
+        <li class="old">마우스</li>
+        <li class="new">노트북</li>
+        <li class="old">프린터</li>
+    </ul>
+    <hr>
+    <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt tenetur, ad non enim provident nobis, dicta officiis nesciunt libero quis repellat ratione, rerum fugiat accusamus magni aliquid consequatur laborum ex.
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Veniam porro molestiae voluptatibus illum inventore a sit. Possimus, nesciunt nam velit inventore magni quas quasi illo. Necessitatibus quisquam inventore asperiores accusantium!
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolorem eveniet quam soluta optio enim tempora aliquid eum quae totam, sunt perferendis dignissimos vel exercitationem odit vitae et numquam, quo modi.
+    </p>
+</body>
+</html>

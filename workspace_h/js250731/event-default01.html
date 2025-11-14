@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>a태그 이벤트</title>
+    <style>
+        #container { width: 500px; margin: 20px auto;}
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let link1 = document.querySelector(".link1");
+            let link2 = document.querySelector(".link2");
+            let chkLink = document.querySelector("#chkLink");
+
+            // Naver - a태그의 클릭 이벤트
+            link1.addEventListener("click", (e) => {
+                // 이벤트의 실행을 막는 메서드 -> a태그의 href 기능을 막음
+                e.preventDefault();
+            });
+
+            // Daum - a태그의 클릭 이벤트
+            let status = false;
+            link2.addEventListener("click", (e) => {
+                // status가 true이면 이벤트를 막지 않고, status가 false이면 이벤트를 막음. (23행 초기값 상관없이 31번을 보셈)
+                if(!status) {
+                    e.preventDefault(); // 이벤트 막기                   
+                }
+            });
+
+            // 체크박스의 change 이벤트
+            chkLink.addEventListener("change", (e) => {
+                status = e.currentTarget.checked; // 체크하면 true, 해제하면 false
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>a태그의 디폴트 이벤트</h2>
+        <p>네이버는 a태그의 하이퍼링크 이벤트를 막아 두었습니다.</p>
+        <a href="http://www.naver.com" class="link1">네이버</a>
+        <br><hr><br>
+        <p>링크 활성화를 체크하면, a태그의 하이퍼링크 기능이 동작합니다.</p>
+        <a href="http://www.daum.net" class="link2">다음</a>
+        <input type="checkbox" name="chkLink" id="chkLink"><label for="chkLink">링크 활성화</label>
+    </div>
+</body>
+</html>

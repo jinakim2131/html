@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM - form 객체</title>
+    <style>
+        #container { width: 500px; margin: 20px auto;}
+        h2 { text-align: center;}
+        fieldset { width: 100%; height: 370px;}
+        legend { color: navy; font-weight: bold; text-align: center;}
+        ul { list-style-type: none;}
+        li {
+            width: 300px; height: 30px;
+            padding: 10px; margin-left: 50px; margin-bottom: 20px;
+            /* border: 1px solid lightgray; */
+        }
+        label { margin-right: 30px;}
+        .btns { text-align: center; margin-top: 20px;}
+        .btns > input { 
+            width: 100px; height: 37px;
+            margin: 0 10px;
+            background-color: #000;
+            color: #fff;
+            border: 2px solid #000;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        table { 
+            width: 300px;
+            border: 1px solid #000;
+            border-collapse: collapse;
+        }
+        tr {
+            height: 30px;
+        }
+        th, td {
+            text-align: center;
+            border: 1px solid #000;
+        }
+        caption { font-weight: bold; font-size: 1.2em; color: #00f;}
+    </style>
+    <script>
+        // ★★★★★
+        // 폼의 입력상자에 대한 유효성 검사
+        document.addEventListener("DOMContentLoaded", () => {
+            // 입력폼 선택
+            let form = document.inputForm; // 1번 - name으로 선택(139행) -> 권장함.
+            // let form = document.forms[0]; // 2번 - 배열로 선택
+            console.log(form);
+
+            // 버튼 선택 -> 클릭 이벤트
+            let btnConfirm = document.querySelector("#btnConfirm");
+            btnConfirm.addEventListener("click", () => {
+                // 이름, 국어, 영어, 수학 유효성 검사
+                // if(form.name.value.length == 0) {
+                if(!form.name.value) {
+                    alert("이름을 입력하시오.");
+                    form.name.focus();
+                    return;
+                }
+                // if(form.kor.value.length == 0) {
+                if(!form.kor.value) {
+                    alert("국어 점수를 입력하시오.");
+                    form.kor.focus();
+                    return;
+                }
+                // if(form.eng.value.length == 0) {
+                if(!form.eng.value) {
+                    alert("영어 점수를 입력하시오.");
+                    form.eng.focus();
+                    return;
+                }
+                // if(form.mat.value.length == 0) {
+                if(!form.mat.value) {
+                    alert("수학 점수를 입력하시오");
+                    form.mat.focus();
+                    return;
+                }
+
+                // 여기 <- 4개의 값을 모두 입력했을 때
+                // 이름, 국어점수, 영어점수, 수학점수, 총점, 평균, 학점 출력
+                // 테이블을 활용하여 출력 (과제)
+                let result = document.querySelector(".result");
+                let name = form.name.value;
+                let kor = Number(form.kor.value);
+                let eng = Number(form.eng.value);
+                let mat = Number(form.mat.value);
+                
+                // 총점, 평균
+                let tot = kor + eng + mat;
+                let avg = tot / 3;
+
+                // 학점
+                let grd = "";
+                switch(parseInt(avg/10)) {
+                case 10: case 9:
+                    grd = "A";
+                    break;
+                case 8:
+                    grd = "B";
+                    break;
+                case 7:
+                    grd = "C";
+                    break;
+                case 6:
+                    grd = "D";
+                    break;
+                default:
+                    grd = "F";
+                    break;
+                }
+                
+                let txt = "";
+                txt = `<table><caption>성적 확인 결과</caption>`;
+                txt += `<tr><th>이름</th><td>${name}</td></tr>`;
+                txt += `<tr><th>국어</th><td>${kor}</td></tr>`;
+                txt += `<tr><th>영어</th><td>${eng}</td></tr>`
+                txt += `<tr><th>수학</th><td>${mat}</td></tr>`;
+                txt += `<tr><th>총점</th><td>${tot}</td></tr>`;
+                txt += `<tr><th>평균</th><td>${avg.toFixed(2)}</td></tr>`;
+                txt += `<tr><th>학점</th><td>${grd}</td></tr>`;
+                txt += `</table>`;
+
+                result.innerHTML = txt;
+
+                // result.innerHTML = `이름: ${name}<br>국어: ${kor}<br>영어: ${eng}<br>수학: ${mat}<br>
+                // 총점: ${tot}<br>평균: ${avg}<br>학점: ${grd}`
+
+                
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>HM 인재교육센터 성적 확인</h2>
+        <form action="testPro.html" method="post" name="inputForm">
+            <fieldset>
+                <legend>성적 확인</legend>
+                <ul>
+                    <li>
+                        <label for="name">이름</label>
+                        <input type="text" name="name" id="name" autofocus>
+                    </li>
+                    <li>
+                        <label for="kor">국어</label>
+                        <input type="text" name="kor" id="kor">
+                    <li>
+                        <label for="eng">영어</label>
+                        <input type="text" name="eng" id="eng">
+                    </li>
+                    <li>
+                        <label for="mat">수학</label>
+                        <input type="text" name="mat" id="mat">
+                    </li>
+                </ul>
+                <div class="btns">
+                    <input type="button" value="성적확인" id="btnConfirm">
+                    <input type="reset" value="취소">
+                </div>
+            </fieldset>
+        </form>
+        <br><hr><br>
+        <p class="result"></p>
+    </div>
+</body>
+</html>

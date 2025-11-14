@@ -1,0 +1,259 @@
+/* 반응형웹 전체 */
+* {
+    margin-top: 0;
+}
+body {
+    background-color: #fff;
+    /* 글꼴은 예쁜 것을 구글 폰트에서 찾아서 적용할 것 */
+    font: 14px "맑은 고딕";
+    background: linear-gradient(to bottom, skyblue, white 50%);
+}
+/* a { text-decoration: none;}
+nav a:link, nav a:visited { color:#fff;}
+nav a:active { color: #ff0;}
+h1 { font-size: 1.8em;}
+h2 { font-size: 1.3em;}
+p { font-size: 1.2em; line-height: 2.5em;}
+.menu-top > li { font-size: 1em; line-height: 2em;} */
+
+/* Mobile : 너비가 579px 이하 */
+@media screen and (max-width: 579px) {
+    #container { 
+        width: 350px;
+        margin: 0 auto;
+    }
+    /* 상단 */
+    header {
+        width: 100%; height: 100px;
+        background: #222;
+        position: relative;
+        background-size: cover;
+    }
+    header h1 {
+        position: absolute;
+        top: 20px; left: 90px;
+        font-size: 2.5em;
+        color: #ff0;
+        text-shadow: 1px 1px 2px #000;
+    }
+    nav {
+        width:100%;
+        margin-left: -18px;
+    }
+    nav .menu-top {
+        list-style-type: none;
+    }
+    .menu-top li {
+        height: 50px;
+        border: 1px solid #222;
+        border-radius: 10px;
+        margin: 10px 0;
+        text-align: center;
+        background-color: #fff;
+    }
+    .menu-top li a {
+        padding: 5px;
+        text-decoration: none;
+        color: #00f;
+        font-size: 1em;
+        line-height: 50px;
+    }
+    .menu-top li a:hover {
+        color: #ff0;
+        text-shadow: 1px 1px 2px #f00;
+        text-decoration: overline;
+    }
+    /* 중단 */
+    article {
+        padding: 10px;
+        border: 1px solid #eee;
+        font-size: 0.95em;
+    }
+    section {
+        text-align: justify;
+    }
+    aside {
+        margin: 10px;
+        text-align: center;
+    }
+    aside img {
+        width: 320px;
+        margin: 5px;
+        opacity: 0.8;
+        border: 1px solid transparent;
+        transition: 0.3s;
+    }
+    aside img:hover {
+        opacity: 1;
+        border: 1px solid #000;
+        box-shadow: 2px 2px 2px lightgray;
+    }
+    footer {
+        clear: both;
+        height: 60px;
+        background-color: #222;
+        color: #fff;
+        text-align: center;
+        font-size: 0.95em;
+        padding-top: 10px;
+    }
+
+}
+/* Tablet: 너비가 580px 이상이고 959px 이하일 때 */
+@media screen and (min-width: 580px) and (max-width: 959px) {
+    #container { 
+        width: 850px;
+        margin: 0 auto;
+        border: 1px solid #ccc;
+    }
+
+/* 상단 */
+    header {
+        width: 100%; height: 180px;
+        background: url("../images/bg.png") no-repeat left top;
+        position: relative;
+        background-size: cover;
+    }
+    header h1 {
+        position: absolute;
+        top: 50px; left: 70px;
+        font-size: 3.5em;
+        color: #ff0;
+        text-shadow: 1px 1px 2px #000;
+    }
+    nav {
+        width:100%; height: 50px;
+        background-color: #060;
+    }
+    nav .menu-top {
+        list-style-type: none;
+    }
+    .menu-top li {
+        display: inline-block;
+    }
+    .menu-top li a {
+        width: 150px;
+        padding: 5px;
+        text-decoration: none;
+        color: #fff;
+        font-size: 1em;
+        line-height: 50px;
+    }
+    .menu-top li a:hover {
+        color: #ff0;
+        text-shadow: 1px 1px 2px #f00;
+        text-decoration: overline;
+    }
+    /* 중단 */
+    article {
+        padding: 10px;
+        border: 1px solid #eee;
+    }
+    section {
+        text-align: justify;
+    }
+    aside {
+        margin: 10px;
+        text-align: center;
+    }
+    aside img {
+        width: 170px;
+        margin: 5px;
+        opacity: 0.8;
+        border: 1px solid transparent;
+        transition: 0.3s;
+    }
+    aside img:hover {
+        opacity: 1;
+        border: 1px solid #000;
+        box-shadow: 2px 2px 2px lightgray;
+    }
+    footer {
+        clear: both;
+        height: 60px;
+        background-color: #222;
+        color: #fff;
+        text-align: center;
+        padding-top: 10px;
+    }
+}
+/* PC: 너비가 960px 이상*/
+@media screen and (min-width: 960px) {
+    #container { 
+        width: 960px;
+        margin: 0 auto;
+        border: 1px solid #ccc;
+    }
+/* 상단 */
+    header {
+        width: 100%; height: 280px;
+        background: url("../images/bg.png") no-repeat left top;
+        position: relative;
+        background-size: cover;
+    }
+    header h1 {
+        position: absolute;
+        top: 80px; left: 80px;
+        font-size: 5em;
+        color: #ff0;
+        text-shadow: 1px 1px 2px #000;
+    }
+    nav {
+        width:100%; height: 60px;
+        background-color: #060;
+    }
+    nav .menu-top {
+        list-style-type: none;
+    }
+    .menu-top li {
+        display: inline-block;
+    }
+    .menu-top li a {
+        width: 150px;
+        padding: 5px;
+        text-decoration: none;
+        color: #fff;
+        font-size: 1.2em;
+        line-height: 55px;
+    }
+    .menu-top li a:hover {
+        color: #ff0;
+        text-shadow: 1px 1px 2px #f00;
+        text-decoration: overline;
+    }
+    /* 중단 */
+    article {
+        float: left;
+        width: 70%;
+        padding: 10px;
+        border: 1px solid #eee;
+    }
+    section {
+        text-align: justify;
+    }
+    aside {
+        float: right;
+        width: 20%;
+        margin: 10px 40px 10px 0;
+        /* border: 1px solid #eee; */
+    }
+    aside img {
+        margin: 5px 0;
+        opacity: 0.8;
+        border: 1px solid transparent;
+        transition: 0.3s;
+    }
+    aside img:hover {
+        opacity: 1;
+        border: 1px solid #000;
+        box-shadow: 2px 2px 2px lightgray;
+    }
+    footer {
+        clear: both;
+        height: 60px;
+        background-color: #222;
+        color: #fff;
+        text-align: center;
+        padding-top: 10px;
+    }
+}

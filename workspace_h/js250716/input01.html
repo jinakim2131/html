@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>입력 함수</title>
+</head>
+<body>
+    <script>
+        // 입력함수 1번
+        /*
+        let name = prompt("당신의 이름을 입력하시오.");
+        console.log(name);
+        document.write("<h1>" + name + "</h1>");
+        */
+
+        // let kor = Number(prompt("국어 점수를 입력하시오.", 95)); 95는 프롬프트 입력창에 미리 넣어두는 값
+        // 문제1) 국어, 영어, 수학 점수를 입력하여 총점과 평균을 출력하시오.
+        // 평균은 소수점 이하 둘째자리까지 반올림하여 출력하시오.
+        // 국어: 95 
+        // 영어: 95
+        // 수학: 94
+        // 총점: 284
+        // 평균: 94.67
+        // 지나 풀이 + tot, avg 정의 및 소수점 이하 둘째자리 반올림 추가
+
+        /*
+        let kor = Number(prompt("국어 점수를 입력하시오."));
+        let eng = Number(prompt("영어 점수를 입력하시오."));
+        let mat = Number(prompt("수학 점수를 입력하시오."));
+
+        let tot = kor + eng + mat;
+        let avg = tot / 3;
+
+        console.log("국어: " + kor);
+        console.log("영어: " + eng);
+        console.log("수학: " + mat);
+        console.log("총점: " + (kor + eng + mat));
+        console.log("평균: " + ((kor + eng + mat)/3));
+        console.log("총점: " + tot);
+        console.log("평균: " + avg.toFixed(2)); // 평균: 94.67 -> avg.toFixed(2) 소수점둘째짜리까지 표시
+
+
+       90점 짜리 풀이
+        let kor = Number(prompt("국어 점수를 입력하시오."));
+        let eng = Number(prompt("영어 점수를 입력하시오."));
+        let mat = Number(prompt("수학 점수를 입력하시오."));
+
+        let tot = Number(kor) + Number(eng) + Number(mat);
+        let avg = tot / 3
+
+        console.log("국어: " + kor);
+        console.log("영어: " + eng);
+        console.log("수학: " + mat);
+        console.log("총점: " + Number(kor) + Number(eng) + Number(mat)); // 총점: 959594
+        console.log("총점: " + (Number(kor) + Number(eng) + Number(mat))); // 총점: 284 -> 괄호()로 우선순위로 처리
+        console.log(Number(kor) + Number(eng) + Number(mat)); // 284
+        console.log("총점: " + tot); // 총점: 284
+        console.log("평균: " + avg); // 평균: 94.66666666666667
+        console.log(typeof(avg)); // number
+        */
+
+        // 문제2) 반지름을 입력하여 원의 둘레와 원의 면적을 구하시오.
+        // 원주율은 3.141592을 사용하고, 상수로 선언하시오.
+        // 원의 둘레와 면적은 소수점 6자리까지 반올림하여 표시하시오.
+        // 반지름(radius), 면적(area), 둘레(perimeter), 원주율(pi)
+        // 원의 면적: 원주율 * 반지름 * 반지름
+        // 원의 둘레: 2 * 원주율 * 반지름
+        
+        let radius = Number(prompt("원의 반지름을 입력하시오."));
+        const PI = 3.141592;
+        
+        let area = PI * radius * radius;
+        let perimeter = 2 * PI * radius;
+
+        console.log("반지름: " + radius + " cm");
+        console.log("원의 면적: " + area.toFixed(6) + " cm2");
+        console.log("원의 둘레: " + perimeter.toFixed(6) + " cm");
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document 객체 02</title>
+    <style>
+        #container { width: 800px; margin: 20px auto;}
+        h2, p, .btns { text-align: center;}
+        button {
+            width: 100px; height: 35px; margin: 0 20px;
+            border-radius: 5px; cursor: pointer;
+        }
+        #btnNote1 {
+            background: url("images/m1.PNG") no-repeat left top;
+            background-size: contain; padding-left: 35px;
+        }
+        #btnNote2 {
+            background: url("images/m2.PNG") no-repeat left top;
+            background-size: contain; padding-left: 35px;
+        }
+        #musicBox img { width: 40px; height: 40px; margin: 0 5px; border: 1px solid red;}
+
+    </style>
+    <script>
+        // 문제1) 음표1번 버튼을 클릭하면 음표1번이, 음표2번 버튼을 클릭하면 음표2번이 musicBox 영역에 추가되도록 프로그램을 작성하시오. 
+        document.addEventListener("DOMContentLoaded", () => {
+            let btnNote1 = document.querySelector("#btnNote1");
+            let btnNote2 = document.querySelector("#btnNote2");
+            let musicBox = document.querySelector("#musicBox");
+            
+            // 1번 방법 - 버튼 2개, 함수 2개
+            /*
+            // 음표1번 클릭 이벤트 
+            btnNote1.addEventListener("click", () => {
+                let newTag = document.createElement("img"); // img 태그 생성
+                newTag.src = "images/m1.PNG"; // img 태그에 src 속성 결합
+                musicBox.appendChild(newTag); // div 태그(musicBox 영역)에 img 태그를 자식으로 결합
+            });
+
+            // 음표2번 클릭 이벤트
+            btnNote2.addEventListener("click", () => {
+                let newTag = document.createElement("img"); // img 태그 생성
+                newTag.src = "images/m2.PNG"; // img 태그에 src 속성 결합
+                musicBox.appendChild(newTag); // div 태그(musicBox 영역)에 img 태그를 자식으로 결합
+            });
+            */
+
+            // 2번 방법 - 버튼 2개, 함수 1개
+            // 2-1번 if문(flag)
+            /*
+            let insertNote = (flag) => {
+                let newTag = document.createElement("img");
+                if(flag) {
+                    newTag.src = "images/m1.PNG";
+                } else {
+                    newTag.src = "images/m2.PNG";
+                }
+                musicBox.appendChild(newTag);
+            }
+            */
+            // 2-2번 조건 선택 연산자 - true일 때 ? 뒤에 값, false일 때 : 뒤에 값 출력
+            let insertNote = (flag) => {
+                let newTag = document.createElement("img");
+                newTag.src = flag ? "images/m1.PNG" : "images/m2.PNG";
+                musicBox.appendChild(newTag);
+            }
+
+            // 익명함수 자리에서 함수 호출할 때: () => 함수호출
+            // 화살표 함수 형태로 작성해야하니 유의하기!
+            btnNote1.addEventListener("click", () => insertNote(1)); // 자바스크립트에서는 1 true
+            btnNote2.addEventListener("click", () => insertNote(0)); // 자바스크립트에서는 0 false
+            /*
+            btnNote1.addEventListener("click", () => insertNote(true));
+            btnNote2.addEventListener("click", () => insertNote(false));
+            */
+
+
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>낙원 엔터테인먼트</h2>
+        <p>- 음악은 마음을 움직인다. -</p>
+        <div class="btns">
+            <button id="btnNote1">음표1번</button>
+            <button id="btnNote2">음표2번</button>
+        </div>
+        <br><hr><br>
+        <p>음악처럼 즐거운 인생</p>
+        <div id="musicBox"></div>
+    </div>
+</body>
+</html>

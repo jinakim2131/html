@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>애니메이션 - 회전</title>
+    <style>
+        /* 애니메이션의 회전 위치 */
+        .origin {
+            width: 160px;
+            height: 240px;
+            border: 1px solid #000;
+            margin: 50px;     
+            display: inline-block;    
+        }
+        .rose {
+            transform: rotateZ(10deg);
+        }
+        .top-left {
+            transform-origin: top left;
+        }
+        .top-right {
+            transform-origin: top right;
+        }
+        .bottom-right {
+            transform-origin: bottom right;
+        }
+        .bottom-left {
+            transform-origin: bottom left;
+        }
+        /* center는 기본값 */
+        .center {
+            transform-origin: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="origin">
+        <div class="rose"><img src="images/rose.jpg"></div>
+    </div>
+    <div class="origin">
+        <div class="rose top-left"><img src="images/rose.jpg"></div>
+    </div>
+    <div class="origin">
+        <div class="rose top-right"><img src="images/rose.jpg"></div>
+    </div>
+    <div class="origin">
+        <div class="rose bottom-right"><img src="images/rose.jpg"></div>
+    </div>
+    <div class="origin">
+        <div class="rose bottom-left"><img src="images/rose.jpg"></div>
+    </div>
+    <div class="origin">
+        <div class="rose center"><img src="images/rose.jpg"></div>
+    </div>
+</body>
+</html>

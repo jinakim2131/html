@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>do while 03</title>
+</head>
+<body>
+    <script>
+        // while문과 do~while문의 비교
+        // 1. while문
+        // 조건을 만족하지 않으므로 한 번도 실행되지 않음.
+        
+        console.log("- while문의 결과");
+        let i = 11;
+
+        while (i <= 10) {
+            console.log(i);
+            i++;
+        }
+        console.log("-----");
+
+        // 2. do~while문
+        // 조건을 만족하지 않아도 반드시 한 번은 실행함.
+         
+        console.log("- do~while문의 결과");
+        i = 11;
+
+        do {
+            console.log(i);
+            i++;
+        } while(i <= 10);
+
+    </script>
+</body>
+</html>

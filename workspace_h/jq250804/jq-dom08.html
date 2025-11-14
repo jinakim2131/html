@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery DOM 08</title>
+    <style>
+        /* #team1>li:nth-child(odd) { background-color: skyblue}
+        #team1>li:nth-child(even) { background-color: blue} */
+
+        /* #team1>li:nth-child(1) { background-color: yellow;} */
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        // 2. jQuery DOM에서 선택자를 활용하는 방법 2번
+        // - 요소의 인덱스(0)와 순서(1, CSS 기반)를 기준으로 선택하는 방법
+        $(document).ready(() => {
+            // 1. 첫번째 요소, 마지막 요소 선택 콜론(:)은 가상함수
+            $("#team1>li:first").css("backgroundColor", "orange");
+            $("#team1>li").first().css("backgroundColor", "orange");
+            $("#team1>li:last").css("backgroundColor", "red");
+            $("#team1>li").last().css("backgroundColor", "red");
+
+            // 2. 홀수번째, 짝수번째 요소 선택
+            // - 주의할 점: 0번부터 시작하는 인덱스를 사용함. CSS와는 다름.
+            $("#team1>li:odd").css("backgroundColor", "skyblue"); // == #team1>li:nth-child(even) { background-color: blue}
+            $("#team1>li:even").css("backgroundColor", "lavender"); // == #team1>li:nth-child(odd) { background-color: skyblue}
+
+            // 3. 인덱스를 사용하여 요소 선택
+            // - 0번부터 시작하는 인덱스 사용
+            // eq: equal, 같은 인덱스 번호를 찾음
+            // lt: less than, 작은 인덱스 번호를 찾음
+            // gt: greater than, 큰 인덱스 번호를 찾음
+            // le, ge는 존재하지 않음.
+            $("#team1>li:eq(0)").css("backgroundColor", "lime"); // == #team1>li:nth-child(1)
+            $("#team1>li:eq(2)").css("backgroundColor", "cyan");
+            $("#team1>li:lt(3)").css("backgroundColor", "pink");
+            $("#team1>li:gt(5)").css("backgroundColor", "lavender");
+
+            // 4. 순서를 사용하여 요소 선택
+            // - CSS의 문법을 그대로 적용함.
+            // - 0번은 없고, 1번부터 시작
+            $("#team1>li:nth-child(1)").css("backgroundColor", "yellow");
+            $("#team1>li:nth-child(2)").css("backgroundColor", "skyblue");
+            $("#team1>li:nth-child(2n)").css("backgroundColor", "lime"); // 짝수번째
+            $("#team1>li:nth-child(even)").css("backgroundColor", "lime"); // 짝수번째
+            $("#team1>li:nth-child(2n+1)").css("backgroundColor", "cyan"); // 홀수번째
+            $("#team1>li:nth-child(odd)").css("backgroundColor", "cyan"); // 홀수번째
+
+            // 5. 각 그룹에서 첫번째, 마지막 요소 선택
+            // - CSS의 문법을 그대로 적용함.
+            $("li:first-child").css("backgroundColor", "yellow");
+            $("li:first-of-type").css("backgroundColor", "yellow");
+            $("li:last-child").css("backgroundColor", "pink");
+            $("li:last-of-type").css("backgroundColor", "pink");
+
+            // 6. 각 그룹에서 자식이 하나뿐인 요소를 선택
+            // - CSS의 문법을 그대로 적용함.
+            $("li:only-child").css("backgroundColor", "skyblue");
+
+            // 7. 인덱스를 기준으로 범위를 선택
+            // - 0번부터 시작하는 인덱스 사용
+            // - slice(시작 인덱스, 끝 인덱스): 시작 인덱스부터 끝 인덱스 이전까지의 범위를 선택
+            // - 끝 인덱스는 포함하지 않음.
+            $("#team2>li").slice(1, 5).css("backgroundColor", "orange");
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>jQuery DOM 선택자</h2>
+        <h3>프로 야구 순위</h3>
+        <ul id="team1">
+            <li>한화 이글스</li>
+            <li>LG 트윈스</li>
+            <li>롯데 자이언츠</li>
+            <li>SSG 랜더스</li>
+            <li>KIA 타이거즈</li>
+            <li>KT 위즈</li>
+            <li>NC 다이노스</li>
+            <li>삼성 라이온즈</li>
+            <li>두산 베어즈</li>
+            <li>키움 히어로즈</li>
+        </ul>
+        <hr>
+        <h3>프로 축구 순위</h3>
+        <ul id="team2">
+            <li>전북</li>
+            <li>김천</li>
+            <li>대전</li>
+            <li>서울</li>
+            <li>포항</li>
+            <li>광주</li>
+            <li>울산</li>
+            <li>강원</li>
+            <li>제주</li>
+            <li>수원</li>
+            <li>안양</li>
+            <li>대구</li>
+        </ul>
+        <hr>
+        <h3>남자 농구 순위(1-2위)</h3>
+        <ol id="team3">
+            <li>서울 SK</li>
+            <li>창원 LG</li>
+        </ol>
+        <hr>
+        <h3>여자 농구 순위(1위)</h3>
+        <ol id="team4">
+            <li>우리은행</li>
+        </ol>
+    </div>
+</body>
+</html>

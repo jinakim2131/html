@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>텍스트 속성 03</title>
+    <style>
+        .p1 { text-decoration: underline;}
+        .p2 { text-decoration: overline;}
+        .p3 { text-decoration: line-through}
+        .p4 a { /* p4 안에 a에 효과를 줘야해서 .p4 a로 기재 */
+            text-decoration: none; /* none 밑줄 제거 */
+            color: dimgray;
+        }
+        .p4 a:hover { /* hover는 텍스트에 마우스 올렸을 때 효과 */
+            font-weight: bold;
+            text-decoration: underline;
+            text-shadow: 1px 1px 1px dimgray;
+            color: purple;
+        } 
+    </style>
+</head>
+<body>
+    <h2>텍스트 속성</h2>
+    <p class="p1">HTML5/CSS3</p>
+    <p class="p2">HTML5/CSS3</p>
+    <p class="p3">HTML5/CSS3</p>
+    <p class="p4"><a href="#">HTML5/CSS3</a></p>
+</body>
+</html>

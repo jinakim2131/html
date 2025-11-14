@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mouse 이벤트 01</title>
+    <style>
+        #container { width: 500px; margin: 20px auto;}
+        .img1 { width: 400px;}
+    </style>
+    <script>
+        // 문제) 이미지 마우스를 올렸을 때, 이미지를 변경하고, 마우스를 내리면 원래 이미지로 돌아가도록 하시오.
+        document.addEventListener("DOMContentLoaded", () => {
+            let img1 = document.querySelector(".img1");
+
+            // 마우스 이벤트 - 마우스를 올렸을 때
+            img1.addEventListener ("mouseover", () => {
+                img1.src = "images/cat02.png";
+            });
+            // 마우스 이벤트 - 마우스를 내렸을 때
+            img1.addEventListener ("mouseout", () => {
+                img1.src = "images/cat01.png"
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>마우스 이벤트</h2>
+        <p>이미지 위에 마우스를 올리면 이미지가 바뀌고,<br>
+            내리면 원래 이미지로 돌아갑니다.
+        </p>
+        <img src="images/cat01.png" class="img1">
+    </div>
+</body>
+</html>

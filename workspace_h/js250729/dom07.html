@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM 객체 07</title>
+    <style>
+        #container { width: 900px; margin: 10px auto;}
+        #box1, #box2 {
+            display: flex; justify-content: center; align-items: center;
+            width: 100%; height: 200px; border: 1px solid gray;
+        }
+        img { width: 150px; height: 150px; margin: 10px;}
+        #btns { text-align: center;}
+        #btnImg {
+            width: 200px; height: 50px;
+            background-color: #000; color: #fff;
+            border-radius: 10px; margin-top: 20px;
+            font-weight: bold; font-size: 1.02em;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // 박스 안에 img 선택하는 방법
+            // queryXXX() 메서드의 장점: CSS의 문법을 그대로 적용할 수 있음.
+            let box1 = document.querySelectorAll("#box1>img"); // 강아지 이미지 -> 배열
+            let box2 = document.querySelectorAll("#box2>img"); // 고양이 이미지 -> 배열
+            console.log(box1); // NodeList(5) [img, img, img, img, img]
+            console.log(box2); // NodeList(5) [img, img, img, img, img]
+
+            // 강아지 이미지 불러오기 (웹페이지 로딩할 때)
+            // 1. 기본 for문
+            /*
+            for(let i=0; i<box1.length; i++) {
+                box1[i].src = `images/dog0${i+1}.PNG`;
+            }
+            */
+            // 2. for-in문
+            /*
+            for(let i in box1) {
+                box1[i].src = `images/dog0${Number(i)+1}.PNG`;
+            }
+            */
+            // 3. for-of문
+            /*
+            let idx = 1;
+            for(let i of box1) {
+                i.src = `images/dog0${idx++}.PNG`;
+            }
+            */
+            // 4. forEach() 메서드
+            /*
+            let idx = 1;
+            box1.forEach((v) => {
+                v.src = `images/dog0${idx++}.PNG`;
+            });
+            */
+            // 배열 활용 - 이름에 규칙성이 없을 때
+            // 기본 for문
+            let dogImg = ["dog01.PNG", "dog02.PNG", "dog03.PNG", "dog04.PNG", "dog05.PNG"];
+            /*
+            for(let i=0; i<box1.length; i++) {
+                box1[i].src = "images/" +dogImg[i];
+            }
+            */
+            // 기본 for문
+            box1.forEach((v, i) => {
+                v.src = "images/" + dogImg[i];
+            });
+
+            // 고양이 이미지 불러오기
+            let btnImg = document.getElementById("btnImg");
+            btnImg.addEventListener("click", () => {
+                // 1. 기본 for문
+                /*
+                for(let i=0; i<box2.length; i++) {
+                    box2[i].src = `images/cat0${i+1}.PNG`;
+                }
+                */
+                // 2. for-in문
+                /*
+                for(let i in box2) {
+                    box2[i].src =`images/cat0${Number(i)+1}.PNG`;
+                }
+                */
+                // 3. for-of문
+                /*
+                let idx = 1;
+                for(let i of box2) {
+                    i.src = `images/cat0${idx++}.PNG`;
+                }
+                */
+                // 4. forEach() 메서드
+                let idx = 1;
+                box2.forEach((v) => {
+                    v.src = `images/cat0${idx++}.PNG`;
+                });
+            });
+            /* 쌤풀이
+            let catImg = ["cat01.PNG", "cat02.PNG", "cat03.PNG", "cat04.PNG", "cat05.PNG"];
+            let btnImg = document.querySelector("#btnImg");
+            box2.forEach((v, i) => {
+                v.src = "images/" + catImg[i]});
+            */
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>1. 강아지 이미지 불러오기 (웹페이지 로딩할 때)</h2>
+        <div id="box1">
+            <img>
+            <img>
+            <img>
+            <img>
+            <img>
+        </div>
+        <h2>2. 고양이 이미지 불러오기 (버튼을 클릭할 때)</h2>
+        <div id="box2">
+            <img>
+            <img>
+            <img>
+            <img>
+            <img>
+        </div>
+        <div id="btns">
+            <button id="btnImg">고양이 이미지 불러오기</button>
+        </div>
+    </div>
+</body>
+</html>

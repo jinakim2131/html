@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #container { width:600px; margin: 20px auto;}
+        .img1 { width: 550px;}
+    </style>
+    <script>
+        // context menu: 이미지에서 마우스 오른쪽 버튼을 눌렀을 때 뜨는 메뉴
+        // 문제) 이미지에서 오른쪽 마우스를 눌렀을 때 뜨는 컨텍스트 메뉴가 보이지 않도록 하시오.
+        // 알림창을 통해서 이미지를 저장할 수 없습니다. 라는 메시지를 보여주시오.
+        document.addEventListener("DOMContentLoaded", () => {
+            let img1 = document.querySelector(".img1");
+
+            // 해당 이미지에 대한 context menu 생성 불가
+            img1.addEventListener("contextmenu", (e) => {
+                e.preventDefault();
+                alert("이미지를 저장할 수 없습니다.");
+            });
+            // 웹페이지 전체에 대한 오른쪽 마우스 사용 불가
+            document.addEventListener("contextmenu", (e) => {
+                e.preventDefault();
+                alert("이미지를 저장할 수 없습니다.");
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>img 태그의 디폴트 이벤트</h2>
+        <p>이미지의 context menu를 사용할 수 없습니다.</p>
+        <img src="images/cat01.PNG" class="img1">
+    </div>
+</body>
+</html>

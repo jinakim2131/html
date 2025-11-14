@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>체인지 이벤트 03</title>
+    <style>
+        #container { width: 400px; margin: 20px auto;}
+        h2 { text-align: center;}
+        #timer { 
+            display: flex; justify-content: center; align-items: center; /* 3개 세트로 외워두면 좋음 */
+            width: 400px; height: 200px;
+            border: 1px solid gray; border-radius: 10px;
+            font-size: 100px; margin-bottom: 20px;
+        }
+        #box { text-align: center;}
+    </style>
+    <script>
+        // 타이머 함수 활용
+        // 문제) 체크박스를 체크하면 1초 간격으로 타이머가 동작하고,
+        // 체크박스를 해제하면 타이머가 종료하는 프로그램을 작성하시오.
+        document.addEventListener("DOMContentLoaded", () => {
+            let timer = document.querySelector("#timer");
+            let chkTimer = document.querySelector("#chkTimer"); // 변수
+            let timerId; // 타이머 함수
+            
+            // 체크박스 체인지 이벤트 -> 타이머 시작 및 종료
+            let cnt = 0;
+            chkTimer.addEventListener("change", (e) => {
+                if(e.currentTarget.checked) { // 체크했을 때
+                    timerId = setInterval(() => {
+                        timer.textContent = `${cnt++}초`;
+                    }, 1000); // 1초
+                } else { // 해제했을 때
+                    clearInterval(timerId);
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>타이머</h2>
+        <p>체크박스를 체크하면 타이머가 시작되고, 해제하면 타이머가 종료됩니다.</p>
+        <div id="timer">0초</div>
+        <div id="box">
+            <input type="checkbox" name="chkTimer" id="chkTimer"> <label for="chkTimer">타이머 활성화</label>
+        </div>
+    </div>
+</body>
+</html>

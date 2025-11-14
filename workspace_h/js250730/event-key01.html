@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>key 이벤트 01</title>
+    <style>
+        #container { width: 500px; margin: 20px auto;}
+        h2 { text-align: center;}
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let memo = document.querySelector("#memo");
+            let txt = document.querySelector("#txt");
+
+            // 글자수 세기에는 keyup이 가장 안정적인 방법 - keypress, keydown은 글자수안맞음. keypress는 반응속도가 느림(특히 한글).
+            memo.addEventListener("keyup", () => {
+                txt.textContent = `글자수: ${memo.value.length}`;
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>글자수 세기</h2>
+        <textarea name="memo" id="memo" cols="68" rows="5"></textarea>
+        <br><hr><br>
+        <h3 id="txt"></h3>
+    </div>
+</body>
+</html>

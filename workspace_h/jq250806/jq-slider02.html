@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Slider 활용 02</title>
+    <style>
+        /* slick은 flex 레이아웃에서는 사용 불가 */
+        #container { width: 1600px; margin: auto;}
+        h1 { text-align: center;}
+        #wrapSlider { width: 100%; height: 600px; border: 1px solid gray;}
+        .slider { margin-top: 100px;}
+        .slider img { width: 280px; height: 380px;}
+        /* slick의 버튼 */
+        .slick-prev, .slick-next { width: 20px; height: 20px; background-color: lightgray; border-radius: 5px;}
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+    <script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <link rel="stylesheet" href="css/slick.css">
+    <link rel="stylesheet" href="css/slick-theme.css">
+    <script>
+        $(document).ready(() => {
+            // Slider에 들어가는 이미지 생성
+            let imgList = ["images/img01.jpg", "images/img02.jpg", "images/img03.jpg", "images/img04.jpg", "images/img05.jpg",
+                "images/img06.jpg", "images/img07.jpg", "images/img08.jpg", "images/img09.jpg", "images/img10.jpg",
+                "images/img11.jpg", "images/img12.jpg", "images/img13.jpg", "images/img14.jpg", "images/img15.jpg",
+                "images/img16.jpg", "images/img17.jpg", "images/img18.jpg", "images/img19.jpg", "images/img20.jpg"
+            ];
+
+            $(imgList).each((i, e) => {
+                let newTag = $("<div>").append($("<img>").attr("src", e));
+                $(".slider").append(newTag);
+            });
+            
+            // slick 슬라이더 설정
+            $(".slider").slick({
+                slidesToShow: 5,     // 슬라이드 노출 개수
+                slidesToScroll: 2,   // 슬라이드 이동 개수
+                autoplay: true,      // 자동 화면전환 여부: 기본값은 false
+                dots: true,          // bullet의 유무: 기본값은 false
+                speed: 1000,         // 화면전환 시간: 1초
+                autoPlaySpeed: 2000, // 화면지연 시간: 2초
+                pauseOnHover: true,  // 마우스를 올렸을 때 화면전환 여부: 기본값은 true
+                draggable: true,     // 슬라이드 드래그 여부: 기본값은 true
+                infinite: true,      // 화면전환 무한반복 여부: 기본값은 true
+                centerMode: true,    // 화면 가운데 정렬 여부: 기본값은 false
+                
+                // 추가 옵션
+                vertical: false,    // 화면전환 세로방향 여부: 기본값은 false -> true로 하면 세로로 정렬
+                arrows: true,      // 이전, 다음 버튼 유무: 기본값은 true -> 버튼은 커스터마이징해서 사용함.
+                fade: false,        // 페이드 아웃 효과 여부: 기본값은 false -> 슬라이드가 1장으로 바뀐 후 페이드 아웃 효과 적용
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h1>slickSlider 활용</h1>
+        <div id="wrapSlider">
+            <div class="slider">
+                <!-- 
+                <div><img src="images/img01.jpg"></div>
+                <div><img src="images/img02.jpg"></div>
+                <div><img src="images/img03.jpg"></div>
+                <div><img src="images/img04.jpg"></div>
+                <div><img src="images/img05.jpg"></div>
+                <div><img src="images/img06.jpg"></div>
+                <div><img src="images/img07.jpg"></div>
+                <div><img src="images/img08.jpg"></div>
+                <div><img src="images/img09.jpg"></div>
+                <div><img src="images/img10.jpg"></div>
+                <div><img src="images/img11.jpg"></div>
+                <div><img src="images/img12.jpg"></div>
+                <div><img src="images/img13.jpg"></div>
+                <div><img src="images/img14.jpg"></div>
+                <div><img src="images/img15.jpg"></div>
+                <div><img src="images/img16.jpg"></div>
+                <div><img src="images/img17.jpg"></div>
+                <div><img src="images/img18.jpg"></div>
+                <div><img src="images/img19.jpg"></div>
+                <div><img src="images/img20.jpg"></div>  
+                -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>

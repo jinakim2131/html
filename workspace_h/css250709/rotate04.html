@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>애니메이션 - back-visibility</title>
+    <style>
+    /* 글자를 거꾸로 보이게 하는 방법 */
+    div {
+        width: 200px;
+        height: 200px;
+    }
+    .wrapper {
+        perspective: 300px;
+        border: 1px solid #000;
+        margin: 50px;
+        float: left;
+    }
+    .box {
+        background-color: skyblue;
+        transform: rotateY(135deg);
+    }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="box" id="back1"><h1>BACK</h1></div>
+    </div>
+</body>
+</html>

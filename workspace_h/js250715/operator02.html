@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연산자 02</title>
+</head>
+<body>
+    <h2>연산자 02</h2>
+    <script>
+        // 3. 비교(관계) 연산자 : >, >=, <, <=, ==, !=
+        // === !== -> Javascript에서만 존재
+        let a = 20, b = 10;
+        console.log(a > b); // true
+        console.log(a >= b); // true
+        console.log(a < b); // false
+        console.log(a <= b); // false
+        console.log(a == b); // false
+        console.log(a != b); // true
+        console.log(a === b); // false
+        console.log(a !== b); // true
+        console.log("-----");
+
+        a = 30, b = "30"; 
+        console.log(a);
+        console.log(b);
+        console.log(a + 40); // 70
+        console.log(b + 40); // 3040
+        console.log(typeof(a)); // number 숫자
+        console.log(typeof(b)); // string 문자열
+        console.log(a == b); // true, 값만 비교, 타입은 비교하지 않음, 문자열이어도 들어 있는 데이터가 숫자라면 숫자로 인식
+        console.log(a === b); // false, 값과 타입을 모두 비교
+        console.log(a !== b); // true, ===의 반대값을 가짐
+        console.log("-----");
+
+        // 4. 논리 연산자 : &&, ||, !
+        a = 30, b = 10;
+        console.log(a>20 && b<20); // true
+        console.log(a>20 && b>20); // false
+        console.log(a<20 && b>20); // false
+        console.log(a>20 || b<20); // true
+        console.log(a>20 || b>20); // true
+        console.log(a<20 || b>20); // false
+        console.log(a > 20); // true
+        console.log(!(a > 20)); // false
+        console.log("-----");
+
+        // 5. 조건 선택 연산자 :    ? :
+        a = 30, b= 10;
+        c = a > b ? a : b;
+        console.log(c); // 30
+        c = a < b ? a : b;
+        console.log(c); // 10
+
+        // 6. 복합 대입 연산자
+        a = 5;
+        // a = a + 10;
+        a += 10;
+        console.log(a);
+        
+        b = 30;
+        // b = b - 10;
+        b -= 10;
+        console.log(b);
+
+        c = 10;
+        // c = c * 5;
+        c *= 5;
+        console.log(c);        
+    </script>
+</body>
+</html>

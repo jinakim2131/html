@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery DOM 03</title>
+    <style>
+
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        $(document).ready(() => {
+            // 1. 선택자의 활용
+            // 장점: 모든 선택자에 대해서 동일한 방법으로 간결하게 사용이 가능
+            /*
+            $("p").css("border", "3px solid red"); // 태그
+            $("#gnb").css("border", "3px solid orange"); // id
+            $(".logo").css("border", "3px solid pink"); // class
+            */
+
+            // 장점: CSS문법을 그대로 적용하여 사용할 수 있음.
+            // 2. 자손, 자식을 선택
+            //$("#gnb ul li").css("border", "3px solid green"); // 자손
+            //$("#gnb>ul>li").css("border", "3px solid blue"); // 자식
+            //$("#gnb ul").css("border", "3px solid green"); // 자손
+            //$("#gnb>ul").css("border", "3px solid orange"); // 자식
+
+            // 3. 형제 요소를 선택
+            //$("#visual + .content").css("border", "3px solid pink"); // 인접한 다음 형제 요소
+            //$("#visual ~ .footer").css("border", "3px solid orange"); // 인접한 모든 형제 요소
+
+            // 4. 특정 요소를 선택
+            // div 중에서 클래스 util인 요소
+            //$("div.util").css("border", "3px solid hotpink");
+
+            // 5. 여러 개의 요소 선택
+            $(".left, .right, #banner").css("color", "blue");
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>jQuery의 다양한 선택자 활용 방법</h2>
+        <div class="logo">타이틀</div>
+        <div class="util">회원가입</div>
+        <nav id="gnb">
+            <ul>
+                <li>
+                    메뉴1
+                    <ul>
+                        <li>서브메뉴1</li>
+                        <li>서브메뉴2</li>
+                        <li>서브메뉴3</li>
+                    </ul>
+                </li>
+                <li>
+                    메뉴2
+                    <ul>
+                        <li>서브메뉴4</li>
+                        <li>서브메뉴5</li>
+                        <li>서브메뉴6</li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <div id="visual">
+            <p>비주얼</p>
+        </div>
+        <div class="content">
+            <div class="left">왼쪽</div>
+            <div class="right">
+                <div class="util">오른쪽</div>
+                <footer id="footer">푸터</footer>
+            </div>
+        </div>
+        <footer class="footer">푸터</footer>
+        <div id="banner">배너</div>
+        <div class="content">내용</div>
+        <footer class="footer">푸터</footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>배열 06</title>
+</head>
+<body>
+    <script>
+        // 문제1) 학생들의 성적이 들어있는 scores 배열을 활용하여, 
+        // 총점, 평균, 최고점수와 최저점수를 계산하시오.
+        // 평균은 소수점 2째자리까지 반올림하시오.
+        // 3가지의 for문을 사용하시오.
+        // 주석처리하고 사용할 것.
+
+        let scores = [87, 65, 74, 92, 68, 62, 95, 94, 57, 67, 83, 77]; // 12개
+        let tot = 0, avg = 0.0;
+        let maxScore = minScore = scores[0];
+
+        // 1. 기본 for문
+        for(let i=0; i<scores.length; i++) {
+            tot += scores[i];
+        }
+      
+        avg = tot / scores.length;
+            console.log(`총점: ${tot}`);
+            console.log(`평균: ${avg.toFixed(2)}`);
+
+        for(let i=1; i<scores.length; i++) {
+            if(scores[i] > maxScore) {
+                maxScore = scores[i];
+            }
+            if(scores[i] < minScore) {
+                minScore = scores[i];
+            }
+        }
+        console.log(`최고점수: ${maxScore}, 최소점수: ${minScore}`);
+
+
+        // 2. for-in문
+        tot = 0, avg = 0.0;
+        maxScore = minScore = scores[0];
+
+        for(let i in scores) {
+            tot += scores[i];
+        }
+
+        avg = tot / scores.length;
+            console.log(`총점: ${tot}`);
+            console.log(`평균: ${avg.toFixed(2)}`);
+
+        for(let i in scores) {
+            if(scores[i] > maxScore) {
+                maxScore = scores[i];
+            }
+            if(scores[i] < minScore) {
+                minScore = scores[i];
+            }
+        }
+        console.log(`최고점수: ${maxScore}, 최소점수: ${minScore}`);
+
+        // 3. for-of문
+        tot = 0, avg = 0.0;
+        maxScore = minScore = scores[0];
+        for(let i of scores) {
+            tot += i;
+        }
+
+        avg = tot / scores.length;
+            console.log(`총점: ${tot}`);
+            console.log(`평균: ${avg.toFixed(2)}`);
+
+        for(let i of scores) {
+            if(i > maxScore) {
+                maxScore = i;
+            }
+            if(i < minScore) {
+                minScore = i;
+            }
+        }
+        console.log(`최고점수: ${maxScore}, 최소점수: ${minScore}`);
+    </script>
+</body>
+</html>

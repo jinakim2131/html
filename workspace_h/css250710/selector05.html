@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>선택자 활용 05</title>
+    <style>
+        ul {
+            list-style-type: none;
+        }
+        ul > li {
+            display: inline-block;
+            margin: 5px;
+        }
+        ul > li > a {
+            color: hotpink;
+            text-decoration: none;
+            padding: 5px 15px;
+        }
+        /* flat인 것만 적용됨. */
+        ul > li > a[class="flat"] {
+            border: 1px solid purple;
+            border-radius: 5px;
+        }
+        /* button이 포함된 모든 것에 적용됨. */
+        ul > li > a[class~="button"] {
+            background-color: purple;
+            color: #fff;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <ul>
+            <li><a href="#" class="flat">메뉴1</a></li>
+            <li><a href="#" class="flat">메뉴2</a></li>
+            <li><a href="#" class="button">메뉴3</a></li>
+            <li><a href="#" class="flat button">메뉴4</a></li>
+        </ul>
+    </div>
+</body>
+</html>

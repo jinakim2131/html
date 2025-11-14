@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Tree Method</title>
+    <style>
+        #container { width: 500px; margin: 20px auto;}
+    </style>
+    <script>
+        // DOM Tree를 순회하는 방법 -> Javascript
+        // - 모든 태그 사이의 enter를 없애야만 사용 가능한 방법이 됨. -> 사용하기 어려움
+        // - 이러한 문제점을 해결하기 위한 라이브러리 -> jQuery
+        document.addEventListener("DOMContentLoaded", () => {
+            let current = document.querySelector("#current"); // 기준
+
+            // 현재 위치 노드(ol)
+            document.querySelector("#btn1").addEventListener("click", () => {
+                current.style.border = "1px solid red";
+                document.querySelector("#s1").textContent = "빨간색 박스";
+            });
+
+            // 직전 형제(previousSibling) 노드(h3)
+            document.querySelector("#btn2").addEventListener("click", () => {
+                document.querySelector("#s2").textContent = current.previousSibling.textContent;
+                console.log(current.previousSibling); // 엔터때문에 #text로 나옴, 엔터없애면 <h3>DOM Tree 활용</h3>로 잘나옴.
+            });
+
+            // 직후 형제(nextSibling) 노드(p)
+            document.querySelector("#btn3").addEventListener("click", () => {
+                document.querySelector("#s3").textContent = current.nextSibling.textContent;
+                console.log(current.nextSibling); // 엔터때문에 #text로 나옴, 엔터없애면 <p>DOM Tree 메서드</p>로 잘나옴.
+            });
+
+            // 첫번째자식 노드(li[0])
+            document.querySelector("#btn4").addEventListener("click", () => {
+                // 방법 1
+                // document.querySelector("#s4").textContent = current.childNodes[0].textContent;
+                // console.log(current.childNodes[0]); // 엔터때문에 #text로 나옴, 엔터없애면 <li>HTML5</li>로 잘나옴.
+                
+                // 방법2
+                document.querySelector("#s4").textContent = current.firstChild.textContent;
+                console.log(current.firstChild);
+            });
+
+            // 두번째자식 노드(li[1])
+            document.querySelector("#btn5").addEventListener("click", () => {
+                document.querySelector("#s5").textContent = current.childNodes[1].textContent;
+                console.log(current.childNodes[1]); // 엔터때문에 #text로 나옴, 엔터없애면 <li>CSS3</li>로 잘나옴.
+            });
+
+            // 마지막 자식 노드(li[7])
+            document.querySelector("#btn6").addEventListener("click", () => {
+                // 항상 옳은 방법은 아님 -> 권장하지 않는 방법
+                // document.querySelector("#s6").textContent = current.childNodes[7].textContent;
+                // console.log(current.childNodes[7]); // 엔터때문에 #text로 나옴, 엔터없애면 <li>SpringBoot</li>로 잘나옴.
+
+                // 항상 마지막 노드를 선택하는 방법 -> 권장하는 방법
+                document.querySelector("#s6").textContent = current.lastChild.textContent;
+                console.log(current.lastChild);
+            });
+
+            // 자식 노드 개수
+            document.querySelector("#btn7").addEventListener("click", () => {
+                document.querySelector("#s7").textContent = current.childNodes.length;
+                console.log(current.childNodes.length); // 8
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>DOM 객체</h2>
+        <h3>DOM Tree 활용</h3><ol id="current"><li>HTML5</li><li>CSS3</li><li>Javascript</li><li>jQuery</li><li>Java</li><li>Oracle</li><li>React</li><li>SpringBoot</li></ol><p>DOM Tree 메서드</p>
+        <hr>
+        <div id="btns">
+            <button id="btn1">현재 위치 노드</button> <span id="s1"></span><br>
+            <button id="btn2">직전 형제 노드</button> <span id="s2"></span><br>
+            <button id="btn3">직후 형제 노드</button> <span id="s3"></span><br>
+            <button id="btn4">첫번째 자식 노드</button> <span id="s4"></span><br>
+            <button id="btn5">두번째 자식 노드</button> <span id="s5"></span><br>
+            <button id="btn6">마지막 자식 노드</button> <span id="s6"></span><br>
+            <button id="btn7">자식 노드 개수</button> <span id="s7"></span><br>
+        </div>
+    </div>
+</body>
+</html>

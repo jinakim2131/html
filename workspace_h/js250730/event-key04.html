@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>key 이벤트 04</title>
+    <style>
+        #container { width: 500px; margin: 20px auto;}
+        #email { width: 250px;}
+    </style>
+    <script>
+        // 문제) 입력상자에 입력한 이메일이 이메일 형식이 맞는지를 아이디가 txt인 영역에 출력하시오.
+        // 이메일 형식 기준: @가 존재, @앞의 아이디는 최소 3글자 이상, @ 뒤의 .앞에는 최소 3글자 이상 ->19~21행
+        // 문자열 메서드 활용
+        document.addEventListener("DOMContentLoaded", () => {
+            let email = document.querySelector("#email");
+            let txt = document.querySelector("#txt");
+
+            let isEmail = (val) => {
+                return val.indexOf("@") > 2 && val.split("@")[1].indexOf(".") > 2;
+            }
+
+            email.addEventListener("keyup", (e) => {
+                const val = e.currentTarget.value;
+
+                if(isEmail(val)) {
+                    txt.textContent = "이메일 형식이 맞습니다.";
+                    txt.style.color = "blue";
+                } else {
+                    txt.textContent = "이메일 형식이 아닙니다.";
+                    txt.style.color = "red";
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>이메일 형식</h2>
+        <label for="email">이메일 입력: </label><input type="email" name="email" id="email">
+        <p id="txt"></p>
+    </div>
+</body>
+</html>

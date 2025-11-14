@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document 객체 03</title>
+    <style>
+        #container { width: 600px; margin: 20px auto;}
+        h2, p, .desc { text-align: center;}
+        #tripList1, #tripList2 { padding: 20px;}
+        /* #tripList1 > div { 
+            background: url("images/flag02.png") no-repeat center left;
+            padding-left: 20px;
+        }
+        #tripList2 > div { 
+            background: url("images/flag01.png") no-repeat center left;
+            padding-left: 20px;
+        } */
+        .t1 {
+            background: url("images/flag02.png") no-repeat center left;
+            padding-left: 32px; margin-left: 10px;
+        }
+        .t2 {
+            background: url("images/flag01.png") no-repeat center left;
+            padding-left: 32px; margin-left: 10px;
+        }
+    </style>
+    <script>
+        // [부모에 대한 자식 태그를 추가]
+        // 문제) 입력상자에 여행지를 입력하고, 국내 여행지 추가 버튼을 클릭했을 때는 국내 여행지의 자식으로 추가하고,
+        // 해외 여행지 추가 버튼을 클릭했을 때는 해외 여행지의 자식으로 추가하시오.
+        // - 입력 상자에 대한 유효성 검사를 확인 하시오.
+        // - 입력 후 입력상자를 비우고, 포커스를 넣어주시오.
+        // 국내여행지는 왼쪽에 태극기 아이콘, 해외여행지는 깃발 아이콘이 왼쪽에 나타나도록 처리하시오. (CSS)
+
+        document.addEventListener("DOMContentLoaded", () => {
+            let trip = document.querySelector("#trip");
+            let btnTrip1 = document.querySelector("#btnTrip1");
+            let btnTrip2 = document.querySelector("#btnTrip2");
+            let tripList1 = document.querySelector("#tripList1");
+            let tripList2 = document.querySelector("#tripList2");
+            
+            // 1번 방법 - 함수 2개
+            /*
+            // 국내 여행지 추가 버튼 이벤트
+            btnTrip1.addEventListener("click", () => {
+
+                // 전처리 - 유효성 검사
+                if(!trip.value) {
+                    alert("추천 여행지를 입력하시오.");
+                    trip.focus();
+                    return;
+                }
+
+                // 본처리 
+                let newTag = document.createElement("div"); // div 태그 생성
+                let newTxt = document.createTextNode(trip.value); // 입력값 txt 생성
+                newTag.appendChild(newTxt); // div에 txt 결합
+                newTag.setAttribute("class", "t1"); // div에 t1 클래스 결합
+                tripList1.appendChild(newTag); // tripList1 영역에 div 결합
+
+                // 후처리
+                trip.value = "";
+                trip.focus();
+            });
+            
+            // 해외 여행지 추가 버튼 이벤트
+            btnTrip2.addEventListener("click", () => {
+
+                // 전처리 - 유효성 검사
+                if(!trip.value) {
+                    alert("추천 여행지를 입력하시오.");
+                    trip.focus();
+                    return;
+                }
+
+                // 본처리
+                let newTag = document.createElement("div"); // div 태그 생성
+                let newTxt = document.createTextNode(trip.value); // 입력값 txt 생성
+                newTag.appendChild(newTxt); // div에 txt 결합
+                newTag.setAttribute("class", "t2"); // div에 t2 클래스 결합
+                tripList2.appendChild(newTag); // tripList2 영역에 div 결합
+
+                // 후처리
+                trip.value = "";
+                trip.focus();             
+            });
+            */
+            // 2번 방법 - 함수 1개: if문(flag)
+            let insertTrip = (flag) => {
+
+                // 전처리 - 유효성 검사
+                if(!trip.value) {
+                    alert("추천 여행지를 입력하시오.");
+                    trip.focus();
+                    return;
+                }
+
+                // 본처리 
+                let newTag = document.createElement("div"); // div 태그 생성
+                let newTxt = document.createTextNode(trip.value); // 입력값 txt 생성
+                newTag.appendChild(newTxt); // div에 txt 부착
+                // 4단계: 부모 태그에 새로운 태그 부착
+                if(flag) {
+                    newTag.setAttribute("class", "t1"); // div 태그에 t1 클래스 부착
+                    tripList1.appendChild(newTag); // true
+                } else {
+                    newTag.setAttribute("class", "t2"); // div 태그에 t2 클래스 부착
+                    tripList2.appendChild(newTag); // false
+                }
+
+                // 후처리
+                trip.value = "";
+                trip.focus();                
+            }
+            btnTrip1.addEventListener("click", () => insertTrip(1)); // true일 때 호출
+            btnTrip2.addEventListener("click", () => insertTrip(0)); // false일 때 호출
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>낭만 투어</h2>
+        <p>- 꿈은 크게 꾸어라, 그러면 깨어져도 조각이 크다 -</p>
+        <div class="desc">
+            추천 여행지: <input type="text" name="trip" id="trip" autofocus>
+            <button id="btnTrip1">국내 여행지 추가</button>
+            <button id="btnTrip2">해외 여행지 추가</button>
+        </div>
+        <br><hr><br>
+        <div id="tripList1">1. 국내 여행지</div>
+        <div id="tripList2">2. 해외 여행지</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연산의 결과값</title>
+</head>
+<body>
+    <script>
+        // 연산자의 결과값과 키워드
+        let a = 10, b = "20", c = 3.14, d = "3.14";
+        let str1 = "Javascript", str2 = "HTML";
+        let isOk1 = true, isOk2 = "false";
+        let x;
+        let y = null;
+
+        // 변수의 데이터 타입 확인
+        console.log(a);
+        console.log(b);
+        console.log(c);
+        console.log(d);
+        console.log(a + c); // 13.14 -> 숫자
+        console.log(a + d); // 103.14 -> 문자열
+        console.log(typeof(a)); // number
+        console.log(typeof(b)); // string
+        console.log(typeof(isOk1)); // boolean -> 논리
+        console.log(typeof(isOk2)); // string
+        console.log(str1 - str2); // NaN (Not a Number): 숫자로 처리할 수 없음.
+        console.log(x); // undefined: 변수에 데이터 초기화되지 않았을 때, 데이터의 타입이 결정되지 않았을 때
+        console.log(y); //null: 변수의 값이 초기화되지 않았음을 확실하게 알려줄 때 사용
+
+
+    </script>
+</body>
+</html>

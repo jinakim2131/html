@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM 객체 - for문</title>
+    <style>
+
+    </style>
+    <script>
+        // 태그 선택자, 클래스 선택자를 사용하는 방법 2번 - queryXXX() 메서드 사용
+        // 문제1) h1 태그에는 "Web Programming" 텍스트를 추가하고, 글자색은 white, 배경색은 black,
+        // 패딩은 10px로 설정하시오.
+        // acc 클래스에는 "Javascript" 텍스트를 추가하고, 글자색은 yellow, 배경색은 skyblue, 패딩은 5px로 설정하시오.
+        // 모든 선택자는 queryXXX() 메서드를 사용하시오.
+        // 4가지 for문을 사용하여 해결하시오.
+        document.addEventListener("DOMContentLoaded", () => {
+            // let box1 = document.getElementById("box1"); // 변수
+            let hTag = document.querySelectorAll("h1"); // 배열 -> 반복문
+            let acc = document.querySelectorAll(".acc"); // 배열 -> 반복문
+            console.log(hTag); // NodeList(5) [h1, h1, h1, h1, h1]
+            console.log(acc); // NodeList(3) [p.acc, p.acc, p.acc]
+
+            // < h1 태그 >
+            // 1번 - 기본 for문 -> 에러가 없고, 잘 실행됨. -> 안정적임.
+            /*
+            for(let i=0; i<hTag.length; i++) {
+                hTag[i].textContent = "Web Programming";
+                hTag[i].style.color = "white";
+                hTag[i].style.backgroundColor = "black";
+                hTag[i].style.padding = "10px";
+            }
+            */
+            // 2번 - for-in문 -> 실행은 되지만, 에러 발생 -> 불안정함.
+            // Uncaught TypeError: Cannot set properties of undefined (setting 'color') at HTMLDocument.<anonymous> 
+            /*
+            for(let i in hTag) {
+                hTag[i].textContent = "Web Programming";
+                hTag[i].style.color = "white";
+                hTag[i].style.backgroundColor = "black";
+                hTag[i].style.padding = "10px";
+            }
+            */
+            // 3번 - for-of문 -> 에러가 없고, 잘 실행됨. -> 안정적임.
+            /*
+            for(let i of hTag) {
+                i.textContent = "Web Programming";
+                i.style.color = "white";
+                i.style.backgroundColor = "black";
+                i.style.padding = "10px";
+            }
+            */
+            // 4번 - forEach() 메서드 -> 에러가 없고, 잘 실행됨. -> 안정적임.
+            // - getXXX() 메서드의 문제점을 해결함.
+            // ★태그나 클래스 일때는 getXXX() 메서드 보다는 queryXXX() 메서드 사용 권장★           
+            hTag.forEach(i => {
+                i.textContent = "Web Programming";
+                i.style.color = "white";
+                i.style.backgroundColor = "black";
+                i.style.padding = "10px";
+            });
+            
+            
+            // ######################################################################
+
+            // < acc 클래스 >
+            // 1번 - 기본 for문 -> 에러가 없고, 잘 실행됨. -> 안정적임.
+            /*
+            for(let i=0; i<acc.length; i++) {
+                acc[i].textContent = "Javascript";
+                acc[i].style.color = "yellow";
+                acc[i].style.backgroundColor = "skyblue";
+                acc[i].style.padding = "5px";
+            }
+            */
+            // 2번 - for-in문 -> 실행은 되지만, 에러 발생 -> 불안정함.
+            // Uncaught TypeError: Cannot set properties of undefined (setting 'color') at HTMLDocument.
+            /*
+            for(let i in acc) {
+                acc[i].textContent = "Javascript";
+                acc[i].style.color = "yellow";
+                acc[i].style.backgroundColor = "skyblue";
+                acc[i].style.padding = "5px";
+            }
+            */
+            // 3번 - for-of문 -> 에러가 없고, 잘 실행됨. -> 안정적임.
+            /*
+            for(let i of acc) {
+                i.textContent = "Javascript";
+                i.style.color = "yellow";
+                i.style.backgroundColor = "skyblue";
+                i.style.padding = "5px";                
+            }
+            */
+            // 4번 - forEach() 메서드 -> 에러가 없고, 잘 실행됨. -> 안정적임.
+            // - getXXX() 메서드의 문제점을 해결함.
+            // ★태그나 클래스 일때는 getXXX() 메서드 보다는 queryXXX() 메서드 사용 권장★          
+            acc.forEach(i => {
+                i.textContent = "Javascript";
+                i.style.color = "yellow";
+                i.style.backgroundColor = "skyblue";
+                i.style.padding = "5px";    
+            });            
+        });
+    </script>
+</head>
+<body>
+    <div id="box1">
+        <h1></h1>
+        <h1></h1>
+        <h1></h1>
+        <h1></h1>
+        <h1></h1>
+    </div>
+    <hr>
+    <div id="box2">
+        <p class="acc"></p>
+        <p>HTML5/CSS3</p>
+        <p class="acc"></p>
+        <p>HTML5/CSS3</p>
+        <p>HTML5/CSS3</p>
+        <p class="acc"></p>
+    </div>
+</body>
+</html>

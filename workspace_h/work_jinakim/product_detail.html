@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대파크림 베이글 상세페이지</title>
+    <link rel="stylesheet" href="./css/product-detail.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Moul&family=Shrikhand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.js"></script> 
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let big_img = document.querySelector(".big_img>img");
+            let small_img = document.querySelectorAll(".small_img>img");
+            let btnDetail = document.querySelector("#btnDetail");
+            let midProductDetail = document.querySelector("#mid-product-detail");
+            midProductDetail.style.display = "none";
+
+            // 이미지에 대한 마우스 이벤트
+            for(let i of small_img) {
+                i.addEventListener("mouseover", (e) => {
+                    big_img.src = e.currentTarget.src;
+                });
+            }
+
+            // 상품상세보기&접기 클릭 이벤트
+            btnDetail.addEventListener("click", () => {
+                if(midProductDetail.style.display == "none") {
+                midProductDetail.style.display = "block";
+                btnDetail.textContent = "▲ 상품 상세 정보표 접기 ▲";
+                } else {
+                midProductDetail.style.display = "none";
+                btnDetail.textContent = "▼ 상품 상세 정보표 보기 ▼";
+                }
+            });
+
+        });
+
+        $(document).ready(() => {
+            let newImg = ["images0/newProduct1.jpg", "images0/newProduct2.jpg", "images0/newProduct3.jfif", "images0/newProduct4.jpg", 
+            "images0/newProduct5.jfif", "images0/newProduct6.jpg", "images0/newProduct7.jpg", "images0/newProduct8.jpg"]
+
+            $(newImg).each((i, e) => {
+                let imageTag = $("<img>").attr("src", e);
+                $(imageTag).css({
+                "width": "380px",
+                "height": "350px",
+                });
+                let newTag = $("<div>").append(imageTag);
+                $("#new-menu-slide").append(newTag);
+            });
+            // newImg 설정
+            $("#new-menu-slide").bxSlider({
+                slideWidth: 380,        // 슬라이드 너비
+                slideHeight: 460,       // 슬라이드 높이
+                maxSlides: 4,           // 최대 노출 개수
+                slideMargin: 20,        // 슬라이드 좌우 마진
+                moveSlides: 1,          // 슬라이드 이동 개수
+                auto: true,             // 자동 화면 전환 여부
+                speed: 1500,            // 화면 이동 시간
+                pause: 4000,            // 화면 전환 시간
+                autoHover: true,        // 마우스를 올렸을 때 화면전환 여부: 기본값은 false
+                randomStart: true,         // 슬라이드 시작 번호 랜덤 여부: 기본값은 false
+            });
+
+            let recommendImg = ["images/product1.jpg", "images/product2.jfif", "images/product3.jfif", "images/product4.jfif", 
+            "images/product5.jfif", "images/product6.jfif", "images/product7.jfif", "images/product8.jfif", 
+            "images/product9.jfif", "images/product10.jfif", "images/product11.jfif", "images/product12.jfif"]
+
+            $(recommendImg).each((i, e) => {
+                let imageTag = $("<img>").attr("src", e);
+                $(imageTag).css({
+                "width": "380px",
+                "height": "350px",
+                });
+                let newTag = $("<div>").append(imageTag);
+                $("#recommend-menu-slide").append(newTag);
+            });
+
+            // recommendImg 설정
+            $("#recommend-menu-slide").bxSlider({
+                slideWidth: 380,        // 슬라이드 너비
+                slideHeight: 460,       // 슬라이드 높이
+                maxSlides: 4,           // 최대 노출 개수
+                slideMargin: 20,        // 슬라이드 좌우 마진
+                moveSlides: 1,          // 슬라이드 이동 개수
+                auto: true,             // 자동 화면 전환 여부
+                speed: 1500,            // 화면 이동 시간
+                pause: 4000,            // 화면 전환 시간
+                pager: false,            // bullet의 유무
+                autoHover: true,        // 마우스를 올렸을 때 화면전환 여부: 기본값은 false
+                randomStart: true,         // 슬라이드 시작 번호 랜덤 여부: 기본값은 false
+            });
+
+
+            let bestImg = ["images/product13.jfif", "images/product14.jfif", "images/product15.jfif", "images/product16.jfif",
+            "images/product17.jfif", "images/product18.jfif", "images/product19.jfif", "images/product20.jfif",
+            "images/product21.jfif", "images/product22.jfif", "images/product23.jfif", "images/product24.jfif"]
+
+            $(bestImg).each((i, e) => {
+                let imageTag = $("<img>").attr("src", e);
+                $(imageTag).css({
+                "width": "380px",
+                "height": "350px",
+                });
+                let newTag = $("<div>").append(imageTag);
+                $("#best-menu-slide").append(newTag);
+            });
+            // bestImg 설정
+            $("#best-menu-slide").bxSlider({
+                slideWidth: 380,        // 슬라이드 너비
+                slideHeight: 460,       // 슬라이드 높이
+                maxSlides: 4,           // 최대 노출 개수
+                slideMargin: 20,        // 슬라이드 좌우 마진
+                moveSlides: 1,          // 슬라이드 이동 개수
+                auto: true,             // 자동 화면 전환 여부
+                speed: 1500,            // 화면 이동 시간
+                pause: 4000,            // 화면 전환 시간
+                pager: false,            // bullet의 유무
+                autoHover: true,        // 마우스를 올렸을 때 화면전환 여부: 기본값은 false
+                randomStart: true,         // 슬라이드 시작 번호 랜덤 여부: 기본값은 false
+            });
+        });
+    </script>
+</head>
+<body>
+<div id="container">
+    <!-- 상단 타이틀 -->
+    <header>
+        <div class="login">
+            <a href="login.html" class="click" target="_blank">로그인</a>
+            <a href="#" id="nonClick">/</a>
+            <a href="join.html" class="click" target="_blank">회원가입</a>
+        </div>
+        <h1><a href="work.html" id="headerTitle">RORO Bakery</a></h1>
+    </header>
+    <!-- 상단 메뉴 & 서브메뉴 -->
+    <nav>
+        <div class="menu">
+            <div class="dropdown">
+                <a href="#">브랜드</a>
+                <div class="brand dropdown-content">
+                    <a href="#">브랜드 이야기</a>
+                    <a href="#">비전 및 경영이념</a>
+                    <a href="#">CEO 인사말</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#">제품안내</a>
+                <div class="product dropdown-content">
+                    <a href="#">이달의 신제품</a>
+                    <a href="#">빵</a>
+                    <a href="#">샌드위치</a>
+                    <a href="#">구움과자</a>
+                    <a href="#">케이크</a>
+                    <a href="#">타르트</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#">선물세트</a>
+                <div class="giftset dropdown-content">
+                    <a href="#">빵 선물세트</a>
+                    <a href="#">구움과자 선물세트</a>
+                    <a href="#">대량주문</a>
+                    <a href="#">DIY 제작문의</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#">커뮤니티</a>
+                <div class="community dropdown-content">
+                    <a href="#">공지사항</a>
+                    <a href="#">구움과자 선물세트</a>
+                    <a href="#">대량주문</a>
+                    <a href="#">DIY제작 문의</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#">기타문의</a>
+                <div class="etc dropdown-content">
+                    <a href="#">매장찾기</a>
+                    <a href="#">카카오 상담하기</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- 중단: 위쪽 -->
+     <div id="mid-header">
+        <h1>대파크림 베이글</h1>
+        <p>향긋한 대파크림치즈의 풍미가 매력적인 베이글 샌드위치</p>
+    </div>
+    <!-- 중단 왼쪽: 이미지 -->
+    <div id="mid-images">
+        <div class="big_img">
+            <img src="images2/product1.jpg">
+        </div>
+        <div class="small_img">
+            <img src="images2/bagel01.jpg">
+            <img src="images2/bagel02.png">
+            <img src="images2/bagel03.jpg">
+            <img src="images2/bagel04.jfif">
+            <img src="images2/bagel05.jfif">
+        </div>
+    </div>
+    <!-- 중단 오른쪽: 이미지 설명 -->
+    <br><br><br><br>
+    <div id="mid-desc">
+        <table id="productTable">
+            <tr>
+                <th>상품명</th>
+                <td>대파크림 베이글</td>
+            </tr>
+            <tr>
+                <th>판매가</th>
+                <td>6,500원</td>
+            </tr>
+            <tr>
+                <th>배송비</th>
+                <td>3,000원 <small>(40,000원 이상 구매시 무료)</small></td>
+            </tr>
+            <tr>
+                <th>내용량</th>
+                <td>250g <small>(대파크림 포함)</small></td>
+            </tr>
+            <tr>
+                <th>포장단위</th>
+                <td>1ea/box</td>
+            </tr>
+            <tr>
+                <th>보관방법</th>
+                <td>수령일 이후 실온 2일 보관(냉동 30일 보관)</td>
+            </tr>
+            <tr>
+                <th>취급요령</th>
+                <td>자연해동(냉장) 후 판매</td>
+            </tr>
+            <tr>
+                <th>유의사항</th>
+                <td>비가열후 섭취하는 냉동식품- 냉장 해동 권유(재냉동 금지)</td>
+            </tr>
+            <tr>
+                <th>알레르기 정보</th>
+                <td>밀, 우유, 대두, 계란 함유</td>
+            </tr>
+        </table>
+        <div class="btns1">
+            <button id="btnCart">장바구니</button>
+            <button id="btnBuy">구매하기</button>
+        </div>
+    </div>
+    <!-- 중단: 신제품 홍보 슬라이드 -->
+    <div id="new-menu">
+        <h2>로로베이커리 신메뉴</h2>
+        <div id="new-menu-slide"></div>
+    </div>
+    <div id="productImagesDescription">
+        <div id="image1">
+            <img src="images2/product1.jpg">
+        </div>
+        <div id="image1Description">
+            <h2>대파크림치즈 베이글</h2>
+            <p>향긋하고 고소한 대파크림치즈 필링으로 속을 채워, 근사한 브런치 카페에 온 듯한 맛을 느낄 수 있어요.<br>
+            전자레인지로 간편하게 조리해 즐겨보세요.</p>
+        </div>
+        <div id="image2Description">
+            <h2>체크 포인트</h2>
+            <ul>
+                <li>안심할 수 있는 HACCP 인증</li>
+                <li>간편한 전자레인지, 에어프라이어 조리</li>
+                <li>개별 포장되어 위생적인 보관과 활용</li>
+                <li>냉동 보관</li>
+            </ul>
+        </div>
+        <div id="image2">
+            <img src="images2/bagel01.jpg">
+        </div>
+        <div id="image3">
+            <img src="images2/bagel05.jfif">
+        </div>
+        <div id="image3Description">
+            <h2>조리 방법</h2>
+            <ul>
+                <li>실온 보관 시 즉시 섭취 가능</li>
+                <li>에어프라이어 / 오븐 조리 가능</li>
+                <li>프라이팬 조리 가능</li>
+                <li>자세한 조리 정보는 아래 상품 상세 정보 확인 요망</li>
+            </ul>
+        </div>
+    </div>
+    <div id="mid-product-detail-content">
+        <div id="productDetailInformationBox">
+            <h2>상품 상세 정보</h2>
+            <ul>
+                <li>원산지: 양평군</li>
+                <li>내용량: 250g <small>(대파크림 포함)</small></li>
+                <li>칼로리: 450kcal</li>
+                <li>유통기한: 제조일기준 30일</li>
+                <li>취급요령: 실온 해동 30분 이상</li>
+                <li>알레르기 정보: 밀, 우유, 대두, 계란 함유</li>
+            </ul>
+        </div>
+        <div id="informationBox">
+            <h3>Information</h3>
+            <p id="info">
+                쫄깃하면서도 폭신한 식감이 매력적인 대파크림 베이글입니다.<br>
+                반죽에 유기농 대파와 치즈를 더해 만들어 은은한 대파향과 치즈의 풍미를 함께 느끼실 수 있습니다.<br>
+                불필요한 재료없이 엄선된 재료로 재료 본연의 맛만을 더해 시간이 더 걸리더라도 자연스러운 방법으로 만듭니다.<br>
+                화려함보다는 재료 본연의 맛을 담아내고자 합니다.
+            </p>
+        </div>
+        <div id="methodBox">
+            <h3>How to take: defrosting method</h3>
+            <h4>1. 실온 보관 시 즉시 섭취 가능</h4>
+            <h4>2. 에어프라이어 / 오븐 조리시</h4>
+            <p> - 약 1시간 해동된 베이글을 160℃에서 10~12분</p>
+            <h4>3. 프라이팬 조리시</h4>
+            <p> - 약 1시간 해동된 베이글을 반으로 갈라 약불에 3~5분</p>
+        </div>
+    </div>
+    <!-- 중단: 회원가입 안내 -->
+    <div id="joinInformation">
+        <h2>회원가입 안내</h2>
+        <ol>
+            <li>사업자 또는 개인 회원가입 진행</li>
+            <li>사업자의 경우 가입승인 필요(영업일 기준 24시간 이내 승인여부 안내)</li>
+            <li>로그인 후 이용 가능</li>
+        </ol>
+    </div>
+    <!-- 중단: 주문 안내 -->
+    <div id="orderInformation">
+        <h2>주문 안내</h2>
+        <img src="images2/orderMethod.png">
+        <ul>
+            <li>선택하신 희망배송일 전날 오후 5시 이전 주문&결제완료 시 희망배송일에 배송됩니다.</li>
+            <li>희망배송일 전날 오후 5시까지 결제가 완료되지 않으면 해당 주문은 자동 취소처리 됩니다.</li>
+            <li>주문수정 및 취소신처은 희망배송일 전날 오후5시까지만 가능합니다. (이후 수정 및 취소 불가)</li>
+        </ul>
+    </div>
+    <!-- 중단: 배송 안내 -->
+    <div id="deliveryInformation">
+        <h2>배송 안내</h2>
+        <ul>
+            <li>원하시는 배송시간에 수령하는 것은 불가하며 배송시간은 오전 9시부터 오후 6시 사이에 당일 노선에 따라 정해집니다.</li>
+            <li>발송된 제품들은 출고 완료 후 택배사 사정에 따라 1~2일 내로 받아보실 수 있습니다. (토, 일, 공휴일 제외 / 도서, 산간지역 제외)</li>
+            <li>송장번호는 상품발송 이후 확인 가능하며, 발송 준비 상태에서는 주문 상태 변경이 불가합니다.</li>
+            <li>4만원 이상 구매시 무료배송 됩니다. (4만원 미만 주문시 배송비 3,000원 부과)</li>
+        </ul>
+    </div>
+    <!-- 중단: 반품 안내 -->
+    <div id="recallInformation">
+        <h2>반품 안내</h2>
+        <ul>
+            <li>상품의 불량 또는 파손의 경우 고객센터로 반품신청이 가능합니다.</li>
+            <li>반품신청 시 사진 제출 필수이며, 불량건의 경우 유통기한 로트번호 or 유통기한 확인 필수입니다.</li>
+            <li>반품은 반품확정 이후 1:1 맞교환 또는 환불을 원칙으로 합니다.</li>
+            <li>상품 특성상 고객님의 단순변심으로 인한 반품 요청은 불가합니다.</li>
+            <li>고객님의 책임있는 사유로 상품의 멸실 또는 훼손된 제품의 경우, 반품 신청이 불가합니다.</li>
+            <li>냉동상품 특성상 출고된 이후 교환은 불가합니다. (단, 판매자 과실의 경우 제외)</li>
+        </ul>
+    </div>
+    <!-- 중단 아래쪽: 상세내용 -->
+    <div class="btns2">
+        <a href="#" id="btnDetail">▼ 상품 상세 정보표 보기 ▼</a>
+    </div>     
+    <div id="mid-product-detail">
+        <table id="productDetailTable">
+            <tr>
+                <th>식품의 유형</th>
+                <td>빵류(가열하여 섭취하는 냉동식품)</td>
+            </tr>
+            <tr>
+                <th>제조업소</th>
+                <td>로로베이커리 / 경기도 성남시 중원구 하대원동</td>
+            </tr>
+            <tr>
+                <th>원산지</th>
+                <td>양평군</td>
+            </tr>
+            <tr>
+                <th>소비기한</th>
+                <td>별도 표시일까지</td>
+            </tr>
+            <tr>
+                <th>포장단위별 수량</th>
+                <td>1ea</td>
+            </tr>
+            <tr>
+                <th>포장단위별 용량(중량)</th>
+                <td>250g</td>
+            </tr>
+            <tr>
+                <th>원재료명 및 함량</th>
+                <td>밀가루(밀:캐나다산, 미국산), 설탕, 버터, 대두유, 유크림, 깐양파(국산), 가공치즈, 계란,
+                    마요네즈(콩기름, 난황액, 발효식초, 설탕, 정제소금), 가당연유, 대파(국산)
+                    밀, 우유, 대두, 계란 함유
+                </td>
+            </tr>
+            <tr>
+                <th>포장재질</th>
+                <td>폴리프로필렌(내면)</td>
+            </tr>
+            <tr>
+                <th>보관방법</th>
+                <td>수령일 이후 실온 2일 보관(냉동 30일 보관)</td>
+            </tr>
+            <tr>
+                <th>반품 및 교환</th>
+                <td>구입처 및 판매원</td>
+            </tr>
+            <tr>
+                <th>소비자상담 관련 전화번호</th>
+                <td>031-3333-3333</td>
+            </tr>
+        </table>
+    </div>
+    <!-- 중단: 추천메뉴 홍보 슬라이드 -->
+    <div id="recommend-menu">
+        <h2>로로베이커리 추천 메뉴</h2>
+        <div id="recommend-menu-slide"></div>
+    </div>
+    <!-- 중단: 베스트메뉴 홍보 슬라이드 -->
+    <div id="best-menu">
+        <h2>로로베이커리 베스트 메뉴</h2>
+        <div id="best-menu-slide"></div>
+    </div>
+    <!-- 하단: 바닥글 -->
+    <footer>
+        <p>| (주)로로베이커리 |</p>
+        <p>| 경기도 성남시 중원구 하대원동 |</p>
+        <p>| 대표자명: 김로로 |</p><br>
+        <p>| 대표번호: 031-3333-3333 |</p>
+        <p>| 통산판매업신고: 제 2025-경기성남-0714호 |</p><br>
+        <p>Copyright (주)로로베이커리 All right reserved.</p>
+    </footer>
+</div>
+</body>
+</html>

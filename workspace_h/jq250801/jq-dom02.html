@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery DOM 02</title>
+    <style>
+
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        $(document).ready(() => {
+            // css()함수의 사용 방법
+            // $(요소명).css(속성명, 속성값)
+
+            // 1번 방법
+            /*
+            $("p").css("backgroundColor", "yellow");
+            $("p").css("color", "red");
+            $("p").css("width", "150px");
+            $("p").css("height", "30px");
+            */
+
+            // 2번 방법 - 메서드 체이닝 방법 사용
+            // 메서드 체이닝(method chainning) - 같은 요소에 대해서 메서드를 계속 연결하여 사용하는 방법
+            $("p").css("backgroundColor", "yellow").css("color", "red").css("width", "150px").css("height", "30px");
+
+            // 3번 방법
+            // ★★★★★
+            // JSON 방법 - 속성명과 속성값의 쌍을 :으로 구분하여 나열하는 방법
+            $("p").css({
+                "backgroundColor": "pink", 
+                "color" : "purple",
+                "width" : "300px",
+                "height" : "40px"
+            });
+        });
+    </script>
+</head>
+<body>
+    <div imd="container">
+        <h2>jQuery Programming</h2>
+        <p id="box" class="b1">HTML5</p>
+        <p id="box" class="b1">CSS3</p>
+        <p id="box" class="b1">Javascript</p>
+        <p id="box" class="b1">jQuery</p>
+        <p id="box" class="b1">Bootstrap</p>
+    </div>    
+</body>
+</html>

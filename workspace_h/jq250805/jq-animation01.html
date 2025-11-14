@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Animation 01</title>
+    <style>
+        #box2 { width: 100%; height: 300px; border: 1px solid #000; background-color: cyan;}
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        $(document).ready(() => {
+            // 1. hide(): 화면에서 사라지게 하는 애니메이션 함수
+            $("#btnHide").click(() => {
+                // $("#box").hide();
+                // $("#box").hide("fast"); // 시간: slow, normal, fast
+                // $("#box").hide(5000); // 5000 밀리세컨드, 5초
+
+                // 사라진 후 부가적인 작업을 할 때
+                $("#box").hide("slow", () => {
+                    alert("텍스트가 천천히 사라집니다.");
+                });
+            });
+
+            // 2. show(): 화면에서 나타나게 하는 애니메이션 함수
+            $("#btnShow").click(() => {
+                // $("#box").show();
+                // $("#box").show("slow");
+                // $("#box").show(5000);
+                
+                // 나타난 후에 부가적인 작업을 할 때
+                $("#box").show("slow", () => {
+                    alert("텍스트가 천천히 보여집니다.");
+                });
+            });
+
+            // 3. toggle(): 첫번째 이벤트에서 화면에서 사라지고, 다음 이벤트에서는 화면에 나타나는 함수
+            $("#btnToggle").click(() => {
+                $("#box").toggle("slow");
+            });
+
+            ////////////////////////////////////////////////////////////////////
+
+
+            // 4. fadeOut(): 서서히 사라지는 효과를 적용하는 함수
+            $("#btnFadeOut").click(() => {
+                $("#box").fadeOut(3000);
+            });
+            // 5. fadeIn(): 서서히 나타나는 효과를 적용하는 함수
+            $("#btnFadeIn").click(() => {
+                $("#box").fadeIn(5000);
+            }); 
+            // 6. fadeToggle(): 첫번째 이벤트에서 페이드 아웃 효과를 적용하고, 다음 이벤트에서는 페이드 인 효과를 적용하는 함수
+            $("#btnFadeToggle").click(() => {
+                $("#box").fadeToggle("slow");
+            });
+
+            ////////////////////////////////////////////////////////////////////
+
+            // 7. slideUp(): 슬라이드업하면서 사라지는 함수
+            $("#btnSlideUp").click(() => {
+                $("#box").slideUp("slow");
+            });
+
+            // 8. slideDown(): 슬라이드다운하면서 나타나는 함수
+            $("#btnSlideDown").click(() => {
+                $("#box").slideDown("slow");
+            });
+            // 9. sildeToggle(): 첫번째 이벤트에서 슬라이드업하면서 사라지고, 다음 이벤트에서는 슬라이드다운하면서 나타나는 함수
+            $("#btnSlideToggle").click(() => {
+                $("#box").slideToggle("fast");
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>jQuery Animation 01</h2>
+        <div id="btns1">
+            <button id="btnHide">Hide</button>
+            <button id="btnShow">Show</button>
+            <button id="btnToggle">Toggle</button>
+        </div>
+        <div id="btns2">
+            <button id="btnFadeOut">FadeOut</button>
+            <button id="btnFadeIn">FadeIn</button>
+            <button id="btnFadeToggle">FadeToggle</button>
+        </div>
+        <div id="btns2">
+            <button id="btnSlideUp">SlideUp</button>
+            <button id="btnSlideDown">SlideDown</button>
+            <button id="btnSlideToggle">SlideToggle</button>
+        </div>
+        <br><hr><br>
+        <div id="box">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Possimus assumenda quisquam numquam alias officiis sequi inventore expedita, dolores praesentium facilis a, qui aut cumque at laudantium incidunt ipsam modi libero?
+            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Fugiat omnis maiores nisi natus magni facilis delectus molestias maxime unde veniam eum ut facere debitis harum suscipit, iste commodi aliquid corporis!
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit ullam temporibus officiis minus velit eaque omnis enim quis quo suscipit? Assumenda odio aliquid omnis autem eius veritatis culpa impedit delectus.
+        </div>
+    </div>
+    <div id="box2"></div>
+</body>
+</html>

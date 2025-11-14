@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM 05</title>
+    <style>
+    #txtAnswer { display: none;}
+    #btnAnswer { cursor: pointer;}
+    </style>
+    <script>
+        // 문제) 정답을 클릭했을 때, p 태그의 정답이 나타나도록 작성하시오.
+        // 1번 방법
+        document.addEventListener("DOMContentLoaded", () => {
+            let btnAnswer = document.getElementById("btnAnswer");
+            let txtAnswer = document.getElementById("txtAnswer");
+
+            btnAnswer.addEventListener("click", () => {
+                txtAnswer.style.display = "block";
+            });
+        });
+    </script>
+</head>
+<body>
+    <h2>DOM 객체 활용 문제</h2>
+    <p>[문제1] 동적 웹페이지를 작성할 때 사용하는 프로그래밍 언어를 쓰시오.</p>
+    <button id="btnAnswer">정답</button>
+    <hr>
+    <p id="txtAnswer">자바스크립트</p>
+</body>
+</html>

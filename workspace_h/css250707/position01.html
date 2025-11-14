@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>position 01</title>
+    <style>
+        /* 페이지 전체 초기화 */
+        * { /* 거의 모든이라는 뜻 (= 페이지 전체) */
+            margin: 0; /* 홈페이지 자체 여백 제거*/
+            padding: 0;
+        }
+        p {
+            width: 300px;
+            border: 1px solid gray;
+            padding: 10px;
+        }
+        #p1 {
+            /* 절대적 배치 - 웹 전체 페이지 기준, 겹쳐질 수 있음 */
+            position: absolute;
+            top: 50px;
+            left: 50px;
+        }
+        #p2 {
+            position: absolute;
+            top: 100px;
+            right: 100px;
+        }
+        #p3 {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+        }
+        #p4 {
+            position: absolute;
+            bottom: 70px;
+            right: 70px;
+        }
+    </style>
+</head>
+<body>
+<div id="container">
+    <p id="p1">
+        1Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quisquam omnis accusantium ex veritatis dicta ipsum nostrum in, ipsa facilis numquam totam porro delectus ad sed eveniet deserunt vitae suscipit! Cum.
+    </p>
+    <p id="p2">
+        2Lorem ipsum dolor, sit amet consectetur adipisicing elit. Provident voluptatum magni deleniti recusandae quisquam eum repellat dolorum, vero unde, magnam voluptatibus similique. In iste ex laudantium vitae, quasi quos officiis?
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Nihil, doloribus deleniti voluptate ducimus itaque, magnam quos repellendus ullam necessitatibus quae repellat cum nostrum. Ab hic consequatur optio possimus molestias ipsam?
+    </p>
+    <p id="p3">
+        3Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus quia modi sapiente repudiandae. A illum reprehenderit laboriosam maxime quasi temporibus ducimus repellendus deleniti eius alias nostrum error, minus quisquam atque?
+    </p>
+    <p id="p4">
+        4Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus quia modi sapiente repudiandae. A illum reprehenderit laboriosam maxime quasi temporibus ducimus repellendus deleniti eius alias nostrum error, minus quisquam atque?
+    </p>
+</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang=ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document 객체 05</title>
+    <style>
+        #container { width: 800px; margin: 20px auto;}
+        h2, #imgs, #btns { text-align: center;}
+        #imgs > img { width: 80px; height: 80px;}
+    </style>
+    <script>
+        // [ 태그 요소의 변경과 삭제 ]
+        // 문제) 넷스케이프 브라우저 이미지(wb2)는 삭제하고, 익스플로러(wb1)는 엣지 이미지로 변경하시오.
+        document.addEventListener("DOMContentLoaded", () => {
+            let imgs = document.querySelector("#imgs");
+            let ex = document.querySelector("#w1");
+            let ne = document.querySelector("#w2");
+            let btnDelete = document.querySelector("#btnDelete");
+            let btnReplace = document.querySelector("#btnReplace");
+
+            // 삭제 버튼 이벤트
+            btnDelete.addEventListener("click", () => {
+                // 1번 방법
+                // 부모요소.removeChild(자식요소)
+                // ne.parentNode.removeChild(ne); // 16행의 imgs 잡지 않았으면 이렇게 써야함.
+                // imgs.removeChild(ne);
+
+                // 2번 방법
+                // 자식요소.remove()
+                ne.remove();
+            });
+
+            // 변경 버튼 이벤트
+            btnReplace.addEventListener("click", () => {
+                // 1. 변경할 태그 생성
+                let imgTag = document.createElement("img");
+                imgTag.src = "images/wb7.png";
+                // 2. 태그 변경
+                // 부모요소.replaceChild(새로운 자식태그, 이전 자식태그)
+                // ex.parentNode.replaceChild(imgTag, ex); // 16행의 imgs 잡지 않았으면 이렇게 써야함.
+                imgs.replaceChild(imgTag, ex);
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>다양한 웹브라우저</h2>
+        <div id="imgs">
+            <img src="images/wb1.PNG" id="w1">
+            <img src="images/wb2.PNG" id="w2">
+            <img src="images/wb3.PNG" id="w3">
+            <img src="images/wb4.PNG" id="w4">
+            <img src="images/wb5.PNG" id="w5">
+            <img src="images/wb6.PNG" id="w6">
+        </div>
+        <br><hr><br>
+        <div id="btns">
+            <button id="btnDelete">브라우저 삭제</button>
+            <button id="btnReplace">브라우저 변경</button>
+        </div>
+    </div>
+</body>
+</html>

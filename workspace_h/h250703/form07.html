@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>폼과 입력 태그 연습</title>
+    <style>
+        #container {
+            width: 500px;
+            margin: 0 auto;            
+        }
+        label {
+            width:120px;
+            display: inline-block;
+        }
+        .box {
+            margin-bottom: 15px; 
+        }
+        select {
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+<div id="container">
+    <fieldset>
+        <legend>입력, 선택 태그(중요)</legend>
+        <form action="formPro.html" method="post">
+            <div class="box">
+                <label for="name">작성자</label><input type="text" name="name" id="name">
+            </div>
+            <div class="box">
+                <label for="title">제목</label><input type="text" name=title" id="title">
+            </div>
+            <div class="box">
+                <label for="content">내용</label>
+                <textarea name="cotent" id="content" cols="30" rows="5"></textarea>
+            </div>
+            <h4>응원하는 프로야구 팀을 선택하시오.</h4>
+            <label for="team">프로야구팀</label>
+            <select name="team" id="team" size="4" multiple>
+                <option value="한화 이글스">한화 이글스</option> <!-- value값을 생략하면, option 사이에 적은 텍스트가 value 값으로 전달 -->
+                <option value="LG 트윈스">LG 트윈스</option>
+                <option value="롯데 자이언츠" selected>롯데 자이언츠</option>
+                <option value="기아 타이거즈">기아 타이거즈</option>
+                <option value="SSG 랜더스">SSG 랜더스</option>
+                <option value="KT 위즈">KT 위즈</option>
+                <option value="삼성 라이온즈">삼성 라이온즈</option>
+                <option value="NC 다이노스">NC 다이노스</option>
+                <option value="두산 베어즈">두산 베어즈</option>
+                <option value="키움 히어로즈">키움 히어로즈</option>
+            </select>
+
+            <div class="box btnBox">
+                <input type="submit" value="전송">
+                <input type="reset" value="취소">
+            </div>
+        </form>
+    </fieldset>
+</div>
+</body>
+</html>

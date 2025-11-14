@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>break 01</title>
+</head>
+<body>
+    <script>
+        // break문의 활용
+        // switch문 또는 반복문 1개를 탈출하는 역할을 함.
+        // if문을 빠져나가는 것은 아님.
+        let i = 1;
+
+        while(i <= 10) {
+            if(i % 5 == 0) {
+                break;
+            }
+            console.log(i);
+            i++;
+        }
+    </script>
+</body>
+</html>

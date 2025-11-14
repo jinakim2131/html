@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>margin 01</title>
+    <style>
+        .box1 div { /* .b1, .b2, .b3, .b4, .b5, .b6 과 동일한 효과, .box1 안에 div 라는 뜻 (한칸 띄면 ~안에) */
+            border: 1px solid black;
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            line-height: 42px; /* 박스높이(50) - 기본 글자 크기 절반(8) = 42px */
+        }
+        .b1, .b2, .b3, .b4, .b5 {
+            display: inline-block; /* 줄바꿈을 하지 않고, 크기를 가짐 */
+        }
+        .b1 {
+            margin: 10px;
+        }
+        .b2 {
+            margin-top: 15px;
+            margin-bottom: 30px;
+            margin-left: 20px;
+            margin-right: 40px;
+        }
+        .b3 {
+            margin: 15px 40px 30px 20px;
+        }
+        .b4 {
+            margin: 20px 40px;
+        }
+        .b5 {
+            margin: 10px 20px 30px;
+        }
+
+    </style>
+</head>
+<body>
+    <h2>margin 속성 01</h2>
+    <div class="box1">
+        <div class="b1">b1</div>
+        <div class="b2">b2</div>
+        <div class="b3">b3</div>
+        <div class="b4">b4</div>
+        <div class="b5">b5</div>
+    </div>
+</body>
+</html>

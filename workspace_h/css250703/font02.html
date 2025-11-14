@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>폰트 02</title>
+    <style>
+        #parent { font-size: 40px;} /* 절대크기 40px */
+        #child1 { font-size: 20px;} /* 절대크기 20px */
+        #child2 { font-size: 150%;} /* 상대크기 60px (부모크기의 150%) */
+        #child3 { font-size: 50%;} /* 상대크기 20px (부모크기의 50%) */
+        #child4 { font-size: 1.5em;} /* 상대크기 60px (부모크기의 1.5배) */
+        #child5 { font-size: 0.5em;} /* 상대크기 20px (부모크기의 0.5배) */   
+    </style>
+</head>
+<body>
+    <h2>글자 크기</h2>
+    <div id="parent">
+        웹프로그래밍0
+        <div id="child1">웹프로그래밍1</div>
+        <div id="child2">웹프로그래밍2</div>
+        <div id="child3">웹프로그래밍3</div>
+        <div id="child4">웹프로그래밍4</div>
+        <div id="child5">웹프로그래밍5</div>
+        <div id="child6">웹프로그래밍6</div>
+    </div>
+</body>
+</html>

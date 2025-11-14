@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>if 02</title>
+</head>
+<body>
+    <script>
+        // 문제1) 정수를 입력하여 짝수인지, 홀수인지를 판별하시오.
+        // 2로 나누었을 때, 나머지가 0이면 짝수, 나머지가 1이면 홀수
+        // 출력화면: 5는 홀수입니다.
+
+        /*
+        let n = Number(prompt("정수를 입력하시오."));
+
+        if(n % 2 == 0) {
+            console.log(n + "는 짝수입니다.");
+        }
+        else if(n % 2 == 1) {
+            console.log(n + "는 홀수입니다.");
+        }
+        
+        if(n % 2 == 0) {
+            console.log(n + "는 짝수입니다.");
+        } else {
+            console.log(n + "는 홀수입니다.");
+        }
+        */
+
+        // 문제2) 정수를 입력하여, 3의 배수인지를 판별하시오.
+
+        /*
+        let n = 9;
+
+        if(n % 3 == 0) {
+            console.log(n + "은 3의 배수입니다.");
+        } else {
+            console.log(n + "은 3의 배수가 아닙니다.")
+        }
+        */
+
+        // 문제3) 정수를 입력하여, 3의 배수이면서 4의 배수인지, 3의 배수인지, 4의 배수인지,
+        // 3의 배수도 4의 배수도 아닌지를 판별하시오.
+        // < 출력 화면 >
+        // 12는 3의 배수이면서 4의 배수입니다.
+        // 9는 3의 배수입니다.
+        // 8은 4의 배수입니다.
+        // 11은 3의 배수도 4의 배수도 아닙니다.
+
+        // 출력문의 형식 1번 -> + 기호로 연결
+        /*
+        let n = 11;
+
+        if(n % 3 == 0 && n % 4 == 0) {
+            console.log(n +"은 3의 배수이면서 4의 배수 입니다.")
+        } else if(n % 3 == 0) {
+            console.log(n + "은 3의 배수입니다.")
+        } else if(n % 4 == 0) {
+            console.log(n + "은 4의 배수입니다.")
+        } else {
+            console.log(n + "은 3의 배수도 4의 배수도 아닙니다.")
+        }
+        // 순서 바뀌면 결과 안나오니, 순서도 잘 생각해보기!
+        */
+
+        // 출력문의 형식 2번 -> `(backtic, 백틱)
+        let n = 12;
+
+        if(n % 3 == 0 && n % 4 == 0) {
+            console.log(`${n}은 3의 배수이면서 4의 배수입니다.`)
+        } else if(n % 3 == 0) {
+            console.log(`${n}은 3의 배수입니다.`)
+        } else if(n % 4 == 0) {
+            console.log(`${n}은 4의 배수입니다.`)
+        } else {
+            console.log(`${n}은 3의 배수도 4의 배수도 아닙니다.`)
+        }
+        console.log(`-----`);
+
+        let n1 = 3, n2 = 4;
+
+        console.log(n1 + " + " + n2 + " = " + (n1 + n2));
+        console.log(`${n1} + ${n2} = ${n1+n2}`)
+
+    </script>
+</body>
+</html>

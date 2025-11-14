@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이벤트 활용 앱 02</title>
+    <style>
+        #container { width: 800px; margin: 20px auto;}
+        h1 { text-align: center;}
+        /* 썸네일 이미지 */
+        .thumbs { width: 100%; margin: 0 auto;}
+        .thumbs > ul { list-style-type: none; margin: 0; padding: 0;}
+        .thumbs > ul > li { display: inline-block; margin: 0.5%; cursor: pointer;}
+        /* 라이트박스 이미지 */
+        #lightbox { 
+            display: none;
+            /* 이미지를 감싸고 있는 배경 크기 정하고 색 넣기 */
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.7); /*opacity는 이미지에도 적용되서 가려지므로 주의! */
+        }
+        #lightbox > #lightbox_img { 
+            position: absolute; top: 50%; left: 50%; /*왼쪽 위 꼭지점 기준으로 움직이므로 완전 가운데가 아님 */
+            transform: translate(-50%, -50%); /* 이미지 크기의 반씩 왼쪽 및 위쪽으로 이동을 위함 */
+            border: 5px solid #fff; cursor: pointer;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let lightbox = document.querySelector("#lightbox"); // 변수
+            let lightbox_img = document.querySelector("#lightbox_img"); // 변수
+            let pics = document.querySelectorAll(".pic"); // 배열
+
+            console.log(lightbox);
+            console.log(lightbox_img);
+            console.log(pics); // NodeList(6) [img.pic, img.pic, img.pic, img.pic, img.pic, img.pic]
+
+            // 썸네일이미지 클릭 이벤트 -> 라이트박스 이미지(큰 이미지) 나타나기
+            // for-of문
+            for(let i of pics) {
+                i.addEventListener("click", () => {
+                    lightbox.style.display = "block";
+                    lightbox_img.src = i.getAttribute("data-src");
+                });
+                i.addEventListener("mouseover", () => {
+                    i.style.boxShadow = "0 0 7px gray";
+                });
+                i.addEventListener("mouseout", () => {
+                    i.style.boxShadow = "none";
+                });
+            }
+
+            // 라이트박스 이미지 클릭 이벤트 -> 라이트박스 이미지 사라지기
+            lightbox_img.addEventListener("click", () => {
+                lightbox.style.display = "none";
+            });
+
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h1>라이브박스 - 모달(modal)</h1>
+        <div class="thumbs">
+            <ul>
+                <li><img src="images/tree-1-thumb.jpg" data-src="images/tree-1.jpg" class="pic"></li>
+                <li><img src="images/tree-2-thumb.jpg" data-src="images/tree-2.jpg" class="pic"></li>
+                <li><img src="images/tree-3-thumb.jpg" data-src="images/tree-3.jpg" class="pic"></li>
+                <li><img src="images/tree-4-thumb.jpg" data-src="images/tree-4.jpg" class="pic"></li>
+                <li><img src="images/tree-5-thumb.jpg" data-src="images/tree-5.jpg" class="pic"></li>
+                <li><img src="images/tree-6-thumb.jpg" data-src="images/tree-6.jpg" class="pic"></li>
+            </ul>
+        </div>
+        <div id="lightbox">
+            <img src="images/tree-1.jpg" id="lightbox_img">
+        </div>
+    </div>
+</body>
+</html>

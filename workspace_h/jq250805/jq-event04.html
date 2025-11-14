@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Event 04</title>
+    <style>
+        #container { width: 800px; margin: 20px auto;}
+        h2, p, .btns { text-align: center;}
+        button {
+            width: 100px; height: 35px; margin: 0 20px;
+            border-radius: 5px; cursor: pointer;
+        }
+        #btnNote1 {
+            background: url("images/m1.PNG") no-repeat left top;
+            background-size: contain; padding-left: 35px;
+        }
+        #btnNote2 {
+            background: url("images/m2.PNG") no-repeat left top;
+            background-size: contain; padding-left: 35px;
+        }
+        #musicBox img { width: 40px; height: 40px; margin: 0 5px; border: 1px solid red;}
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        // jQuery
+        // 문제1) 음표1번 버튼을 클릭하면 음표1번이, 음표2번 버튼을 클릭하면 음표2번이 musicBox 영역에 추가되도록 프로그램을 작성하시오. 
+        $(document).ready(() => {
+            // 추가 함수
+            let insertNote = (flag) => {
+                if(flag) {
+                $("#musicBox").append($("<img>").attr("src", "images/m1.PNG"));
+                } else {
+                $("#musicBox").append($("<img>").attr("src", "images/m2.PNG"));
+                }
+            }
+            // 익명함수 자리에서 함수 호출할 때: () => 함수호출
+            // 화살표 함수 형태로 작성해야하니 유의하기!
+            $("#btnNote1").on("click", () => insertNote(1));
+            $("#btnNote2").on("click", () => insertNote(0));
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>낙원 엔터테인먼트(jQuery)</h2>
+        <p>- 음악은 마음을 움직인다. -</p>
+        <div class="btns">
+            <button id="btnNote1">음표1번</button>
+            <button id="btnNote2">음표2번</button>
+        </div>
+        <br><hr><br>
+        <p>음악처럼 즐거운 인생</p>
+        <div id="musicBox"></div>
+    </div>
+</body>
+</html>

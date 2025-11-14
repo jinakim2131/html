@@ -1,0 +1,227 @@
+#container {
+   width: 1600px;
+   margin: 0 auto;
+}
+body {
+    width: 100%;
+    background-color: #fff;
+}
+/* 상단 타이틀 */
+header {
+    width: 100%;
+    height: 200px;
+    background: url("../images/baking.png") no-repeat center left;
+    background-size: cover;
+}
+/* 상단 로그인 */
+header > .login { padding-top: 15px; margin-left: 30px;}
+header > .login > a {
+    width: 200px; height: 30px;
+    margin: 10px; line-height: 1.2em;
+    text-decoration: none;
+    color: #000;
+    text-shadow: 2px 2px 2px rgba(229, 128, 179, 0.912);
+    font-size: 1.5em;
+    font-family: "Do Hyeon", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+header > .login > #nonClick {cursor: default;}   
+header > .login > a:first-child { margin-left: 1350px;}
+/* 상단 로그인: hover */
+header > .login > .click:hover {
+    text-shadow: 2px 2px 2px #fff;
+}
+/* 상단 타이틀 글씨 */
+/* 상단 타이틀 글씨 */
+header > h1 { text-align: center; margin-top: 50px;}
+#headerTitle {
+    text-decoration: none;
+    font-family: "Shrikhand", serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 60px;
+    color: #000;
+    text-shadow: 5px 5px 5px rgba(229, 128, 179, 0.5);
+    line-height: 1.7em;
+}
+/* 상단 메뉴 */
+nav { 
+    width: 100%;
+    text-align: left;
+    background-color: #f6e5e5;
+    font-family: "Do Hyeon", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+.menu {
+    width: 100%;
+}
+.menu .dropdown {
+    display: inline-block;
+    width: 100px; height: 50px;
+    margin-left: 160px; padding: 10px;
+    line-height: 50px;
+}
+.menu .dropdown a {
+    text-decoration: none;
+    font-size: 1.6em;
+    color: #000;
+    text-shadow: 2px 2px 2px rgba(229, 128, 179, 0.912);
+}
+/* 상단 메뉴: hover 효과 */
+.dropdown > a:hover {
+    color: rgb(215, 127, 95);
+    text-shadow: 1px 1px 2px rgb(229, 128, 179);
+    text-decoration: underline;
+}
+/* 서브 메뉴 */
+.menu .dropdown .dropdown-content {
+    display: none;
+    position: absolute;
+}
+.dropdown .dropdown-content > a {
+    display: block;
+    width: 200px; height: 60px;
+    padding-top: 15px;
+    background-color: #faecec;
+    color: #000;
+    text-decoration: none;
+    font-size: 1.4em;
+    text-align: center;
+}
+/* 서브 메뉴: hover 효과 */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+.dropdown-content > a:hover {
+    background-color: #ffd5d5;
+}
+/* 중단 */
+#mid-header, #mid_desc, #mid-product-detail { font-family: "Orbit", sans-serif;}
+#mid-header > h1, #mid-header > p { text-align: center;}
+/* 중단 이미지 */
+#mid-images, #mid-desc {float: left;}
+#mid-images { width: 47%; margin: 1%; padding: 2%;}
+.big_img > img, .small_img > img { width: 450px; height: 500px;}
+.big_img > img { width: 98%; box-shadow: 0 0 2px 2px rgb(221, 133, 148);}
+.small_img { text-align: center; margin-top: 20px;}
+.small_img > img { width: 100px; height: 100px; margin: 0 10px; box-shadow: 0 0 2px 2px rgb(221, 133, 148); cursor: pointer;}
+.small_img > img:hover {box-shadow: 0 0 3px 3px rgb(243, 118, 118);}
+/* 중단 설명 */
+#mid_desc { width: 48%;}
+/*중단 설명: 표 */
+#productTable { width: 700px; margin-left: 40px; margin-bottom: 50px;}
+#productTable tr { height: 50px; font-size: 1.1em;}
+#productTable th { text-align: left; font-size: 1.1em; color: slategray; width: 140px;}
+#productTable td { 
+    text-align: left; font-size: 1.1em; font-weight: bold; color: rgb(70, 68, 68);
+    padding-left: 20px;}
+/* 중단: 장바구니, 구매하기 버튼*/
+.btns1 { margin-left: 20px;}
+.btns1 > button {
+    width: 300px; height: 80px; font-size: 1.25em; margin: 0 20px;
+    border: none; border-radius: 10px; cursor: pointer;
+    }
+#btnCart { 
+    border: 2px solid rgb(239, 129, 148); background-color: #fff; color: rgb(239, 129, 148);
+    font-weight: 700;
+}
+#btnBuy { 
+    border: 2px solid rgb(239, 129, 148); background-color: rgb(239, 129, 148); color: #fff;
+    font-weight: 700;
+}
+/* 중단: 신메뉴, 추천메뉴, 베스트메뉴 슬라이드 제목*/
+#new-menu > h2, #recommend-menu > h2, #best-menu > h2 {
+    font-size: 2em; padding-left: 35px;
+    background: url("../images/bakery.png") no-repeat center left;
+}
+/* 중단: 상품 이미지 + 설명 */
+#productImagesDescription { width: 100%;}
+#productImagesDescription img { width: 900px; height: 600px;}
+/* 중단: 상품 이미지 + 설명1 */
+#image1 { float: left; width: 65%;}
+#image1Description { 
+    float: left; margin-left: -100px; width: 30%; height: 600px; padding: 10px;
+    font-size: 1.4em; line-height: 2em;
+}
+#image1Description > h2 { margin-top: 120px;}
+#image1Description > p { margin-top:50px;}
+/* 중단: 상품 이미지 + 설명2 */
+#image2Description { float: left; width: 30%; height: 600px; padding: 10px; margin-left: 180px; font-size: 1.4em;}
+#image2Description > h2 { margin-top: 120px;}
+#image2Description > ul > li { margin-top:20px; list-style-type: square;}
+#image2 { float: left; width: 60%; margin-left: -40px;}
+/* 중단: 상품 이미지 + 설명3 */
+#image3 { float: left; width: 65%; margin-left: -680px;}
+#image3Description { float: left; width: 30%; font-size: 1.4em; margin-left: -90px;}
+#image3Description > h2 { margin-top: 120px;}
+#image3Description > ul > li { margin-top:20px; list-style-type: square;}
+/* 중단: 상품 상세정보 내용 */
+#mid-product-detail-content { clear: both; padding: 10px; font-size: 1.2em; background-color: #faecec;}
+#productDetailInformationBox > ul > li { list-style-type: square; line-height: 30px; margin-left: 20px;}
+#info {margin-top: 5px; line-height: 1.7em; margin-left: 30px;}
+#productDetailInformationBox > h2, #informationBox > h3, #methodBox > h3 { 
+    background: url("../images/muffin.png") no-repeat; background-size: contain; padding-left: 50px;}
+#methodBox > h4 { margin-left: 30px;}
+#methodBox > p { margin-left: 45px; margin-top: -15px;}
+#new-menu { clear: both;}
+/* 중단: 회원가입 안내 */
+#joinInformation {margin-top: 5px; padding: 10px; background-color:#faecec; font-size: 1.2em;}
+#joinInformation > h2, #orderInformation > h2, #deliveryInformation > h2, #recallInformation > h2 {
+     background: url(../images2/notice.png) no-repeat left center; padding-left: 35px;}
+#joinInformation > ol > li { margin: 15px 0;}
+/* 중단: 주문 안내 */
+#orderInformation {margin-top: 5px; padding: 10px; background-color:#faecec; font-size: 1.2em;}
+#orderInformation > img { width: 1550px; margin: -10px 0 -10px 10px; }
+#orderInformation > ul > li { list-style-type: square; margin: 15px 0; margin-left: 15px;}
+/* 중단: 배송 안내 */
+#deliveryInformation {margin-top: 5px; padding: 10px; background-color:#faecec; font-size: 1.2em;}
+#deliveryInformation > ul > li { list-style-type: square; margin: 15px 0; margin-left: 15px;}
+/* 중단: 반품 안내 */
+#recallInformation {margin-top: 5px; margin-bottom: -50px; padding: 10px; background-color:#faecec; font-size: 1.2em;} 
+#recallInformation > ul > li { list-style-type: square; margin: 15px 0; margin-left: 15px;}
+/* 중단: 상세보기 버튼 */
+.btns2 { 
+    margin: 70px 0 100px 550px; width: 500px; height: 60px; text-align: center;}
+.btns2 > a { text-decoration: none; font-size: 30px; color: rgb(58, 54, 54);}
+.btns2 > a:hover { color: #000; text-decoration: underline; text-shadow: 0 0 2px rgb(224, 119, 119);}
+/* 중단 아래쪽 : 상세 설명표 */
+#mid-product-detail { padding: 50px; margin-top: -50px; margin-left: -50px; display: none;}
+/*중단 설명 -표 */
+#productDetailTable { 
+    width: 1500px; margin-left: 40px; margin-bottom: 50px; border: 1px solid dimgray;
+    border-collapse: collapse; 
+}
+#productDetailTable tr { height: 80px; font-size: 1.1em; border: 1px solid dimgray;}
+#productDetailTable th { width: 300px; padding-left: 20px; text-align: left; font-size: 1.1em; 
+    color: rgb(70, 68, 68); border: 1px solid dimgray; background-color: #faecec;}
+#productDetailTable td { 
+    text-align: left; font-size: 1.1em; font-weight: bold; color: slategray;
+    padding-left: 20px;}
+
+
+/* 하단 */
+footer {
+    clear: both;
+    width: 100%; height: 180px;
+    background-color: #f6e5e5;
+}
+footer > p {
+    display: inline;
+    margin-left: 30px;
+    font-size: 1.2em;
+    line-height: 3em;
+    font-family: "Orbit", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+footer p:first-child {
+    margin-left: 505px;   
+}
+footer p:nth-of-type(4) {
+    margin-left: 510px;
+}
+footer p:last-child {
+    margin-left: 610px;     
+}

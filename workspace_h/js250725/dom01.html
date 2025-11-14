@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dom 01</title>
+    <script>
+        // 1. 인라인 이벤트
+        // - 이벤트 모델없이 함수를 직접 호출하는 방법 
+        // - 거의 사용하지 않는 방법
+        function changeStyle() {
+            let imgTag = document.getElementById("img1"); 
+            let txtTag = document.getElementById("txt1");
+
+            // img 태그 변경
+            imgTag.src = "images/js.PNG";
+            imgTag.style.width = "100px";
+            imgTag.style.height = "100px";
+
+            // span 태그 변경
+            txtTag.innerText = "Javascript";
+            txtTag.style.backgroundColor = "red";
+        }
+
+        // 2. 고전 이벤트 모델
+        window.onload = function() {
+            let btnOld = document.getElementById("btnOld");
+            btnOld.onclick = changeStyle;
+        } //11행부터 23행은 29행 밑으로 들어와 있어야 함!!
+
+        // 3-1. 표준 이벤트 모델 - 익명 함수 사용
+        /*
+        document.addEventListener("DOMContentLoaded",function() {
+            let imgTag = document.getElementById("img1");
+            let txtTag = document.getElementById("txt1");
+            let btnNew = document.getElementById("btnNew");
+
+            btnNew = addEventListener("click", function() {
+                // img 태그 변경
+                imgTag.src = "images/js.PNG";
+                imgTag.style.width = "100px";
+                imgTag.style.height = "100px";
+
+                // span 태그 변경
+                txtTag.innerText = "Javascript";
+                txtTag.style.backgroundColor = "red";                
+            });
+        });
+        */
+
+        // 3-2. 표준 이벤트 모델 - 화살표 함수 사용 ★★★★★
+        document.addEventListener("DOMContentLoaded", () => {
+            let imgTag = document.getElementById("img1");
+            let txtTag = document.getElementById("txt1");
+            let btnNew = document.getElementById("btnNew");
+            
+            btnNew.addEventListener("click", () => {
+                 // img 태그 변경
+                imgTag.src = "images/js.PNG";
+                imgTag.style.width = "100px";
+                imgTag.style.height = "100px";
+
+                // span 태그 변경
+                txtTag.innerText = "Javascript";
+                txtTag.style.backgroundColor = "red";                     
+            });
+        });
+    </script>
+</head>
+<body>
+    <h2>DOM 객체 연습 01</h2>
+    <img src="images/html5.PNG" id="img1">
+    <span id="txt1">HTML5</span>
+    <hr>
+    <button onclick="changeStyle()">문서변경(인라인 이벤트)</button>
+    <br><br>
+    <button id="btnOld">문서변경(고전 이벤트)</button>
+    <br><br>
+    <button id="btnNew">문서변경(표준 이벤트)</button>
+</body>
+</html>

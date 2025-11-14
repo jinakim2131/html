@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Key 이벤트 03</title>
+    <style>
+        * { margin: 0; padding: 0;}
+        #heart { color: red;}
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let heart = document.querySelector("#heart");
+            heart.style.position = "absolute";
+
+            // 이동거리: 20px
+            const block = 20;
+
+            // x, y 좌표값
+            // let x = 0, y = 0;
+            let [x, y] = [0, 0];
+            
+            // 방향키 키값 설정
+            // const left = 37, up = 38, right = 39, down = 40;
+            const [left, up, right, down] = [37, 38, 39, 40];
+
+            // 좌표 초기화
+            heart.style.left = `${x*block}px`;
+            heart.style.top = `${y*block}px`;
+
+            // 키보드 이벤트
+            // 과제: 상하좌우로 하트 아이콘의 움직이는 영역을 제한하시오.
+            // 방법1: 브라우저 창의 범위 안으로 제한
+            // 방법2: 브라우저 창의 범위를 통과하여 반대편으로 나오도록 하는 방법
+            document.body.addEventListener("keydown", (e) => {
+                // 브라우저 창의 크기 구하기
+                let width = window.innerWidth;
+                let height = window.innerHeight;
+                console.log(`width: ${width}, height: ${height}`); // 708, 662
+
+                switch(e.keyCode) {
+                case left:
+                    if(x <= 0) { // 0이라고 규정하기 어려우니까 0보다 작다면으로 걸기 
+                        alert("더이상 왼쪽으로 이동할 수 없습니다.");
+                        return;
+                    }
+                    --x;
+                    break;
+                case right:
+                    if(x*20+16+30 >= width) { //x가 20씩 움직이니까 *20 (28행) 스크롤바안생기게 글자기본크기 +16, 내부적인 값으로 스크롤바 생겨서 +30  
+                        alert("더이상 오른쪽으로 이동할 수 없습니다.");
+                        return;
+                    }
+                    ++x;
+                    break;
+                case up:
+                    if(y <= 0) { // 0이라고 규정하기 어려우니까 0보다 작다면으로 걸기 
+                        alert("더이상 위쪽으로 이동할 수 없습니다.");
+                        return;
+                    }
+                    --y;
+                    break;
+                case down:
+                    if(y*20+32+30 >= height) { //y가 20씩 움직이니까 *20 (29행)   
+                        alert("더이상 아래쪽으로 이동할 수 없습니다.");
+                        return;
+                    }
+                    ++y;
+                    break;
+                }
+                heart.style.left = `${x*block}px`;
+                heart.style.top = `${y*block}px`;
+                console.log(`x: ${heart.style.left}, y: ${heart.style.top}`);
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1 id="heart">♥</h1>
+</body>
+</html>

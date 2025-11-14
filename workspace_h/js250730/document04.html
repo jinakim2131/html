@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document 객체 04</title>
+    <style>
+        #container { width: 600px; margin: 20px auto;}
+        h2, p, .desc { text-align: center;}
+        #tripList { padding: 20px;}
+        .t1 {
+            background: url("images/flag02.png") no-repeat center left;
+            padding-left: 32px; margin-left: 10px;
+        }
+        .t2 {
+            background: url("images/flag01.png") no-repeat center left;
+            padding-left: 32px; margin-left: 10px;
+        }
+    </style>
+    <script>
+        // [형제 관계로 태그를 추가]
+        // 문제) 입력상자에 여행지를 입력하고, 국내 여행지 추가 버튼을 클릭했을 때는 아이디가 place인 요소의 이전 형제로 추가하고,
+        // 해외 여행지 추가 버튼을 클릭했을 때는 아이디가 tripList인 요소의 자식 요소로 추가하시오.
+        // - 입력 상자에 대한 유효성 검사를 하시오.
+        // - 입력하고 버튼을 클릭한 후에는 입력상자를 비우고, 포커스를 주시오.
+        // - 국내 여행지는 왼쪽에 태극기 아이콘, 해외 여행지는 깃발 아이콘이 나타나도록 처리하시오.
+
+        document.addEventListener("DOMContentLoaded", () => {
+            let trip = document.querySelector("#trip");
+            let tripList = document.querySelector("#tripList");
+            let place = document.querySelector("#place");
+            let btnTrip1 = document.querySelector("#btnTrip1");
+            let btnTrip2 = document.querySelector("#btnTrip2");
+
+            // 추가 메서드
+            let insertTrip = (flag) => {
+                // 전처리 - 입력상자의 유효성 검사
+                if(!trip.value) {
+                    alert("추천 여행지를 입력하시오.");
+                    trip.focus();
+                    return;
+                }
+                // 본처리
+                let newTag = document.createElement("div"); // 1단계: div 태그 생성
+                let newTextNode = document.createTextNode(trip.value); // 2단계: div 태그에 부착할 텍스트 노드 생성
+                newTag.appendChild(newTextNode); // 3단계: 태그에 텍스트노드 부착
+                // console.log(newTag);
+                // 4단계
+                if(flag) {
+                    // ★★★★★
+                    // 국내 여행지 -> place의 이전 형제로 추가
+                    // 부모요소.insertBefore(추가할 태그, 기준 자식 요소)
+                    // -> 부모요소에서 기준 자식요소의 이전 형제로 태그를 추가하는 메서드
+                    newTag.setAttribute("class", "t1");
+                    tripList.insertBefore(newTag, place);
+                } else {
+                    // 해외 여행지 -> tripList의 자식으로 추가
+                    newTag.setAttribute("class", "t2");
+                    // insertAfter()메서드는 자바스크립트에 존재하지 않음.
+                    // -> jQuery를 통해 해결할 수 있음.
+                    tripList.appendChild(newTag);
+                }
+
+                // 후처리
+                trip.value = "";
+                trip.focus();
+            }
+            btnTrip1.addEventListener("click", () => insertTrip(1));
+            btnTrip2.addEventListener("click", () => insertTrip(0));
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>행복 투어</h2>
+        <p>- 행운이 아니라 행복을 찾는 사람이 되어라 -</p>
+        <div class="desc">
+            추천 여행지: <input type="text" name="trip" id="trip" autofocus>
+            <button id="btnTrip1">국내 여행지 추가</button>
+            <button id="btnTrip2">해외 여행지 추가</button>
+        </div>
+        <br><hr><br>
+        <div id="tripList">
+            <div>1. 국내 여행지</div>
+            <div id="place">2. 해외 여행지</div>
+        </div>
+    </div>
+</body>
+</html>

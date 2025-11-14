@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM 03</title>
+    <style>
+        #light { width: 200px; height: 200px;}
+        button {
+            width: 80px;
+            margin: 5px;
+            padding: 7px;
+            border: none;
+            border-radius: 5px;
+            background-color: orange;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        // 문제1) 전구 점등을 눌렀을 때, 불이 켜지고, 전구 소등을 눌렀을 때 불이 꺼지도록 프로그래밍하시오.
+
+        document.addEventListener("DOMContentLoaded", () => {
+            let imgTag = document.getElementById("light");
+            let lightOn = document.getElementById("lighton");
+            let lightOff = document.getElementById("lightoff");
+
+            // *** 1번 방법 ***
+            // 버튼 2개, 함수 2개
+            // lighton 클릭 이벤트
+            lightOn.addEventListener("click", () => {
+                imgTag.src = "images/lighton.png";
+            });
+
+            // lightoff 클릭 이벤트
+            lightOff.addEventListener("click", () => {
+                imgTag.src = "images/lightoff.png";
+
+            });
+
+            // *** 2번 방법 ***
+            // 버튼 2개, 함수 1개
+            let btnOn = document.getElementById("btnOn");
+            let btnOff = document.getElementById("btnOff");
+            // 플래그 변수: 항상 true 또는 false를 갖도록 하는 변수
+            // 단점: 소등 눌러도 켜짐, 점등 눌러도 꺼짐 -> flag 알려주려고 보여줌!
+            let flag = false;
+
+            btnOn.addEventListener("click", changeLight);
+            btnOff.addEventListener("click", changeLight);
+
+            function changeLight() {
+                flag = !flag; 
+                if(flag) {
+                    imgTag.src = "images/lighton.png";
+                } else {
+                    imgTag.src = "images/lightoff.png";
+                }
+            }
+
+            // *** 3번 방법 ***
+            // 버튼 1개, 함수 1개
+            // 토글 버튼
+            // 토글(toggle): 1개의 개체를 통해서 2개의 동작이 바뀌는 것
+            let btnLight = document.getElementById("btnLight");
+
+            btnLight.addEventListener("click", () => {
+                if(btnLight.textContent == "점등") {
+                    imgTag.src = "images/lighton.png";
+                    btnLight.textContent = "소등";
+                    btnLight.style.backgroundColor = "lightgray";
+                } else {
+                    imgTag.src = "images/lightoff.png";
+                    btnLight.textContent = "점등";
+                    btnLight.style.backgroundColor = "orange";
+                }
+            });
+        });
+                
+    </script>
+</head>
+<body>
+    <h2>전구의 점등과 소등</h2>
+    <img src="images/lightoff.png" id="light">
+    <hr>
+    <h3>1번 방법</h3>
+    <button id="lighton">전구 점등</button>
+    <button id="lightoff">전구 소등</button>
+    <hr>
+    <h3>2번 방법</h3>
+    <button id="btnOn">점등</button>
+    <button id="btnOff">소등</button>
+    <hr>
+    <h3>3번 방법</h3>
+    <button id="btnLight">점등</button>
+</body>
+</html>

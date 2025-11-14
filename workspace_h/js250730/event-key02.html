@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>key 이벤트 02</title>
+    <style>
+
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let txt = document.querySelector("#txt");
+
+            document.addEventListener("keydown", (e) => {
+                txt.textContent = `code: ${e.code}, keyCode: ${e.keyCode}`;
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>키코드 알아보기</h2>
+        <h3 id="txt"></h3>
+    </div>
+</body>
+</html>

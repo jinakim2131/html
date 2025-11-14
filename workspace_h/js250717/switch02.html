@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>switch 02</title>
+    <script>
+        //  월 / 탄생화 / 꽃말
+        // 1월 / 수선화 / 고결, 신비, 자기애
+        // 2월 / 물망초 / 진실한 사랑
+        // 3월 / 벚꽃 / 순결
+        // 4월 / 델피늄 / 쉽게변함, 거만
+        // 5월 / 튤립 / 영원한 애정
+        // 6월 / 장미 / 낭만적인 사랑
+        // 7월 / 해바라기 / 애모, 숭배
+        // 8월 / 양귀비 / 위안
+        // 9월 / 다알리아 / 감사, 우아, 화려함
+        // 10월 / 소국 / 진실, 성실
+        // 11월 / 금잔화 / 겸손, 인내
+        // 12월 / 동백꽃 / 누구보다 당신을 사랑합니다       
+    </script>
+</head>
+<body>
+    <script>
+        // 문제1) 월을 입력하여 월에 해당하는 탄생화를 출력하시오.
+        // - switch문으로 작성하시오.
+        // < 출력화면 설계 >
+        // 6월의 탄생화는 장미입니다.
+
+        let month = Number(prompt("탄생화 확인을 위한 월을 입력하시오."));
+        let flower;
+
+        // switch 문
+        switch(month) {
+        case 1:
+            flower = "수선화";
+            break;
+        case 2:
+            flower = "물망초";
+            break;
+        case 3:
+            flower = "벚꽃";
+            break;
+        case 4:
+            flower = "델피늄";
+            break;
+        case 5:
+            flower = "튤립";
+            break;
+        case 6:
+            flower = "장미";
+            break;
+        case 7:
+            flower = "해바라기";
+            break;
+        case 8:
+            flower = "양귀비";
+            break;
+        case 9:
+            flower = "다알리아";
+            break;
+        case 10:
+            flower = "소국";
+            break;
+        case 11:
+            flower = "금잔화";
+            break;
+        case 12:
+            flower = "동백꽃";
+            break;
+        default:
+            console.log("다시 실행");
+            break;
+        }
+
+        console.log(`${month}월의 탄생화는 ${flower}입니다.`);
+
+// if문
+    if(month == 1) {
+        flower = "수선화";        
+    } else if(month == 2) {
+        flower = "물망초";
+    } else if(month == 3) {
+        flower = "벚꽃";        
+    } else if(month == 4) {
+        flower = "델피늄";
+    } else if(month == 5) {
+        flower = "튤립";
+    } else if(month == 6) {
+        flower = "장미";
+    } else if(month == 7) {
+        flower = "해바라기";
+    } else if(month == 8) {
+        flower = "양귀비";
+    } else if(month == 9) {
+        flower = "다알리아";
+    } else if(month == 10) {
+        flower = "소국";
+    } else if(month == 11) {
+        flower = "금잔화";
+    } else if(month == 12) {
+        flower = "동백꽃";
+    }
+
+    console.log(`${month}월의 탄생화는 ${flower}입니다.`);
+
+    </script>
+</body>
+</html>

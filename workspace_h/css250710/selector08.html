@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>선택자 활용 08</title>
+    <style>
+        ul > li {
+            margin: 10px auto;
+        }
+        ul > li > a {
+            color: #000;
+            text-decoration: none;
+        }
+        a[href $= "hwp"] {
+            background: url("images/hwp_icon.gif") no-repeat right center;
+            padding-right: 30px;
+        }
+        a[href $= "xls"] {
+            background: url("images/excel_icon.gif") no-repeat right center;
+            padding-right: 30px;
+        }
+        a[href $= "ppt"] {
+            background: url("images/ppt-icon.png") no-repeat right center;
+            padding-right: 30px;
+        }
+        a[href $= "pdf"] {
+            background: url("images/pdf-icon.png") no-repeat right center;
+            padding-right: 30px;
+        }
+    </style>
+</head>
+<body>
+    <ul>
+        <li><a href="intro.hwp">한글 파일</a></li>
+        <li><a href="intro.xls">엑셀 파일</a></li>
+        <li><a href="intro.ppt">PPT 파일</a></li>
+        <li><a href="intro.pdf">PDF 파일</a></li>
+    </ul>
+</body>
+</html>

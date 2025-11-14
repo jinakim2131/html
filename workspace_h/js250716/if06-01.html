@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>if 06</title>
+    <style>
+        #container {
+            width: 300px;
+            margin: 30px auto;
+        }
+        table {
+            width: 100%;
+            border: 1px solid #000;
+            border-collapse: collapse;
+        }
+        tr {
+            height: 50px;
+        }
+        th, td {
+            border: 1px solid #000;
+        }
+        img {
+            width: 300px; height: 300px;
+        }
+
+        /* 문제6) 월을 입력하여 해당 월에 대한 탄생화, 꽃말, 이미지를 웹하면으로 출력하시오.
+        //  월 / 탄생화 / 꽃말
+        // 1월 / 수선화 / 고결, 신비, 자기애
+        // 2월 / 물망초 / 진실한 사랑
+        // 3월 / 벚꽃 / 순결
+        // 4월 / 델피늄 / 쉽게변함, 거만
+        // 5월 / 튤립 / 영원한 애정
+        // 6월 / 장미 / 낭만적인 사랑
+        // 7월 / 해바라기 / 애모, 숭배
+        // 8월 / 양귀비 / 위안
+        // 9월 / 다알리아 / 감사, 우아, 화려함
+        // 10월 / 소국 / 진실, 성실
+        // 11월 / 금잔화 / 겸손, 인내
+        // 12월 / 동백꽃 / 누구보다 당신을 사랑합니다
+        */
+    </style>
+</head>
+<body>
+<div id="container">
+    <script>
+        // 해결방법 2 - 변수를 활용
+
+        let month = Number(prompt("당신의 탄생 월을 입력하시오.(1~12)"));
+        let flower, word, src;
+
+        if(month == 1) {
+            flower = "수선화";
+            word = "고결, 신비, 자기애";
+            src = "f01.JPG";
+        } else if(month == 2) {
+            flower = "물망초";
+            word = "진실한 사랑";
+            src = "f02.JPG"; 
+        } else if(month == 3) {
+            flower = "벚꽃";
+            word = "순결";
+            src = "f03.JPG";           
+        } else if(month == 4) {
+            flower = "델피늄";
+            word = "쉽게변함, 거만";
+            src = "f04.JPG"; 
+        } else if(month == 5) {
+            flower = "튤립";
+            word = "영원한 애정"; 
+            src = "f05.JPG";        
+        } else if(month == 6) {
+            flower = "장미";
+            word = "낭만적인 사랑";
+            src = "f06.JPG";    
+        } else if(month == 7) {
+            flower = "해바라기";
+            word = "애모, 숭배";
+            src = "f07.JPG";             
+        } else if(month == 8) {
+            flower = "양귀비";
+            word = "위안"; 
+            src = "f08.JPG";            
+        } else if(month == 9) {
+            flower = "다알리아";
+            word = "감사, 우아, 화려함";
+            src = "f09.JPG";             
+        } else if(month == 10) {
+            flower = "소국";
+            word = "진실, 성실"; 
+            src = "f10.JPG";            
+        } else if(month == 11) {
+            flower = "금잔화";
+            word = "겸손, 인내";  
+            src = "f11.JPG";           
+        } else if(month == 12) {
+            flower = "동백꽃";
+            word = "누구보다 당신을 사랑합니다"; 
+            src = "f12.JPG";          
+        } else {
+            flower = "수국 - 모든 시간에 해당하는 당신";
+            word = "진심을 다해 쟁취해라";
+            src = "f00.JPG";
+        }
+
+        // 출력 방법 1번 : +로 연결
+        /*
+        document.write("<table>");
+        document.write("<tr><th><h1>" + month + "월</h1></th></tr>");
+        document.write("<tr><th><h2>" + flower + "</h2></th></tr>");
+        document.write("<tr><th><h3>" + word + "</h3></th></tr>");
+        document.write("<tr><td><img src='images/" + src +"'></td></tr>");
+        document.write("</table>");
+        */
+
+        // 출력 방법 2번 : ``(backtic 백틱) 사용
+        document.write(`<table>`);
+        document.write(`<tr><th><h1>${month}월</h1></th></tr>`);
+        document.write(`<tr><th><h2>${flower}</h2></th></tr>`);
+        document.write(`<tr><th><h3>${word}</h3></th></tr>`);
+        document.write(`<tr><td><img src='images/${src}'></td></tr>`);
+        document.write(`</table>`);
+
+    </script>
+</body>
+</html>

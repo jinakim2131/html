@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM - form 객체 02</title>
+    <style>
+        #container { width: 650px; margin: 20px auto;}
+        h2, p { text-align: center;}
+        legend{ color: purple; font-weight: bold;}
+        .q2 > input, .q3 > input { margin-right: 5px;}
+        .q2 > label, .q3 > label { margin-right: 10px;}
+        .btns { text-align: center; margin-bottom: 10px;}
+        .btns input[type=button] { 
+            width: 130px; height: 50px;
+            font-size: 1.02em; font-weight: bold;
+            background-color: #000; color: #fff;
+            border-radius: 7px; border: 2px solid #000;
+            cursor: pointer;
+        }
+        .btns input[type=button]:hover { 
+            background-color: #fff; color: #000;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let form = document.checkForm;
+            
+            // 라디오버튼 선택 방법 - 배열로 저장
+            /*
+            let years = form.year; // 1번 - form으로 선택하는 방법 - 권장
+            console.log(years); // RadioNodeList(4) -> 배열 (#y1~y4)
+            */
+
+            let years = document.getElementsByName("year"); // 2번 - get 메서드로 선택하는 방법 - 권장
+            console.log(years); // NodeList(4) [input#y1, input#y2, input#y3, input#y4] -> 배열 (#y1~y4)
+            
+            /*
+            let years = document.querySelectorAll("input[name=year]"); // 3번 - query 메서드로 선택하는 방법
+            console.log(years); // NodeList(4) [input#y1, input#y2, input#y3, input#y4] -> 배열 (#y1~y4)
+            */
+
+            // 체크 박스를 선택하는 방법 - 배열로 저장
+            /*
+            let majors = form.major; // 1번 - form으로 선택하는 방법 - 권장
+            console.log(majors); // RadioNodeList(6) [input#m1, input#m2, input#m3, input#m4, input#m5, input#m6]
+            */
+            
+            let majors = document.getElementsByName("major"); // 2번 - get 메서드로 선택하는 방법 - 권장
+            console.log(majors); // NodeList(6) [input#m1, input#m2, input#m3, input#m4, input#m5, input#m6]
+            
+            /*
+            let majors = document.querySelectorAll("input[name=major]"); // 3번 - query 메서드로 선택하는 방법
+            console.log(majors); // NodeList(6) [input#m1, input#m2, input#m3, input#m4, input#m5, input#m6]
+            */
+
+            // 결과
+            let result = document.querySelector(".result");
+
+            // 버튼 이벤트
+            let btnCheck = document.getElementById("btnCheck");
+            btnCheck.addEventListener("click", () => {
+                if(!form.name.value) {
+                    alert("학생명을 입력하시오.");
+                    form.name.focus();
+                    return;
+                }
+                let name = form.name.value;
+
+                // 라디오버튼에서 선택한 내용을 저장 - 오직 1개
+                let resultYear = "";
+                // 1번 - 기본 for문
+                /*
+                for(let i=0; i<years.length; i++) {
+                    if(years[i].checked) {
+                        resultYear = years[i].value; // years[i]만 적으면 태그 자체므로 .value꼭 적기
+                        break; // 없어도 가능하지만, 갯수가 많았을 때 조금 빨라지는 데 도움이 됨
+                    }
+                }
+                */
+                /*
+                // 2번 - for-in문
+                for(let i in years) {
+                    if(years[i].checked) {
+                        resultYear = years[i].value;
+                        break;
+                    }
+                }
+                */
+                // 3번 - for-of문
+                /*
+                for(let i of years) {
+                    if(i.checked) {
+                        resultYear = i.value;
+                        break;
+                    }
+                }
+                */
+                // 4번 - forEach() 메서드
+                years.forEach((i) => {
+                    if(i.checked) {
+                        resultYear = i.value;
+                    }
+                });
+                console.log(resultYear + "학년");
+
+                // 체크박스에서 선택한 내용을 저장 - 1개 이상
+                // 문자열로 저장하는 방법
+                let resultMajor = "";
+                // 1번 - 기본 for문
+                /*
+                for(let i=0; i<majors.length; i++) {
+                    if(majors[i].checked) {
+                        resultMajor += majors[i].value + " ";
+                    }
+                }
+                */
+                /*
+                // 2번 - for-in문
+                for(let i in majors) {
+                    if(majors[i].checked) {
+                        resultMajor += majors[i].value + " ";
+                    }
+                }
+                */
+                // 3번 - for-of문
+                /*
+                for(let i of majors) {
+                    if(i.checked) {
+                        resultMajor += i.value + " ";
+                    }
+                }
+                */
+                // 4번 - forEach() 메서드
+                majors.forEach((i) => {
+                    if(i.checked) {
+                        resultMajor += i.value + " ";
+                    }
+                });
+                console.log(resultMajor);
+
+                let txt = `학생명: ${name}<br>학년: ${resultYear}학년<br>전공: ${resultMajor}`;
+                result.innerHTML = txt;
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>HM 대학교 학생 설문조사</h2>
+        <p>학년과 전공을 선택하시오.</p>
+        <form action="test01.html" method="post" name="checkForm">
+            <fieldset>
+                <legend>학년 & 전공</legend>
+                <h3>Q1. 학생의 이름을 입력하시오.</h3>
+                <div class="q1">
+                    <label for="name">학생명: </label><input type="text" name="name" id="name">
+                </div>
+                <br>
+                <h3>Q2. 학생의 학년을 선택하시오. (단일 선택)</h3>
+                <div class="q2">
+                    <input type="radio" name="year" id="y1" value="1"><label for="y1">1학년</label>
+                    <input type="radio" name="year" id="y2" value="2"><label for="y2">2학년</label>
+                    <input type="radio" name="year" id="y3" value="3"><label for="y3">3학년</label>
+                    <input type="radio" name="year" id="y4" value="4"><label for="y4">4학년</label>
+                </div>
+                <br>
+                <h3>Q3. 학생의 전공을 선택하시오. (복수 선택)</h3>
+                <div class="q3">
+                    <input type="checkbox" name="major" id="m1" value="국문학과"><label for="m1">국문학과</label>
+                    <input type="checkbox" name="major" id="m2" value="영문학과"><label for="m2">영문학과</label>
+                    <input type="checkbox" name="major" id="m3" value="심리학과"><label for="m3">심리학과</label>
+                    <input type="checkbox" name="major" id="m4" value="컴퓨터공학"><label for="m4">컴퓨터공학</label>
+                    <input type="checkbox" name="major" id="m5" value="전자공학"><label for="m5">전자공학</label>
+                    <input type="checkbox" name="major" id="m6" value="기계공학"><label for="m6">기계공학</label>
+                </div>
+                <br><br>
+                <div class="btns">
+                    <input type="button" value="입력 완료" id="btnCheck">
+                </div>
+            </fieldset>
+        </form>
+        <br><hr><br>
+        <div class="result"></div>
+    </div>
+</body>
+</html>

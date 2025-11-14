@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>transition 02</title>
+    <style>
+        .tr {
+            width: 100px;
+            height: 100px;
+            border: 1px solid #000;
+            background-color: red;
+            transition-property: width, height, background-color, transform;
+            transition-duration: 2s, 3s;
+            /* transition-duration: 2s, 3s, 2s, 3s; 반복되면 2번만쓰고, 모든 것에 대해 값이 같다면 하나만 써도됨 */
+            transition-delay: 3s;
+        }
+        h1 {
+            text-align: center;
+        }
+        /* transition 효과 */
+        /* 마우스를 올렸을 때, 너비: 200px, 높이: 200px, 색상 purple, 회전 180도 */
+        /* 너비가 바뀌는 시간:2s, 높이: 3s, 색상: 2s, 회전 3s */
+        /* 지연시간: 3s */
+        .tr:hover {
+            width: 200px;
+            height: 200px;
+            background-color: purple;
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="tr"><h1>K</h1></div>
+</body>
+</html>

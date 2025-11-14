@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>transition 06</title>
+    <style>
+        #container {
+            width: 400px;
+            margin: 100px auto;
+        }
+        .box {
+            width: 100px;
+            height: 100px;
+            border: 1px solid #000;
+            background-color: blue;
+            /* 트랜지션 */
+            transition: 2s 2s ease-in;
+            /* transition-duration: 2s;
+            transition-delay: 2s;
+            transition-timing-function: ease-in; */
+            
+            /* perspective: 120px; 둘 중 뭐가 맞냐고..*/
+            transform: perspective(120px);
+        }
+        .box:hover {
+            transform: scale(2) rotateX(180deg);
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+    <!-- 문제2. 박스에 마우스를 올렸을 때,
+     2초 동안 대기 하고, 2초 동안에, 느리게 시작하는 효과를
+     박스의 너비와 높이가 100px에서 2배로 커지고, x축으로 180도 회전하여 원근감 120px로 지정하는 
+     배경색이 파란색에서 초록색으로 변경되는
+     애니메이션 효과를 지정하시오. -->
+<div id="container">
+    <div class="box"></div>
+</div>
+</body>
+</html>

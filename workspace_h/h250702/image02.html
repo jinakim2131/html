@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이미지의 경로</title>
+</head>
+<body>
+    <h2>1. 절대 경로</h2>
+    <!-- <img src="https://cdn.pixabay.com/photo/2022/07/17/13/41/sunflower-7327456_1280.jpg"> -->
+    <img src="https://cdn.pixabay.com/photo/2022/07/17/13/41/sunflower-7327456_1280.jpg" width="300">
+    <br><hr><br>
+
+    <h2>2. 상대 경로</h2>
+    <img src="img01/pic1.jpg"> <!-- 현재 위치(./)를 생략한 형태 -->
+    <img src="./img01/pic1.jpg"> <!-- 현재 위치 -->
+    <img src="img01/img02/pic2.jpg"> <!-- 하위 경로 -->
+    <img src="../pic3.jpg"> <!-- 상위 경로 -->
+    <img src="../h250701/img03/tomato.jpg"> <!-- 상위 경로 -->
+</body>
+</html>

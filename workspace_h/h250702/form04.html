@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>폼 연습 04</title>
+    <style>
+        #container {
+            width: 500px;
+            margin: 0 auto; /* 창을 크게 해도 가운데 정렬이 됨 */
+        }
+        h2 {
+            text-align: center;
+        }
+        ul {
+            list-style-type: none;
+        }
+        li {
+            margin-bottom: 10px;
+            margin-left: 40px;
+        }
+        .liBtn {
+            margin-left: 140px;
+            margin-top: 20px;
+        }
+        label {
+            width: 120px;
+            display: inline-block;
+        }
+        #email {
+            width: 180px;
+            height: 15px;
+        }
+    </style>
+</head>
+<body>
+<div id="container"> <!-- 원래 이 위치는 아니지만 거의 body처럼 쓰므로 맨 앞에 적음-->
+    <h2>배송 정보 입력</h2>
+    <fieldset>
+        <legend>배송 정보</legend>
+        <form action="form01.html" method="post" autocomplete="off"> <!-- 자동저장기능 off -->
+            <ul>
+                <li> <!-- name(key)은 value를 받기위함, required는 입력 안하면 안넘어가게 적는 것임, autofocus 창뜨자마자 커서 위치 조정-->
+                    <label for="name">이름</label><input type="text" name="name" id="name" required autofocus>
+                </li>
+                <li> <!-- label for -> id로 부름, size로 입력창 길이 조절(CSS(30행~)로도 가능), placeholder는 입력 부분에 힌트 기재 가능 -->
+                    <label for="address">배송 주소</label><input type="text" name="address" id="address" size="30" placeholder="주소를 입력하시오.">
+                </li>
+                <li>
+                    <label for="email">이메일 주소</label><input type="email" name="email" id="email">
+                </li>
+                <li> <!-- readonly는 값을 입력못하게 함(변경불가), 그래서 value에 미리 값을 넣어 놓았음 -->
+                    <label for="phone">전화번호</label><input type="tel" name="phone" id="phone" value="010-1004-1004" readonly>
+                </li>
+                <li class="liBtn">
+                    <input type="submit" value="확인">&emsp;&emsp;
+                    <input type="reset" value="취소">
+                </li>
+            </ul>    
+        </form>
+    </fieldset>
+</div>
+</body>
+</html>

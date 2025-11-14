@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM - form 객체 03</title>
+    <style>
+        #container { width: 600px; margin: 20px auto;}
+        h2, p { text-align: center;}
+        legend { color: blueviolet; font-weight: bold;}
+        h3:nth-of-type(2), h3:nth-of-type(3), .btns { margin-top: 50px;}
+        #subject, #language { width: 230px;}
+        .btns { text-align: center;}
+        .btns > input[type=button] { 
+            width: 120px; height: 40px;
+            background-color: #000;
+            color: #fff;
+            border: 2px solid #000;
+            border-radius: 5px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btns > input[type=button]:hover { 
+            background-color: #fff;
+            color: #000;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let form = document.selectForm; // 입력폼
+            // let name = document.querySelector("#name"); // let name = document.getElementById("name");
+            let result = document.querySelector(".result");
+
+            // select 선택하는 방법 - 전공과목(단일 선택) -> 알고리즘~빅데이터까지 전체가 잡혀야 함.
+            // let subject = form.subject; // form으로 name 선택 -> 올바른 방법
+            // let subject = document.getElementsByName("subject"); // NodeList [select#subject] -> 잘못된 방법
+            // let subject = document.getElementById("subject"); -> 올바른 방법
+            let subject = document.querySelector("#subject"); // -> 올바른 방법
+            console.log(subject);
+
+            // select 선택하는 방법 - 언어(다중 선택)
+            // let language = form.language; // form의 name으로 선택 -> 올바른 방법
+            // let language = document.getElementsByName("language"); // NodeList [select#language] -> 잘못된 방법
+            // let language = document.getElementById("language"); -> 올바른 방법
+            let language = document.querySelector("#language"); // -> 올바른 방법
+            console.log(language);
+
+            // 버튼 클릭 이벤트
+            let btnSelect = document.querySelector("#btnSelect"); // let btnSelect = document.getElEmentById("btnSelect");
+            btnSelect.addEventListener("click", () => {
+                // 학생명에 대한 유효성 검사
+                if(!form.name.value) {
+                    alert("학생명을 입력하시오.");
+                    form.name.focus();
+                    return;
+                }
+                let name = form.name.value;
+                let txtSubject = "";
+                // select 처리 - 전공과목(단일 선택) -> 단수로 잡혔지만 복수 취급해서 반복문 돌림. select 특이함
+                // 1번 - 기본 for문
+                /*
+                for(let i=0; i<subject.length; i++) {
+                    if(subject[i].selected) {
+                        txtSubject = subject[i].value;
+                        break;
+                    }
+                }
+                */
+                // 2번 - for-in문
+                // 문제점: for-in문은 select문의 모든 요소에 접근하므로 에러가 발생 -> Uncaught TypeError: Cannot read properties of null (reading 'selected')
+                // 해결책: select문의 자식 요소(childNodes)를 사용하여 접근하면 됨. 
+                // 단일 선택이므로 break;를 넣었는데, 이걸 넣으니 에러가 안남.
+                /*
+                for(let i in subject) {
+                    if(subject[i].selected) {
+                        txtSubject = subject[i].value;
+                        break;
+                    }
+                }
+                */
+                // 3번 - for-of문
+                /*
+                for(let i of subject) {
+                    if(i.selected) {
+                        txtSubject = i.value;
+                        break;
+                    }
+                }
+                */
+                // 4번 - forEach() 메서드
+                // 문제점: forEach() 메서드에서는 select 요소를 직접 사용할 수는 없음.
+                // 해결책: 자식 요소(childNodes)를 사용하여 접근하면 됨.
+                // subject 자체는 배열이 아니고, 요소들이 배열을 이루므로 childNodes를 써야함.
+                subject.childNodes.forEach((v) => {
+                    if(v.selected) {
+                        txtSubject = v.value;
+                    }
+                });
+                
+                let txtLanguage = "";
+                // select 처리 - 언어(다중 선택)
+                // 1번 - 기본 for문
+                /*
+                for(let i=0; i<language.length; i++) {
+                    if(language[i].selected) {
+                        txtLanguage += language[i].value + " ";
+                    }
+                }
+                */
+                // 2번 - for-in문
+                // 문제점: for-in문은 select문의 모든 요소에 접근하므로 에러가 발생 -> Uncaught TypeError: Cannot read properties of null (reading 'selected')
+                // 해결책: select문의 자식 요소(childNodes)를 사용하여 접근하면 됨.
+                for(let i in language.childNodes) {
+                    if(language.childNodes[i].selected) {
+                        txtLanguage += language.childNodes[i].value + " ";
+                    }
+                }
+                
+                // 3번 - for-of문
+                /*
+                for(let i of language) {
+                    if(i.selected) {
+                        txtLanguage += i.value + " ";
+                    }
+                }
+                */
+                // 4번 - forEach() 메서드
+                // 문제점: forEach() 메서드에서는 select 요소를 직접 사용할 수는 없음.
+                // 해결책: 자식 요소(childNodes)를 사용하여 접근하면 됨.
+                /*
+                language.childNodes.forEach(v => {
+                    if(v.selected) {
+                        txtLanguage += v.value + " ";
+                    }
+                });
+                */
+                // 결과
+                let txt = `학생명: ${name}<br>전공 과목: ${txtSubject}<br>프로그래밍 언어: ${txtLanguage}`;
+                result.innerHTML = txt;
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>HM 대학교 컴퓨터공학과 설문조사</h2>
+        <p>선호하는 전광고목과 프로그래밍 언어를 선택하시오.</p>
+        <form action="testPro.html" method="post" name="selectForm">
+            <fieldset>
+                <legend>전공 & 과목 선택</legend>
+                <h3>Q1. 학생명을 입력하시오.</h3>
+                <label for="name">학생명:</label><input type="text" name="name" id="name">
+                <br>
+                <h3>Q2. 가장 선호하는 전공 과목을 1개만 선택하시오. (단일 선택)</h3>
+                <select name="subject" id="subject">
+                    <option value="알고리즘">알고리즘</option>
+                    <option value="자료구조" selected>자료구조</option>
+                    <option value="데이터베이스">데이터베이스</option>
+                    <option value="네트워크">네트워크</option>
+                    <option value="컴퓨터구조">컴퓨터구조</option>
+                    <option value="빅데이터">빅데이터</option>
+                </select>
+                <br>
+                <h3>Q3. 능숙하게 사용할 수 있는 프로그래밍 언어를 선택하시오. (다중 선택)</h3>
+                <select name="language" id="language" multiple size="4">
+                    <option value="HTML/CSS">HTML/CSS</option>
+                    <option value="Javascript">Javascript</option>
+                    <option value="JAVA" selected>JAVA</option>
+                    <option value="Oracle">Oracle</option>
+                    <option value="React">React</option>
+                    <option value="Spring Boot">Spring Boot</option>
+                </select>
+                <br>
+                <div class="btns">
+                    <input type="button" value="선택 완료" id="btnSelect">
+                </div>
+            </fieldset>
+        </form>
+        <br><hr><br>
+        <div class="result">
+
+        </div>
+    </div>
+</body>
+</html>

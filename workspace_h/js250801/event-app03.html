@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이벤트 활용 앱 03</title>
+    <style>
+        #container { width: 600px; margin: 20px auto; padding: 20px;}
+        #subject { width: 350px; height: 30px; padding-left: 5px;}
+        #btnInsert { 
+            width: 100px; height: 35px; margin-left: 20px; border: none; border-radius: 5px;
+            color: #fff; background-color: #000; font-weight: 700;
+        }
+        #subjectList { list-style-type: none; padding: 20px;}
+        #subjectList > li { line-height: 2.5em; font-size: 1.1em; cursor: pointer;}
+    </style>
+    <script>
+        // 문제1) 입력상자에 과목을 입력하고, 추가 버튼 또는 엔터키를 눌렀을 때 subjectList 영역에 과목이 추가되도록 작성하시오.
+        // - 입력상자의 공백 입력에 대한 유효성 검사를 하시오.
+        // - 과목 추가 후에 입력상자의 내용은 지워지고, 포커스를 갖도록 설정하시오.
+        // - 추가한 과목을 클릭했을 때는 추가 과목의 글자색이 빨간색, 취소선을 설정하도록 하시오.
+        document.addEventListener("DOMContentLoaded", () => {
+            let subject = document.querySelector("#subject");
+            let subjectList = document.querySelector("#subjectList");
+            let btnInsert = document.querySelector("#btnInsert");
+
+            let  insertSubject = () => {
+                // 전처리
+                if(!subject.value) {
+                    alert("공부할 과목을 입력하시오.");
+                    subject.focus();
+                    return;
+                }
+
+                // 본처리
+                let newTag = document.createElement("li"); // 1단계: 태그 생성
+                let newTextNode = document.createTextNode(subject.value); // 2단계: 텍스트노드 생성
+                newTag.appendChild(newTextNode); //  3단계: 태그에 텍스트노드 부착
+                subjectList.appendChild(newTag); // 4단계: ul 태그에 li 태그를 자식으로 결합
+                console.log(newTag); // <li>JAVA</li>
+
+                // 후처리
+                subject.value = "";
+                subject.focus();
+
+                // 추가한 과목에 대한 클릭 이벤트
+                // li 태그의 배열
+                let itemList = document.querySelectorAll("#subjectList > li"); // 배열
+                // 1번 - 빨간색, 취소선
+                /*
+                itemList.forEach(v => {
+                    v.addEventListener("click", () => {
+                            v.style.color = "red";
+                            v.style.textDecoration = "line-through";
+                    });
+                });
+                */
+                // 2번 - 삭제          
+                itemList.forEach(v => {
+                    v.addEventListener("click", (e) => {
+                        v.remove();
+                    });
+                });
+            }
+
+            // 추가 버튼의 클릭 이벤트
+            btnInsert.addEventListener("click", () => {
+                insertSubject();
+                });
+
+            // 입력상자의 키 이벤트
+            subject.addEventListener("keydown", (e) => {
+                // 누른 키가 엔터키(keyCode: 13)라면
+                if(e.keyCode == 13) {
+                    insertSubject();
+                }              
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h1>Web Programming</h1>
+        <p>공부할 과목을 기록해 보세요.</p>
+        <p>공부가 끝난 과목은 클릭해서 삭제할 수 있습니다.</p>
+        <div id="content">
+            <input type="text" name="subject" id="subject" autofocus>
+            <button id="btnInsert">추가</button>
+        </div>
+        <hr>
+        <ul id="subjectList"></ul>
+    </div>
+</body>
+</html>

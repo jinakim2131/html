@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document 객체 - change 이벤트</title>
+    <style>
+        #container { width: 500px; margin: 20px auto;}
+        h2, p { text-align: center;}
+        #food1, #food2 { width: 200px; margin-bottom: 20px;}
+        .desc { margin-bottom: 20px;}
+        #menu1, #menu2 { font-weight: 700; color: blue;}
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let menu1 = document.querySelector("#menu1");
+            let menu2 = document.querySelector("#menu2");
+            let food1 = document.querySelector("#food1"); // 변수
+            let food2 = document.querySelector("#food2"); // 변수
+
+            // change 이벤트
+            // addEventListener()에 익명함수의 매개변수(e): (event)
+            // - 해당 요소에서 발생한 모든 이벤트를 알아내는 매개변수
+            // currentTarget 프로퍼티: 이벤트가 발생하는 대상을 알아내는 프로퍼티
+
+            // 분식 선택 - select 단일 선택
+            food1.addEventListener ("change", (e) => {
+                let options = e.currentTarget.options; // option의 배열
+                let idx = e.currentTarget.options.selectedIndex; // 선택한 옵션의 인덱스
+                menu1.textContent = options[idx].value;
+                /*
+                let m1 = options[idx];
+                let m1_val = options[idx].value;
+                console.log(options); // HTMLOptionsCollection(7) [option, option, option, option, option, option, option]
+                console.log(idx);
+                console.log(m1);
+                console.log(m1_val);
+                */
+            });
+            // 식사 선택 - select 다중 선택
+            
+            food2.addEventListener ("change", (e) => {
+                let options = e.currentTarget.options; // option의 배열
+                let foodList = [];
+                // 1번 방법 - 기본 for문
+                /*
+                for(let i=0; i<options.length; i++) {
+                    if(options[i].selected) {
+                        foodList.push(options[i].value);
+                    }
+                }
+                menu2.textContent = foodList;
+                */
+                
+                // 2번 방법 - for-of문
+                
+                for(let i of options) {
+                    if(i.selected) {
+                        foodList.push(i.value);
+                    }
+                }
+                menu2.textContent = foodList;
+                           
+            });
+            
+
+            // 3번 방법 - forEach() 메서드 -> 에러남, 해결책 나중에 알려준다고 함. 보류
+            /*
+            let foodList = [];    
+            food2.options.forEach(v => {
+                v.addEventListener("change", (e) => {
+                if(v.selected) {
+                    foodList.push(v.value);
+                }
+                menu2.textContent = foodList;
+                });
+            });
+            */
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>김밥 천국</h2>
+        <p>- 맛있는 분식의 천국에 오신 것을 환영합니다 -</p>
+        <hr>
+        <h3>1. 좋아하는 분식을 선택하시오. (단일 선택)</h3>
+        <select name="food1" id="food1">
+            <option value="떡볶이">떡볶이</option>
+            <option value="김밥">김밥</option>
+            <option value="라면">라면</option>
+            <option value="어묵">어묵</option>
+            <option value="튀김">튀김</option>
+            <option value="우동">우동</option>
+            <option value="순대">순대</option>
+        </select>
+        <h3>2. 좋아하는 식사를 선택하시오. (다중 선택)</h3>
+        <select name="food2" id="food2" multiple size="5">
+            <option value="김치찌개">김치찌개</option>
+            <option value="된장찌개">된장찌개</option>
+            <option value="부대찌개">부대찌개</option>
+            <option value="김치볶음밥">김치볶음밥</option>
+            <option value="오므라이스">오므라이스</option>
+            <option value="비빔밥">비빔밥</option>
+            <option value="오징어볶음밥">오징어볶음밥</option>
+        </select>
+        <br><hr><br>
+        <div class="desc">선택한 분식: <span id="menu1"></span></div>
+        <div class="desc">선택한 식사: <span id="menu2"></span></div>
+    </div>
+</body>
+</html>

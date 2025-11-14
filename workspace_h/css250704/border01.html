@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>border 01</title>
+    <style>
+        .box div {
+            width: 100px; height: 100px;
+            /* border: 1px solid black; */
+            text-align: center;
+            line-height: 92px;
+            display: inline-block;
+            margin: 10px;
+        }
+        .b1 {
+            /* 순서는 관계없지만 보편적으로 굵기, 종류, 색상 순으로 적음 */
+            border: red 3px dotted;
+        }
+        .b2 {
+            border-width: 5px;
+            border-style: dashed;
+            border-color: violet;
+        }
+        .b3 {
+            border: 10px outset blue;
+        }
+        .b4, .b5, .b6 {
+            border: 10px groove purple;
+        }
+        .b4 {
+            border-style: hidden;
+        }
+        .b6 {
+            border-style: none;
+        } /* hidden과 none은 같은 효과..! */
+    </style>
+</head>
+<body>
+    <h2>border 속성 01</h2>
+    <div class="box">
+        <div class="b1">BOX1</div>
+        <div class="b2">BOX2</div>
+        <div class="b3">BOX3</div>
+        <div class="b4">BOX4</div>
+        <div class="b5">BOX5</div>
+        <div class="b6">BOX6</div>
+    </div>
+</body>
+</html>

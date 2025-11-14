@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>screen 객체 01</title>
+</head>
+<body>
+    <h1>screen 객체 01</h1>
+    <button onclick="resizeHlaf()">화면의 1/2 크기로 변경</button>
+    <button onclick="resizeQuarter()">화면의 1/4 크기로 변경</button>
+    <hr>
+    
+    <script>
+        function resizeHlaf() {
+            let w1 = window.open('', '', 'width=200, height=150')
+            let width = screen.width / 2;
+            let height = screen.height / 2;
+            w1.resizeTo(width, height);
+        }
+        function resizeQuarter() {
+            let w1 = window.open('', '', 'width=200, height=150')
+            let width = screen.width / 4;
+            let height = screen.height / 4;
+            w1.resizeTo(width, height);
+        }
+    </script>
+</body>
+</html>

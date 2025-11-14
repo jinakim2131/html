@@ -1,0 +1,196 @@
+/* 웹 전체, 공통 설정 */
+* { margin: 0; padding: 0;}
+body { background-color: #fff;}
+a { text-decoration: none;}
+nav a:link, a:visited { color: #fff;}
+nave a:active { color: #ff0;}
+h1 { font-size: 1.8em;}
+h2 { font-size: 1.3em;}
+p { font-size: 1.3em; line-height: 2.5em;}
+li { font-size: 1em; list-style: 2em;}
+header {
+    width: 100%; height: 300px;
+    background: url("../images/header.jpg") no-repeat center; 
+    background-size: cover;
+}
+nav { width:100%;}
+#main-menu { 
+    list-style-type: none; 
+    text-align: center; 
+    height: 50px;
+    background-color: #000;
+}
+#main-menu li {
+    display: inline-block;
+    width: 150px;
+    padding-top: 10px;
+    transition: 0.3s;
+}
+#main-menu li a:hover {
+    color: orange;
+    text-shadow: 1px 1px 2px hotpink;
+    text-decoration: underline;
+}
+/* Mobile - 767px 이하 */
+@media screen and (max-width:767px) {
+    #container {
+        width: 500px;
+        margin: 0 auto;
+        border: 1px solid #ccc;
+    }
+    header {
+        height: 300px;
+    }
+    section {
+        position: relative;
+        width: 100%;
+        padding: 5px 5%;
+        border: 1px solid #eee;
+    }
+    #intro, #map, #choice {
+        display: block;
+        width: 93%; height: 220px;
+        padding: 5px 2% 5px 5%;
+    }
+    #map {
+        background-color: #eee;
+    }
+    .page-title {
+        position: absolute;
+        top: 20px; left: 0;
+        padding: 5px 50px;
+    }
+    .content {
+        width: 90%;
+        margin: 80px auto;
+        padding: 5px;
+    }
+    .photo {
+        display: none;
+    }
+    .text {
+        font-size: 0.8em;
+    }
+    footer {
+        width: 100%; height: 100px;
+        text-align: center;
+        background-color: #000;
+    }
+    footer p {
+        color: #fff;
+        line-height: 90px;
+    }
+}
+/* Tablet - 768px 이상 991px 이하 */
+@media screen and (min-width:768px) and (max-width:991px) {
+    #container {
+        width: 750px;
+        margin: 0 auto;
+        border: 1px solid #ccc;
+    }
+    header {
+        height: 300px;
+    }
+    section {
+        position: relative;
+        width: 100%;
+        padding: 15px 5%;
+        border: 1px solid #eee;
+    }
+    #intro, #map, #choice {
+        display: inline-block;
+        width: 42%; height: 300px;
+        padding: 30px 2% 20px 5%;
+    }
+    #choice {
+        width: 100%;
+    }
+    #map {
+        background-color: #eee;
+    }
+    .page-title {
+        position: absolute;
+        top: 20px; left: 0;
+        padding: 30px 50px;
+    }
+    .content {
+        width: 90%;
+        margin: 80px auto;
+        padding: 20px;
+    }
+    .photo {
+        display: none;
+    }
+    .text {
+        font-size: 0.8em;
+    }
+    footer {
+        width: 100%; height: 100px;
+        text-align: center;
+        background-color: #000;
+    }
+    footer p {
+        color: #fff;
+        line-height: 90px;
+    }
+}
+/* PC - 992px 이상 */
+@media screen and (min-width:992px) {
+    #container {
+        width: 992px;
+        margin: 0 auto;
+        border: 1px solid #ccc;
+    }
+    header {
+        height: 500px;
+    }
+    section {
+        position: relative;
+        width: 100%;
+        padding: 15px 5%;
+        /* border: 1px solid #eee; */
+    }
+    #intro, #map, #choice {
+        width: 90%; height: 420px;
+        padding: 30px 2% 20px 5%;
+    }
+    #map {
+        background-color: #eee;
+    }
+    .page-title {
+        position: absolute;
+        top: 20px; left: 0;
+        padding: 30px 50px;
+    }
+    .content {
+        width: 90%;
+        margin: 80px auto;
+        padding: 20px;
+    }
+    .photo {
+        width: 42%;
+        float: left;
+        display: inline-block;
+    }
+    .photo > img {
+        width: 100%; height: auto;
+        margin-bottom: 30px;
+    }
+    .text {
+        width: 42%;
+        float: left;
+        margin-left: 50px;
+    }
+    #choice .photo > img {
+        border-radius: 50%;
+    }
+    footer {
+        width: 100%; height: 100px;
+        text-align: center;
+        background-color: #000;
+    }
+    footer p {
+        color: #fff;
+        line-height: 90px;
+    }
+}

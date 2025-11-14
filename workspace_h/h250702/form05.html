@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>폼 연습 05</title>
+    <style>
+        #volume {
+            width: 40px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <h2>여러가지 입력 상자와 기능</h2>
+    <fieldset>
+        <legend>다양한 입력상자</legend>
+        <form action="form01.html" method="post">
+            <h4>Q1. 당신의 취미를 선택하시오. (복수 선택 가능)</h4>
+            <div> <!-- 체크박스는 value 꼭 적어야 함, checked는 기체크해놓는 기능-->
+                <input type="checkbox" name="hobby" id="h1" value="등산"><label for="h1">등산</label>
+                <input type="checkbox" name="hobby" id="h2" value="헬스"><label for="h2">헬스</label>
+                <input type="checkbox" name="hobby" id="h3" value="수영" checked><label for="h3">수영</label>
+                <input type="checkbox" name="hobby" id="h4" value="골프"><label for="h4">골프</label>
+                <input type="checkbox" name="hobby" id="h5" value="러닝"><label for="h5">러닝</label>
+                <input type="checkbox" name="hobby" id="h6" value="자전거" checked><label for="h6">자전거</label>
+            </div>
+            <h4>Q2. 당신이 재학중인 대학교 학년을 선택하시오.</h4>
+            <div> <!-- radio는 단일선택만 가능, checked가 2개니까 마지막꺼에 적용됨(cascade방식!)-->
+                <input type="radio" name="year" id="y1" value="1학년"><label for="y1">1학년</label>
+                <input type="radio" name="year" id="y2" value="2학년" checked><label for="y2">2학년</label>
+                <input type="radio" name="year" id="y3" value="3학년" checked><label for="y3">3학년</label>
+                <input type="radio" name="year" id="y4" value="4학년"><label for="y4">4학년</label>
+            </div>
+            <h4>Q3. 구매하고자 하는 수박 수량을 선택하시오.</h4>
+            <div> <!-- 버튼으로는 max, min,step 적용가능한데 숫자로 입력하면 적용됨(html에서는 이럼 ㅜㅜ 허술)-->
+                <label for="volume">수박 </label>
+                <input type="number" name="volume" id="volume" value="1" min="1" max="10" step="2"> 개
+            </div>
+            <h4>Q4. 숨어 있지만, 전달되는 값이 hidden입니다.</h4>
+            <div>
+                <input type="hidden" name="job" value="개발자">
+            </div>
+            <h4>Q5. 날짜와 시간을 나타내는 태그입니다.</h4>
+            <div>
+                <input type="date">
+                <input type="date" value="2025-06-30">
+            </div>
+        </form>
+    </fieldset>
+</body>
+</html>

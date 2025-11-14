@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>radial-gradient 01</title>
+    <style>
+        .box { 
+            float: left;
+            width: 300px; height: 300px;
+            margin: 10px;
+            border: 1px solid gray;
+        }
+        /* ellipse는 타원이지만, 정사각형이라 정원으로 보임 */
+        #b1 { background: radial-gradient(ellipse, white, yellow, green);}
+        #b2 { background: radial-gradient(circle, white, yellow, green);}
+        /* 30% 40%은 가로세로 위치 */
+        #b3 { background: radial-gradient(circle closest-side at 30% 40%, white, yellow, green);}
+        #b4 { background: radial-gradient(circle closest-corner at 30% 40%, white, yellow, green);}
+        #b5 { background: radial-gradient(circle farthest-side at 30% 40%, white, yellow, green);}
+        #b6 { background: radial-gradient(circle farthest-corner at 30% 40%, white, yellow, green);}
+    </style>
+</head>
+<body>
+    <div class="box" id="b1"></div>
+    <div class="box" id="b2"></div>
+    <div class="box" id="b3"></div>
+    <div class="box" id="b4"></div>
+    <div class="box" id="b5"></div>
+    <div class="box" id="b6"></div>
+</body>
+</html>

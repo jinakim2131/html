@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>변수와 상수</title>
+</head>
+<body>
+    <script>
+        // 변수 - 값의 변경 가능
+        let a = 10;
+        console.log(a);
+        a = "HTML";
+        console.log(a);
+
+        // 상수 - 값의 변경 불가
+        const b = 20;
+        console.log(b);
+        // b = 30; -> 에러 발생, 상수는 값 변경 불가
+        console.log(b);
+
+        // 변수와 상수의 비교
+        // - 상수는 선언과 동시에 초기화를 해야 함. 그렇지 않으면 에러 발생
+        let c; 
+        // const d; -> 초기화 에러 발생
+
+        c = 40;
+        d = 50;
+    </script>
+</body>
+</html>

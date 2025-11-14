@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang=ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>배열 09</title>
+</head>
+<body>
+    <script>
+        // NaN: Not a Number, 숫자로 취급할 수 없는 값
+        // isNaN(): NaN인 값이냐의 여부를 확인하는 함수
+        // - NaN일 때 true, NaN이 아닐 때는 false
+        // - false: 숫자로 취급, true: 숫자로 취급하지 않음.
+        // - 빈문자열: "", 0으로 취급함, false
+        // - undefined: true, 숫자로 취급하지 않음.
+
+        // 자바스크립트에서 논리값으로 취급하는 데이터
+        // true: 0을 제외한 모든 숫자, 빈문자열이 아닌 모든 문자열, object
+        // false: 0, ""(빈문자열), NaN, null, undefined
+
+        console.log(isNaN(10)); // false
+        console.log(isNaN("10")); // false -> 문자열 10인 경우에도 NaN이 아니라함. (숫자로 취급)
+        console.log(isNaN("Java")); // true
+        console.log(typeof("")); // string
+        console.log(isNaN("")); // false -> 빈 문자열도 NaN이 아니라함. (숫자로 취급)
+        console.log(Number("")); // 0 -> 빈 문자열은 0으로 숫자로 취급
+        console.log(isNaN(NaN)); // true -> NaN은 키워드
+        console.log(isNaN(undefined)); // true -> NaN은 키워드
+    </script>
+</body>
+</html>

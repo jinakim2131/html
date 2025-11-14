@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>date 02</title>
+</head>
+<body>
+    <script>
+        // 2. 날짜 생성: 날짜와 시간을 직접 입력하여 설정하는 방법
+        // 밀라노 동계 올림픽: 2026년 2월 6일
+        // 차기 월드컵: 2026년 6월 11일
+
+        // 1번 방법
+        // 월은 1을 빼서 보정하여 추가
+        let wDay = new Date(2026, 1, 6, 17, 30, 0, 0); // 년, 월, 일, 시, 분, 초, 밀리초
+        console.log(wDay); // Fri Feb 06 2026 17:30:00 GMT+0900 (한국 표준시)
+
+        // 2번 방법
+        let wCup = new Date();
+        wCup.setFullYear(2026);
+        wCup.setMonth(5); // 월은 1을 빼서 보정하여 추가
+        wCup.setDate(11);
+        wCup.setHours(16);
+        wCup.setMinutes(50);
+        wCup.setSeconds(30);
+        wCup.setMilliseconds(500);
+        console.log(wCup); // Thu Jun 11 2026 16:50:30 GMT+0900 (한국 표준시)
+
+        // 문제1) 오늘부터 다음 동계 올림픽까지 남은 일은 몇 일인가?
+        let today = new Date();
+        console.log(today);
+
+        // 날짜와 시간에 대한 밀리초
+        console.log(today.getTime()); // 1753326503096 -> 날짜와 시간에 대한 밀리초
+
+
+        // let remainTime = wDay.getTime() - today.getTime();
+        let remainTime = wDay - today;
+        console.log(remainTime + "밀리초"); // 17038332230밀리초 -> 올림픽과 오늘 사이의 밀리초
+
+        // 해결
+        console.log(remainTime/1000 + "초"); // 17038332.23초
+        console.log(remainTime/1000/60 + "분"); // 283972.20383333333분
+        console.log(remainTime/1000/60/60 + "시간"); // 4732.870063888889시간
+        console.log(remainTime/1000/60/60/24 + " 일"); // 197.2029193287037 일
+        console.log("D -day " + (remainTime/1000/60/60/24).toFixed(0) + " 일"); // D -day 197 일
+        console.log("-----");
+
+        // 문제2) 오늘부터 다음 월드컵까지 남은 일은 몇 일인가?
+        remainTime = wCup - today;
+        console.log(remainTime + "밀리초"); // 27828288605밀리초
+
+        console.log(remainTime/1000 + "초"); // 17038332.23초
+        console.log(remainTime/1000/60 + "분"); // 283972.20383333333분
+        console.log(remainTime/1000/60/60 + "시간"); // 4732.870063888889시간
+        console.log(remainTime/1000/60/60/24 + " 일"); // 197.2029193287037 일
+        console.log("D -day " + (remainTime/1000/60/60/24).toFixed(0) + " 일"); // D -day 197 일
+        console.log("-----");
+    </script>
+</body>
+</html>

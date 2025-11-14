@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>선택자 활용 07</title>
+    <style>
+        ul {
+            list-style-type: none;
+        }
+        ul > li {
+            display: inline-block;
+            margin: 10px;
+        }
+        ul > li > a {
+            color: #000;
+            text-decoration: none;
+            padding: 5px 15px;
+        }
+        /*  "en"으로 시작하는 값에 스타일을 적용 */
+        a[title ^= "en"] {
+            background: url("images/us.png") no-repeat left center;
+            padding-left: 20px;
+        }
+        a[title ^= "ja"] {
+            background: url("images/jp.png") no-repeat left center;
+            padding-left: 20px;
+        }
+        a[title ^= "ch"] {
+            background: url("images/ch.png") no-repeat left center;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <ul>
+        <!-- title은 마우스커서를 a태그에 올렸을 때 설명 나오게 함. -->
+        <li><a href="#" title="english">영어</a></li>
+        <li><a href="#" title="japanese">일본어</a></li>
+        <li><a href="#" title="chinese">중국어</a></li>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>본문 - 상품 02 </title>
+    <style>
+        /* 전체 */
+        #container {
+            width: 1100px;
+            margin: 0 auto;
+            border: 1px solid lightgray;
+            height: 2000px;
+        }
+        /* 상단 */
+
+        /* 중단 */
+        h1 {
+            text-align: center;
+        }
+        .prod-list {
+            position: relative;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+        .p-box {
+            /* float: left; */
+            position: absolute;
+            width: 300px; height: 200px;
+            margin: 0 10px; margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .content1 { left: 40px; top: 0;}
+        .content2 { left: 390px; top: 0;}
+        .content3 { left: 740px; top: 0;}
+        .content4 { left: 40px; top: 220px;}
+        .content5 { left: 390px; top: 220px;}
+        .content6 { left: 740px; top: 220px;}
+        .p-box > img {
+            position: relative;
+            width: 300px; height: 200px;
+        }
+        .p-box > .caption {
+            position: absolute;
+            top: 200px;
+            width: 300px; height: 200px;
+            text-align: center;
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            /* 애니메이션 지정 */
+            transition: all 0.2s ease-in-out;
+            opacity: 0;
+        }
+        .p-box:hover .caption {
+            /* 애니메이션 효과 */
+            transform: translateY(-200px);
+            opacity: 1;
+        }
+        /* 하단 */
+    </style>
+</head>
+<body>
+<div id="container">
+    <h1>신상품 목록</h1>
+    <div class="prod-list">
+        <!-- 1번 줄 -->
+        <div class="content1 p-box">
+            <img src="images/prod1.jpg">
+            <div class="caption">
+                <h2>상품1</h2>
+                <p>상품1의 설명 텍스트</p>
+                <p>가격 : 15,000원</p>
+            </div>
+        </div>
+        <div class="content2 p-box">
+            <img src="images/prod2.jpg">
+            <div class="caption">
+                <h2>상품2</h2>
+                <p>상품2의 설명 텍스트</p>
+                <p>가격 : 20,000원</p>
+            </div>
+        </div>
+        <div class="content3 p-box">
+            <img src="images/prod3.jpg">
+            <div class="caption">
+                <h2>상품3</h2>
+                <p>상품3의 설명 텍스트</p>
+                <p>가격 : 30,000원</p>
+            </div>
+        </div>
+            <!-- 2번 줄 -->
+        <div class="content4 p-box">
+            <img src="images/prod1.jpg">
+            <div class="caption">
+                <h2>상품4</h2>
+                <p>상품4의 설명 텍스트</p>
+                <p>가격 : 25,000원</p>
+            </div>
+        </div>
+        <div class="content5 p-box">
+            <img src="images/prod2.jpg">
+            <div class="caption">
+                <h2>상품5</h2>
+                <p>상품5의 설명 텍스트</p>
+                <p>가격 : 40,000원</p>
+            </div>
+        </div>
+        <div class="content6 p-box">
+            <img src="images/prod3.jpg">
+            <div class="caption">
+                <h2>상품6</h2>
+                <p>상품6의 설명 텍스트</p>
+                <p>가격 : 50,000원</p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

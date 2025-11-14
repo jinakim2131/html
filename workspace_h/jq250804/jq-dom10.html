@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery DOM 10번</title>
+    <style>
+        #container {width: 600px; margin: 20px auto;}
+        #base1, #base2, #answer1, #answer2 { width: 100%;}
+        #answer1, #answer { height: 50px; margin: 20px auto;}
+        #homerun { display: none;}
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        // jQuery DOM을 순회하는 함수
+        // 1. each() 함수
+        // - 형식: each((i, e) => {})
+        // - i: index(인덱스), e: element(요소, 값)
+        // jQuery에서 배열 또는 태그를 반복적으로 순회하는 함수
+        // JS의 forEach(v, i) 메서드와 같은 역할을 함. -> v: value, i: index
+        // 2. is() 함수
+        // - 선택한 요소의 상태가 지정한 속성과 일치할 때 true를 반환하는 함수
+        // - hidden(display: none), checked, selected 속성을 체크할 때 사용함.
+
+        $(document).ready(() => {
+            // 문제1) 타격 순위를 차례대로 순위와 함께 출력하시오.
+            $("#base1>p").each((i, e) => {
+                console.log(`${i+1}위 : ${e.textContent}`);
+            });
+
+            // 문제2) 타자들 중에서 숨겨진 홈런왕(아이디가 homerun)을 찾아서 아이디 answer1에 출력하시오.
+            $("#base1>p").each((i, e) => {
+                if($("#base1>p").eq(i).is(":hidden")) {
+                    $("#answer1").text(`홈런왕: ${e.textContent}`).css("color", "blue").css("font-weight", "bold");
+                }
+            });
+
+            // 문제3) 투수 순위를 차례대로 순위와 함께 출력하시오.
+            console.log("--- 투수 순위 ---");
+            $("#base2>input[name=pitcher]").each((i, e) => {
+                console.log(`${i+1}위 : ${e.value}`);
+            });
+            // 문제4) 투수 순위에서 체크되어 있는 선수를 찾아서 아이디 answer2에 출력하시오.
+            let pitcherList = [];
+            $("#base2>input[name=pitcher]").each((i, e) => {
+                if($("#base2>input[name=pitcher]").eq(i).is(":checked")) {
+                    pitcherList.push(e.value);
+                }
+                $("#answer2").text(`체크된 투수: ${pitcherList}`);
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>jQuery DOM 10</h2>
+        <h3>프로야구 타격 10위</h3>
+        <div id="base1">
+            <p>안현민</p>
+            <p>김성윤</p>
+            <p>레이예스</p>
+            <p>최형우</p>
+            <p>문현빈</p>
+            <p>신민재</p>
+            <p>구자욱</p>
+            <p>박민우</p>
+            <p>케이브</p>
+            <p>양의지</p>
+            <p id="homerun">디아즈</p>
+            <p>채은성</p>
+            <p>고승민</p>
+            <p>김현수</p>
+            <p>송성문</p>
+        </div>
+        <div id="answer1"></div>
+        <hr>
+        <h3>프로야구 방어율 순위(투수)</h3>
+        <div id="base2">
+            <input type="checkbox" name="pitcher" id="p1" value="폰세" checked><label for="p1" >폰세</label>
+            <input type="checkbox" name="pitcher" id="p2" value="앤더슨" checked><label for="p2">앤더슨</label>
+            <input type="checkbox" name="pitcher" id="p3" value="네일"><label for="p3">네일</label>
+            <input type="checkbox" name="pitcher" id="p4" value="후라도"><label for="p4">후라도</label>
+            <input type="checkbox" name="pitcher" id="p5" value="소형준"><label for="p5">소형준</label><br>
+            <input type="checkbox" name="pitcher" id="p6" value="임찬규"><label for="p6">임찬규</label>
+            <input type="checkbox" name="pitcher" id="p7" value="고영표"><label for="p7">고영표</label>
+            <input type="checkbox" name="pitcher" id="p8" value="원태인"><label for="p8">원태인</label>
+            <input type="checkbox" name="pitcher" id="p9" value="와이스" checked><label for="p9">와이스</label>
+            <input type="checkbox" name="pitcher" id="p10" value="송승기"><label for="p10">송승기</label>
+        </div>
+        <div id="answer2"></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>데이터타입과 형변환</title>
+</head>
+<body>
+    <h3>데이터타입과  형변환</h3>
+    <script>   
+    let a = 10, b = "3";
+    let x = 3.4, y = "4.2";
+
+    console.log(a + " : " +typeof(a));
+    console.log(b + " : " + typeof(b));
+     
+    // 1. 문자열은 숫자로 변환
+    console.log(a - b); // 7 -> 숫자
+    console.log(a * b); // 30 -> 숫자
+    console.log(a / b); // 3.3333333333333335 -> 숫자
+    console.log(a % b); // 1 -> 숫자
+    console.log(a + b); // 103 -> 문자열로 취급하여 연결
+    console.log(a + Number(b)); // 13 -> 숫자, Number(): 정수 문자열을 정수로, 실수 문자열을 실수로 변환하는 함수
+    console.log(a + parseInt(b)); // 13 -> 숫자, parseInt(): 정수 문자열을 정수로 변환하는 함수
+    console.log("-----");
+
+    console.log(x + y); // 3.44.2 -> 문자열로 취급하여 연결
+    console.log(x + Number(y)); // 7.6 -> 숫자
+    console.log(x + parseFloat(y)); // 7.6 -> 숫자, parseFloat(): 실수 문자열을 실수로 변환하는 함수
+    console.log(x + parseInt(y)); // 7.4 -> 숫자, parseInt는 소수점을 잘라줌! y값을 4.2에서 4로 변환
+
+    // 2. 숫자를 문자열로 변환
+    let s = String(a);
+
+    console.log(s); // 10 -> 문자열
+    console.log(s + " : " + typeof(s)) // 10 : string
+    console.log("------")
+
+    // 3. 데이터를 논리값으로 변환
+    let n1 = 10, n2 = -10, n3 = 3.5, n4 = 0;
+    let s1 = "Javascript", s2 = "", s3 = " ", s4 = "HTML";
+    let x1, x2 = null;
+    let o1 = Object();
+
+/* < 데이터의 논리값 >
+ - 자바스크립트에서는 모든 데이터를 논리값(true, false)으로 취급할 수 있음.
+ - true로 취급하는 데이터: 0 이외에 모든 숫자(양수, 음수, 실수), 빈문자열이 아닌 모든 문자열(공백도 문자열)
+ - false로 취급하는 데이터: 0, 빈문자열, NaN, undefined, null */
+
+    console.log(n1 + ", " + typeof(n1) + ", " + Boolean(n1)); // 10, number, true
+    console.log(n2 + ", " + typeof(n2) + ", " + Boolean(n2)); // -10, number, true
+    console.log(n3 + ", " + typeof(n3) + ", " + Boolean(n3)); // 3.5, number, true
+    console.log(n4 + ", " + typeof(n4) + ", " + Boolean(n4)); // 0, number, false
+
+    console.log(s1 + ", " + typeof(s1) + ", " + Boolean(s1)); // Javascript, string, true
+    console.log(s2 + ", " + typeof(s2) + ", " + Boolean(s2)); // , string, false
+    console.log(s3 + ", " + typeof(s3) + ", " + Boolean(s3)); //  , string, true
+
+    console.log(x1 + ", " + typeof(x1) + ", " + Boolean(x1)); // undefined, undefined, false
+    console.log(x2 + ", " + typeof(x2) + ", " + Boolean(x2)); // null, object, false
+    console.log(s1-s4 + ", " + typeof(s1-s4) + ", " + Boolean(s1-s4)); // NaN, number, false -> 숫자로 취급할 수 없지만 숫자타입으로 봄. (숫자로 보기 때문에 숫자로 취급할 수 없음.)
+    
+    console.log(o1 + ", " + typeof(o1) + ", " + Boolean(o1)); // object, object, true
+    </script>
+</body>
+</html>

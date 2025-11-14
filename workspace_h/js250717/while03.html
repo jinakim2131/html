@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>while 03</title>
+    <style>
+        #container {
+            width: 200px;
+            margin: 0 auto;
+        }
+        table {
+            width: 200px;
+            border: 3px solid #000;
+            border-collapse: collapse;
+        }
+        tr {
+            height: 60px;
+        }
+        th,td {
+            border: 3px solid #000;
+        }
+        td {
+            text-align: center;
+            font-size: 1.2em;
+        }
+        tr:first-child {
+            background-color: skyblue;
+        }
+        tr:nth-child(even) {
+            background-color: azure;
+        }
+    </style>
+</head>
+<body>
+<div id="container">
+    <script>
+        // 문제1) 단(정수)를 입력하여 해당하는 단의 구구단을 테이블을 활용하여 웹화면으로 출력하시오.
+        //  width:200px, height:60px
+
+        let n = Number(prompt("구구단을 출력합니다. \n구구단의 단(정수)을 입력하시오.(2~9)"));
+
+        document.write(`<table>`);
+        document.write(`<tr><th>${n}단</th></tr>`)
+        let i = 1;
+        while(i <= 9) {
+            document.write(`<tr><td>${n} * ${i} = ${n*i} </td></tr>`);
+            i++;
+        }
+        document.write(`</table>`);
+
+        // document.write(`<table>`);
+        // document.write(`<tr><th>${n}단</th></tr>`)
+        // document.write(`<tr><th>${n} * ${i} = ${n*i} </th></tr>`)
+        // document.write(`</table>`);
+    </script>
+</div>
+</body>
+</html>

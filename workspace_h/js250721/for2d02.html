@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for 2d 02</title>
+    <style>
+        #container {
+            width: 800px;
+            margin: 0 auto;
+        }
+        /* 지나꺼
+        h1 {
+            text-align: center;
+            line-height: 1.1em;
+        }
+        h1::before, h1::after {
+            content: "★";
+            background-color: #000;
+            color: #fff;
+            font-size: 0.5em;
+            border-radius: 5px;
+            padding: 2px;
+            margin: 0 10px;
+        }
+        */
+        table {
+            width: 100%;
+            border: 1px solid #000;
+            border-collapse: collapse;
+        }
+        tr{ height: 40px;}
+        th, td {
+            border: 1px solid #000;
+            text-align: center;
+        }
+        .odd { background-color: #eee;}
+        .even { background-color: beige;}
+        tr:first-child {background-color: skyblue;}
+        /* 지나꺼
+        th {
+            background-color: dimgray;
+            color: #fff;
+            text-shadow: 1px 1px 2px hotpink;
+            font-size: 1.2em;
+        }
+        tr:nth-child(even) {
+            background-color: #eee;
+        }
+        */
+    </style>
+</head>
+<body>
+<div id="container">
+    <script>
+        // 문제1) 구구단에서 9단까지를 웹화면으로 테이블을 활용하여 가로로 출력하시오. (중첩 for문 활용)
+
+        document.write(`<table>`);
+        document.write(`<colgroup>`)
+        document.write(`<col class='odd'><col class=even><col class='odd'><col class=even><col class='odd'><col class=even><col class='odd'><col class=even>`);
+        document.write(`</colgroup>`);
+        document.write(`<tr>`);
+        for(let i=2; i<=9; i++) {
+            document.write(`<th>${i}단</th>`);
+        }
+
+        for(let i=1; i<=9; i++) {
+            document.write(`<tr>`);
+            for(let j=2; j<=9; j++) {
+                document.write(`<td>${j} * ${i} = ${j*i}</td>`);
+            }
+            document.write(`</tr>`);
+        }
+        document.write(`</table>`);
+
+        /* 지나 풀이
+        document.write(`<h1>구구단</h1>`);
+        document.write(`<table>`);
+        document.write(`<tr><th>2단</th><th>3단</th><th>4단</th><th>5단</th><th>6단</th><th>7단</th><th>8단</th><th>9단</th></tr>`);        
+
+        for(let i=1; i<=9; i++) {
+            document.write(`<tr>`);
+            for(let j=2; j<=9; j++) {          
+                document.write(`<td>${j} * ${i} = ${j*i}</td>`);
+            }
+            document.write(`</tr>`);
+        }
+        document.write(`</table>`);
+        */
+       
+    </script>
+</div>
+</body>
+</html>

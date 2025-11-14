@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>visibility 속성</title>
+    <style>
+        .box1 {
+            padding: 10px;
+            margin: 10px;
+        }
+        .box1 div {
+            width: 100px; height: 100px;
+            display: inline-block;
+            margin: 10px; 
+        }
+        .box1 .b1 {
+            background-color: pink;
+            border: 3px solid red;
+        }
+        .box1 .b2 {
+            background-color: skyblue;
+            border: 3px solid blue;
+            /* 박스를 보이지 않게 - 공간은 남아 있음 */
+            /* visibility: hidden; */
+            /* 박스를 보이지 않게 - 공간도 사라짐 */
+            display: none;
+        }
+        .box1 .b3 {
+            background-color: lime;
+            border: 3px solid green;
+        }
+    </style>
+</head>
+<body>
+    <h2>이미지의 가시성</h2>
+    <div class="box1">
+        <div class="b1"></div>
+        <div class="b2"></div>
+        <div class="b3"></div>
+    </div>
+</body>
+</html>

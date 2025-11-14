@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>z-index 속성</title>
+    <style>
+        #container {
+            position: relative;
+        }
+        .box {
+            position: absolute; /* top:0 left:0 인 상태 */
+            width: 100px;
+            height: 100px;
+            border: 1px solid #000;
+            font-size: 2em;
+            text-align: center;
+            line-height: 92px;
+        }
+        #b1 {
+            background-color: red;
+            z-index: 11; /* 값이 클수록 위로 옴 */
+        }
+        #b2 {
+            background-color: green;
+            top: 70px;
+            left: 30px;
+            z-index: 10;
+        }
+        #b3 {
+            background-color: blue;
+            top: 30px;
+            left: 70px;
+        }
+    </style>
+</head>
+<body>
+<div id="container">
+    <div class="box" id="b1">1</div>
+    <div class="box" id="b2">2</div>
+    <div class="box" id="b3">3</div>
+</div>
+</body>
+</html>

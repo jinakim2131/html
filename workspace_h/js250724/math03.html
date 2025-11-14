@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>math 03</title>
+</head>
+<body>
+    <script>
+        // Math.round(), Math.ceil(), Math.floor(), Math.trunc()를 활용하는 방법
+        // - 반올림, 올림, 내림, 버림해서 정수로 만드는 함수
+
+        let n = 5678.56789;
+
+
+        // 문제1) 정수 n을 소수점 2째자리까지 반올림하여 저장하시오.
+        // 567857 -> 5678.57
+        let n1 = Math.round(n * 100) / 100;
+        console.log(n1);
+
+        // 문제2) 정수 n을 소수점 3째자리까지 내림하여 저장하시오.
+        let n2 = Math.floor(n * 1000) / 1000;
+        console.log(n2);
+
+        // 문제3) 정수 n을 10의 자리까지 반올림하여 저장하시오.
+        let n3 = Math.round(n / 10) * 10;
+        console.log(n3);
+
+    </script>
+</body>
+</html>

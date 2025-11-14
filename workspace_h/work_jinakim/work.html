@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>첫번째 과제</title>
+    <link rel="stylesheet" href="./css/work01.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Moul&family=Shrikhand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.js"></script> 
+    <script>
+        $(document).ready(() => {
+            let titleImg = ["images2/bakery01.jfif", "images2/bakery02.jpg", "images2/bakery03.jfif", "images2/bakery04.jpg", 
+            "images2/bakery05.jpg", "images2/bakery06.jpg", "images2/bakery07.jfif", "images2/bakery08.jpg"];
+
+            $(titleImg).each((i, e) => {
+                let imageTag = $("<img>").attr("src", e);
+                $(imageTag).css({
+                "width": "1590px",
+                "height": "500px",
+                });
+                let titleTag = $("<div>").append(imageTag);
+                $("#title-slide").append(titleTag);
+            });
+
+            // titleImg 설정
+            $("#title-slide").css("position", "absolute").css("z-index", 1); /* 슬라이드가 드롭다운메뉴 가리는 문제 해결 */
+            $("#title-slide").bxSlider({
+                slideWidth: 1590,        // 슬라이드 너비
+                slideHeight: 420,       // 슬라이드 높이
+                maxSlides: 2,           // 최대 노출 개수
+                slideMargin: 10,        // 슬라이드 좌우 마진
+                moveSlides: 1,          // 슬라이드 이동 개수
+                auto: true,             // 자동 화면 전환 여부
+                speed: 1000,            // 화면 이동 시간
+                pause: 4000,            // 화면 전환 시간
+                pager: false,            // bullet의 유무
+                autoDirection: "previous", // 화면전환 진행 방향: 기본값은 next(오->왼), 왼->오: previous
+                randomStart: true,         // 슬라이드 시작 번호 랜덤 여부: 기본값은 false
+                controls: false
+            });
+
+
+            let newImg = ["images0/newProduct1.jpg", "images0/newProduct2.jpg", "images0/newProduct3.jfif", "images0/newProduct4.jpg", 
+            "images0/newProduct5.jfif", "images0/newProduct6.jpg", "images0/newProduct7.jpg", "images0/newProduct8.jpg"]
+
+            $(newImg).each((i, e) => {
+                let newTag = $("<div>").append($("<img>").attr("src", e));
+                $("#new-menu-slide").append(newTag);
+            });
+
+            // newImg 설정
+            $("#new-menu-slide").bxSlider({
+                slideWidth: 370,        // 슬라이드 너비
+                slideHeight: 460,       // 슬라이드 높이
+                maxSlides: 4,           // 최대 노출 개수
+                slideMargin: 20,        // 슬라이드 좌우 마진
+                moveSlides: 1,          // 슬라이드 이동 개수
+                auto: true,             // 자동 화면 전환 여부
+                speed: 1000,            // 화면 이동 시간
+                pause: 3000,            // 화면 전환 시간
+                pager: false,            // bullet의 유무
+                autoHover: true,        // 마우스를 올렸을 때 화면전환 여부: 기본값은 false
+                autoDirection: "previous", // 화면전환 진행 방향: 기본값은 next(오->왼), 왼->오: previous
+                randomStart: true,         // 슬라이드 시작 번호 랜덤 여부: 기본값은 false
+            });
+
+            let recommendImg = ["images/product1.jpg", "images/product2.jfif", "images/product3.jfif", "images/product4.jfif", 
+            "images/product5.jfif", "images/product6.jfif", "images/product7.jfif", "images/product8.jfif", 
+            "images/product9.jfif", "images/product10.jfif", "images/product11.jfif", "images/product12.jfif"]
+
+            $(recommendImg).each((i, e) => {
+                let newTag = $("<div>").append($("<img>").attr("src", e));
+                    $("#recommend-menu-slide").append(newTag);
+            });
+
+            // recommendImg 설정
+            $("#recommend-menu-slide").bxSlider({
+                slideWidth: 370,        // 슬라이드 너비
+                slideHeight: 460,       // 슬라이드 높이
+                maxSlides: 4,           // 최대 노출 개수
+                slideMargin: 20,        // 슬라이드 좌우 마진
+                moveSlides: 1,          // 슬라이드 이동 개수
+                auto: true,             // 자동 화면 전환 여부
+                speed: 1000,            // 화면 이동 시간
+                pause: 3000,            // 화면 전환 시간
+                pager: false,            // bullet의 유무
+                autoHover: true,        // 마우스를 올렸을 때 화면전환 여부: 기본값은 false
+                autoDirection: "previous", // 화면전환 진행 방향: 기본값은 next(오->왼), 왼->오: previous
+                randomStart: true,         // 슬라이드 시작 번호 랜덤 여부: 기본값은 false
+            });
+
+            let bestImg = ["images/product13.jfif", "images/product14.jfif", "images/product15.jfif", "images/product16.jfif",
+            "images/product17.jfif", "images/product18.jfif", "images/product19.jfif", "images/product20.jfif",
+            "images/product21.jfif", "images/product22.jfif", "images/product23.jfif", "images/product24.jfif"]
+
+            $(bestImg).each((i, e) => {
+                let newTag = $("<div>").append($("<img>").attr("src", e));
+                    $("#best-menu-slide").append(newTag);
+            });
+
+            // bestImg 설정
+            $("#best-menu-slide").bxSlider({
+                slideWidth: 370,        // 슬라이드 너비
+                slideHeight: 460,       // 슬라이드 높이
+                maxSlides: 4,           // 최대 노출 개수
+                slideMargin: 20,        // 슬라이드 좌우 마진
+                moveSlides: 1,          // 슬라이드 이동 개수
+                auto: true,             // 자동 화면 전환 여부
+                speed: 1000,            // 화면 이동 시간
+                pause: 3000,            // 화면 전환 시간
+                pager: false,            // bullet의 유무
+                autoHover: true,        // 마우스를 올렸을 때 화면전환 여부: 기본값은 false
+                autoDirection: "previous", // 화면전환 진행 방향: 기본값은 next(오->왼), 왼->오: previous
+                randomStart: true,         // 슬라이드 시작 번호 랜덤 여부: 기본값은 false
+            });
+        });
+    </script>
+</head>
+<body>
+<div id="container">
+    <!-- 상단 타이틀 -->
+    <header>
+        <div class="login">
+            <a href="login.html" class="click" target="_blank">로그인</a>
+            <a href="#" id="nonClick">/</a>
+            <a href="join.html" class="click" target="_blank">회원가입</a>
+        </div>
+        <h1><a href="work.html" id="headerTitle">RORO Bakery</a></h1>
+    </header>
+    <!-- 상단 메뉴 & 서브메뉴 -->
+    <nav>
+        <div class="menu">
+            <div class="dropdown">
+                <a href="#">브랜드</a>
+                <div class="brand dropdown-content">
+                    <a href="#">브랜드 이야기</a>
+                    <a href="#">비전 및 경영이념</a>
+                    <a href="#">CEO 인사말</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#">제품안내</a>
+                <div class="product dropdown-content">
+                    <a href="#">이달의 신제품</a>
+                    <a href="#">빵</a>
+                    <a href="#">샌드위치</a>
+                    <a href="#">구움과자</a>
+                    <a href="#">케이크</a>
+                    <a href="#">타르트</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#">선물세트</a>
+                <div class="giftset dropdown-content">
+                    <a href="#">빵 선물세트</a>
+                    <a href="#">구움과자 선물세트</a>
+                    <a href="#">대량주문</a>
+                    <a href="#">DIY 제작문의</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#">커뮤니티</a>
+                <div class="community dropdown-content">
+                    <a href="#">공지사항</a>
+                    <a href="#">구움과자 선물세트</a>
+                    <a href="#">대량주문</a>
+                    <a href="#">DIY제작 문의</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#">기타문의</a>
+                <div class="etc dropdown-content">
+                    <a href="#">매장찾기</a>
+                    <a href="#">카카오 상담하기</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div id="title-slide"></div>
+    <!-- 중단 -->
+    <article>
+        <section class="total-menu">
+            <!-- 신메뉴 -->
+            <section class="new-menu">
+                <h2>신메뉴</h2>
+                <div id="new-menu-slide"></div>
+                <!-- 신메뉴: 1번줄 -->
+                <div class="new">                
+                    <img src="images0/newProduct1.jpg" alt="청포도타르트 이미지">
+                    <div class="caption">
+                        <h4>청포도 타르트</h4>
+                        <p>10,500원</p>
+                    </div>
+                </div>
+                <div class="new">                
+                    <img src="images0/newProduct2.jpg" alt="마들렌 이미지">
+                    <div class="caption">
+                        <h4>마들렌</h4>
+                        <p>2,500원</p>
+                    </div>
+                </div>
+                <div class="new">
+                    <img src="images0/newProduct3.jfif" alt="호두파이 이미지">
+                    <div class="caption">
+                        <h4>호두파이</h4>
+                        <p>9,500원</p>
+                    </div>
+                </div>
+                <div class="new">
+                    <img src="images0/newProduct4.jpg" alt="단호박 카스테라 이미지">
+                    <div class="caption">
+                        <h4>단호박 카스테라</h4>
+                        <p>6,500원</p>
+                    </div>
+                </div>
+                <!-- 신메뉴: 2번줄 -->
+                <div class="new">
+                    <img src="images0/newProduct5.jfif" alt="초코 소라빵 이미지">
+                    <div class="caption">
+                        <h4>초코 소라빵</h4>
+                        <p>5,500원</p>
+                    </div>
+                </div>
+                <div class="new">
+                    <img src="images0/newProduct6.jpg" alt="맘모스빵 이미지">
+                    <div class="caption">
+                        <h4>맘모스빵</h4>
+                        <p>8,000원</p>
+                    </div>
+                </div>
+                <div class="new">
+                    <img src="images0/newProduct7.jpg" alt="우유크림 도넛 이미지">
+                    <div class="caption">
+                        <h4>우유크림 도넛</h4>
+                        <p>4,000원</p>
+                    </div>
+                </div>
+                <div class="new">
+                    <img src="images0/newProduct8.jpg" alt="쫀득쿠키 이미지">
+                    <div class="caption">
+                        <h4>쫀득쿠키</h4>
+                        <p>5,500원</p>
+                    </div>
+                </div>
+            </section>
+            <!-- 이달의 추천메뉴 -->
+            <section class="recommend-menu">
+                <h2>이달의 추천메뉴</h2>
+                <div id="recommend-menu-slide"></div>
+                <!-- 추천메뉴: 1번줄 -->
+                <div class="recommend">
+                    <a href="product_detail.html" target="_blank"><img src="images/product1.jpg" alt="대파크림 베이글 이미지"></a>
+                    <div class="caption">
+                        <h4>대파크림 베이글</h4>
+                        <p>6,500원</p>
+                    </div>
+                </div>
+                <div class="recommend">                
+                    <img src="images/product2.jfif" alt="에그타르트 이미지">
+                    <div class="caption">
+                        <h4>에그타르트</h4>
+                        <p>4,500원</p>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <img src="images/product3.jfif" alt="밤식빵 이미지">
+                    <div class="caption">
+                        <h4>밤식빵</h4>
+                        <p>7,500원</p>
+                    </div>
+                </div>
+                <div class="recommend">  
+                    <img src="images/product4.jfif" alt="마늘 바게트 이미지">
+                    <div class="caption">
+                        <h4>마늘 바게트</h4>
+                        <p>8,500원</p>
+                    </div>
+                </div>
+                <!-- 추천메뉴: 2번줄 -->
+                <div class="recommend">  
+                    <img src="images/product5.jfif" alt="바게트 샌드위치 이미지">
+                    <div class="caption">
+                        <h4>바게트 샌드위치</h4>
+                        <p>8,500원</p>
+                    </div>
+                </div>
+                <div class="recommend">  
+                    <img src="images/product6.jfif" alt="딸기 롤케이크 이미지">
+                    <div class="caption">
+                        <h4>딸기 롤케이크</h4>
+                        <p>10,000원</p>
+                    </div>
+                </div>
+                <div class="recommend">      
+                    <img src="images/product7.jfif" alt="초코 롤케이크 이미지">
+                    <div class="caption">
+                        <h4>초코 롤케이크</h4>
+                        <p>10,000원</p>
+                    </div>
+                </div>
+                <div class="recommend">  
+                    <img src="images/product8.jfif" alt="티라미수 이미지">
+                    <div class="caption">
+                        <h4>티라미수</h4>
+                        <p>8,500원</p>
+                    </div>
+                </div>
+                <!-- 추천메뉴: 3번줄 -->
+                <div class="recommend">  
+                    <img src="images/product9.jfif" alt="말차 크림 케이크 이미지">
+                    <div class="caption">
+                        <h4>말차 크림 케이크</h4>
+                        <p>7,500원</p>
+                    </div>
+                </div>
+                <div class="recommend">  
+                    <img src="images/product10.jfif" alt="우유 케이크 이미지">
+                    <div class="caption">
+                        <h4>우유 케이크</h4>
+                        <p>7,000원</p>
+                    </div>
+                </div>
+                <div class="recommend">  
+                    <img src="images/product11.jfif" alt="진한초코 케이크 이미지">
+                    <div class="caption">
+                        <h4>진한초코 케이크</h4>
+                        <p>8,000원</p>
+                    </div>
+                </div>
+                <div class="recommend">  
+                    <img src="images/product12.jfif" alt="크레이프 이미지">
+                    <div class="caption">
+                        <h4>크레이프</h4>
+                        <p>7,500원</p>
+                    </div>
+                </div>
+            </section>
+            <!-- 베스트 메뉴 -->
+            <section class="best-menu">
+                <h2>베스트 메뉴</h2>
+                <div id="best-menu-slide"></div>
+                <!-- 베스트 메뉴: 1번줄 -->
+                <div class="best">
+                    <img src="images/product13.jfif" alt="소금빵 이미지">
+                    <div class="caption">
+                        <h4>소금빵</h4>
+                        <p>3,500원</p>
+                    </div>
+                </div>
+                <div class="best">
+                    <img src="images/product14.jfif" alt="피자빵 이미지">
+                    <div class="caption">
+                        <h4>피자빵</h4>
+                        <p>4,500원</p>
+                    </div>
+                </div>
+                <div class="best">
+                    <img src="images/product15.jfif" alt="크로아상 이미지">
+                    <div class="caption">
+                        <h4>크로아상</h4>
+                        <p>3,500원</p>
+                    </div>
+                </div>
+                <div class="best">
+                    <img src="images/product16.jfif" alt="카스테라 이미지">
+                    <div class="caption">
+                        <h4>카스테라</h4>
+                        <p>4,000원</p>
+                    </div>
+                </div>
+                <!-- 베스트 메뉴: 2번줄 -->
+                <div class="best">
+                    <img src="images/product17.jfif" alt="초코 크로아상 이미지">
+                    <div class="caption">
+                        <h4>초코 크로아상</h4>
+                        <p>5,500원</p>
+                    </div>
+                </div>    
+                <div class="best">
+                    <img src="images/product18.jfif" alt="단팥크림빵 이미지">
+                    <div class="caption">
+                        <h4>단팥크림빵</h4>
+                        <p>4,000원</p>
+                    </div>
+                </div>
+                <div class="best">
+                    <img src="images/product19.jfif" alt="통밀식빵 이미지">
+                    <div class="caption">
+                        <h4>통밀식빵</h4>
+                        <p>7,000원</p>
+                    </div>
+                </div>
+                <div class="best">
+                    <img src="images/product20.jfif" alt="우유식빵 이미지">
+                    <div class="caption">
+                        <h4>우유식빵</h4>
+                        <p>6,000원</p>
+                    </div>
+                </div>
+                <!-- 베스트 메뉴: 3번줄 -->
+                <div class="best">
+                    <img src="images/product21.jfif" alt="햄치즈 샌드위치 이미지">
+                    <div class="caption">
+                        <h4>햄치즈 샌드위치</h4>
+                        <p>7,500원</p>
+                    </div>
+                </div>
+                <div class="best">
+                    <img src="images/product22.jfif" alt="치아바타 샌드위치 이미지">
+                    <div class="caption">
+                        <h4>치아바타 샌드위치</h4>
+                        <p>7,000원</p>
+                    </div>
+                </div>
+                <div class="best">
+                    <img src="images/product23.jfif" alt="딸기 생크림 케이크 이미지">
+                    <div class="caption">
+                        <h4>딸기 생크림 케이크</h4>
+                        <p>8,500원</p>
+                    </div>
+                </div>
+                <div class="best">
+                    <img src="images/product24.jfif" alt="바스크 치즈 케이크 이미지">
+                    <div class="caption">
+                        <h4>바스크 치즈 케이크</h4>
+                        <p>7,500원</p>
+                    </div>
+                </div>
+            </section>
+        </section>        
+    </article>
+    <!-- 하단: 바닥글 -->
+    <footer>
+        <p>| (주)로로베이커리 |</p>
+        <p>| 경기도 성남시 중원구 하대원동 |</p>
+        <p>| 대표자명: 김로로 |</p><br>
+        <p>| 대표번호: 031-3333-3333 |</p>
+        <p>| 통산판매업신고: 제 2025-경기성남-0714호 |</p><br>
+        <p>Copyright (주)로로베이커리 All right reserved.</p>
+    </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>transition 04</title>
+    <style>
+        #wrapper {
+            width: 600px;
+            height: 250px;
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #000;
+        }
+        .box {
+            width: 60px;
+            height: 60px;
+            background-color: #eee;
+            border: 1px solid #000;
+            margin: 30px 0;
+        }
+        p {
+            text-align: center;
+        }
+        #no-delay {
+            border: 1px solid red;
+            transition-duration: 3s;
+        }
+        #delay {
+            border: 1px solid blue;
+            /* 지속시간을 먼저 적고, 지연시간을 나중에 적음. */
+            transition: 3s 2s;
+            /* transition-duration: 3s;
+            transition-delay: 2s; */
+        }
+        #wrapper:hover .box {
+            transform: rotate(720deg);
+            margin-left: 500px;
+        }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <div class="box" id="no-delay"><p>A</p></div>
+        <div class="box" id="delay"><p>B</p></div>
+    </div>
+</body>
+</html>

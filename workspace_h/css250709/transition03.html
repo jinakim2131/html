@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>transition 03</title>
+    <style>
+        #wrapper > div {
+            float: left;
+            width: 100px;
+            height: 50px;
+            margin: 5px 10px;
+            padding: 5px;
+            background-color: #00f;
+            border-radius: 5px;
+            color: #fff;
+            font-weight: bold;
+            text-align: center;
+        }
+        #wrapper:hover div {
+            height: 400px;
+        }
+        .ease { 
+            /* 순서 상관없지만, 먼저쓴 게 duration임. 안쓰면 delay는 생략한 걸로 봄. */
+            /* property, function, delay는 생략 가능 */
+            transition: height 3s ease 2s;
+            /* transition-property: height; */
+            /* transition-duration: 3s; */
+            /* transition-timing-function: ease; */
+            /* transition-delay: 2s; */
+        }
+        .linear { 
+            transition-duration: 3s;
+            transition-timing-function: linear;
+        }
+        .ease-in { 
+            transition-duration: 3s;
+            transition-timing-function: ease-in;
+        }
+        .ease-out { 
+            transition-duration: 3s;
+            transition-timing-function: ease-out;
+        }
+        .ease-in-out { 
+            transition-duration: 3s;
+            transition-timing-function: ease-in-out;
+        }
+        .cubic-bezier {
+            transition-duration: 3s;
+            transition-timing-function: cubic-bezier(0.5, 0.3, 0.6, 0.8);            
+        }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <div class="ease">ease</div>
+        <div class="linear">linear</div>
+        <div class="ease-in">ease-in</div>
+        <div class="ease-out">ease-out</div>
+        <div class="ease-in-out">ease-in-out</div>
+        <div class="cubic-bezier">cubic-bezier</div>
+    </div>
+</body>
+</html>

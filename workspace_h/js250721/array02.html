@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>배열 02</title>
+</head>
+<body>
+    <script>
+        // 문제1) 학생들의 성적이 들어있는 scores 배열을 활용하여, 
+        // 각 학생의 점수와 총점, 평균을 계산하시오.
+        // 평균은 소수점 2째자리까지 반올림하시오.
+
+        let scores = [87, 65, 74, 92, 68, 62, 95, 94];
+        let tot = 0, avg = 0.0;
+
+        // 1번 기본 for문
+        // i는 index
+        console.log("--- 1. 기본 for문");
+        for(let i=0; i<scores.length; i++) {
+            tot += scores[i];
+            console.log(`${i+1}번째 학생: ${scores[i]}`);
+        }
+        avg = tot / scores.length;
+
+        console.log(`총점: ${tot}`);
+        console.log(`평균: ${avg.toFixed(2)}`);
+
+        // 2번 for-in문
+        // i는 index, 문자열로 인식 -> Number함수 필요
+        console.log("--- 2. for-in문");
+        tot = 0, avg = 0.0;
+        for(let i in scores) {
+            tot += scores[i];
+            console.log(`${Number(i)+1}번째 학생: ${scores[i]}`); // i를 문자로 인식해서 연결하므로 Number로!
+        }
+
+        avg = tot / scores.length;
+        console.log(`총점: ${tot}`);
+        console.log(`평균: ${avg.toFixed(2)}`);
+
+        // 3번 for-of문
+        // i는 index가 아니라 i 자체가 값 -> 순서를 위해 idx 설정 필요
+        console.log("--- 3. for-of문");
+        tot = 0, avg = 0.0, idx=1;
+        for(let i of scores) {
+            tot += i;
+            console.log(`${idx++}번째 학생: ${i}`);
+        }
+
+        avg = tot / scores.length;
+        console.log(`총점: ${tot}`);
+        console.log(`평균: ${avg.toFixed(2)}`);
+    </script>
+</body>
+</html>

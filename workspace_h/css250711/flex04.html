@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>플렉스 박스 레이아웃 04</title>
+    <style>
+        .container {
+            /* width: 700px; */
+            /* height: 400px; */
+            background-color: #eee;
+            border: 1px solid #222;
+            margin-bottom: 20px;
+            /* 플렉스 박스 레이아웃 지정 */
+            display: flex;
+        }
+        .box {
+            width: 80px;
+            padding: 5px 45px;
+            background-color: #222;
+            margin: 5px;
+        }
+        .box p {
+            color: #fff;
+            text-align: center;
+        }
+        /* 4. justify-content 속성 */
+        #con1 { justify-content: flex-start;} /* 기본값, 왼쪽 정렬(주축에 시작점을 기준으로 배치)*/
+        #con2 { justify-content: flex-end;} /* 오른쪽 정렬(주축에 끝점을 기준으로 배치) */
+        #con3 { justify-content: center;} /* 가운데 정렬(주축의 가운데 배치)*/
+        #con4 { justify-content: space-between;} /* 양끝 박스를 끝으로, 중간은 간격 동일하게 정렬(주축의 시작점과 끝점에 배치한 후,  같은 간격으로 배치) */
+        #con5 { justify-content: space-around;} /* 박스간 간격 동일하게 정렬(주축의 모든 박스를 같은 간격으로 배치) */
+    </style>
+</head>
+<body>
+    <h1>4. justify-content 속성</h1>
+    <div class="container" id="con1">
+        <div class="box"><p>1</p></div>
+        <div class="box"><p>2</p></div>
+        <div class="box"><p>3</p></div>
+        <div class="box"><p>4</p></div>
+    </div>
+    <div class="container" id="con2">
+        <div class="box"><p>1</p></div>
+        <div class="box"><p>2</p></div>
+        <div class="box"><p>3</p></div>
+        <div class="box"><p>4</p></div>
+    </div>
+    <div class="container" id="con3">
+        <div class="box"><p>1</p></div>
+        <div class="box"><p>2</p></div>
+        <div class="box"><p>3</p></div>
+        <div class="box"><p>4</p></div>
+    </div>
+    <div class="container" id="con4">
+        <div class="box"><p>1</p></div>
+        <div class="box"><p>2</p></div>
+        <div class="box"><p>3</p></div>
+        <div class="box"><p>4</p></div>
+    </div>
+    <div class="container" id="con5">
+        <div class="box"><p>1</p></div>
+        <div class="box"><p>2</p></div>
+        <div class="box"><p>3</p></div>
+        <div class="box"><p>4</p></div>
+    </div>
+</body>
+</html>

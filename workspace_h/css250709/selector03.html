@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>선택자 활용 03</title>
+    <style>
+        #box1 > ul {
+            list-style-type: none;
+        }
+        #box1 > ul > li {
+            display: inline-block;
+            width: 100px;
+        }
+        #box1 > ul > li > a[href] {
+            background-color: aqua;
+            padding: 5px 10px;
+            border: 1px solid #e7e7e7;
+            color: #00f;
+            /* text-decoration: none; */
+        }
+        #box2 > ul > li > a[target="_blank"] {
+            background: url(images/newwindow.png) no-repeat left center;
+            padding-left: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div id="box1">
+        <ul>
+            <li><a>메인메뉴</a></li>
+            <li><a href="#">메뉴1</a></li>
+            <li><a href="#">메뉴2</a></li>
+            <li><a href="#">메뉴3</a></li>
+            <li><a href="#">메뉴4</a></li>
+        </ul>
+    </div>
+    <div id="box2">
+        <ul>
+            <li><a href="https://html.spec.whatwg.org" target="_blank">HTML5</a></li>
+            <li><a href="https://www.w3.org/TR/selectors" target="_self">CSS3</a></li>
+            <li><a href="https://www.w3.org/TR/css3-mediaqueries" target="_self">MediaQuery</a></li>
+        </ul>
+    </div>
+</body>
+</html>

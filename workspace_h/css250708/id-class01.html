@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>id와 class의 비교</title>
+    <style>
+        /* 외부 스타일 */
+        p { background-color: aqua;}
+        /* cascade (스타일 오버로딩) */
+        p { background-color: lime;}
+
+        /* 선택자의 우선순위 id > class > tag */
+        #b1 { background-color: yellow;}
+        .c1 { background-color: blue;}
+        div { background-color: red;}
+
+        .c2 { background-color: orange;}
+        .p1 { color: red; font-weight: bold;}
+    </style>
+</head>
+<body>
+    <!-- inline 스타일 -->
+    <p style="background-color: pink;">HTML</p>
+    <!-- 똑같은 클래스명을 여러 개의 태그에 사용할 수 있음. -->
+    <p class="p1">HTML5</p>
+    <p class="p1">HTML5</p>
+    <br>
+    <hr>
+    <br>
+    <!-- 하나의 태그에 클래스명을 여러 개 사용할 수 있음. -->
+    <div id="b1" class="c1 p1">CSS3</div>
+    <div class="c2">CSS3</div>
+    <div class="c2 p1">CSS3</div>
+
+</body>
+</html>

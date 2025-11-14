@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 페이지</title>
+    <link rel="stylesheet" href="./css/login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Moul&family=Shrikhand&display=swap" rel="stylesheet">
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let formId = document.querySelector("#form-id");
+            let formPassword = document.querySelector("#form-password");
+            let btnLogin = document.querySelector("#btnLogin");
+
+            // 로그인 버튼 클릭 이벤트
+            btnLogin.addEventListener("click", () => {
+                // 아이디 유효성 검사
+                if(!formId.value) {
+                    alert("아이디를 입력하시오.");
+                    formId.focus();
+                    return;
+                }
+
+                // if(formId.value.length >= 1 && !formPassword.value) {
+                //     alert("비밀번호를 입력하시오.");
+                //     formPassword.focus();
+                //     return;
+                // }                
+            });
+
+            // 로그인 버튼 마우스오버 및 아웃 이벤트
+            btnLogin.addEventListener("mouseover", () => {
+                if(btnLogin.textContent == "로그인") {
+                    btnLogin.style.backgroundColor = "#ffffff";
+                    btnLogin.style.color = "#fd7cbd";
+                    btnLogin.style.border = "1px solid gray";
+                } 
+            });
+            btnLogin.addEventListener("mouseout", () => {
+                btnLogin.style.backgroundColor = "#fd7cbd";
+                btnLogin.style.color = "#ffffff";
+                btnLogin.style.border = "none";
+            });
+        });
+    </script>
+</head>
+<body>
+<div id="container">
+    <!-- 상단 타이틀 -->
+    <header>
+        <div class="login">
+            <a href="login.html" class="click" target="_blank">로그인</a>
+            <a href="#" id="nonClick">/</a>
+            <a href="join.html" class="click" target="_blank">회원가입</a>
+        </div>
+        <h1><a href="work.html" id="headerTitle">RORO Bakery</a></h1>
+    </header>
+    <!-- 상단 메뉴 & 서브메뉴 -->
+    <nav>
+        <div class="menu">
+            <div class="dropdown">
+                <a href="#">브랜드</a>
+                <div class="brand dropdown-content">
+                    <a href="#">브랜드 이야기</a>
+                    <a href="#">비전 및 경영이념</a>
+                    <a href="#">CEO 인사말</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#">제품안내</a>
+                <div class="product dropdown-content">
+                    <a href="#">이달의 신제품</a>
+                    <a href="#">빵</a>
+                    <a href="#">샌드위치</a>
+                    <a href="#">구움과자</a>
+                    <a href="#">케이크</a>
+                    <a href="#">타르트</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#">선물세트</a>
+                <div class="giftset dropdown-content">
+                    <a href="#">빵 선물세트</a>
+                    <a href="#">구움과자 선물세트</a>
+                    <a href="#">대량주문</a>
+                    <a href="#">DIY 제작문의</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#">커뮤니티</a>
+                <div class="community dropdown-content">
+                    <a href="#">공지사항</a>
+                    <a href="#">구움과자 선물세트</a>
+                    <a href="#">대량주문</a>
+                    <a href="#">DIY제작 문의</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#">기타문의</a>
+                <div class="etc dropdown-content">
+                    <a href="#">매장찾기</a>
+                    <a href="#">카카오 상담하기</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- 중단 : 로그인 -->
+    <div class="login-form">
+        <h1>로그인</h1>
+        <label for="form-id">아이디:<input type="text" name="form-id" id="form-id" autofocus></label><br>
+        <label for="form-password">비밀번호: <input type="password" name="form-password" id="form-password"></label>
+        <div id="btns1">
+            <button id="btnLogin">로그인</button>
+        </div>
+        <div id="search">
+            <a href="#">아이디/비밀번호 찾기</a>
+            <a href="join.html" id="search-join" target="_blank">회원가입</a>
+        </div>
+        <div id="btns2">
+            <button id="kakao">카카오 1초 회원가입/로그인</button><br>
+            <button id="naver">네이버 1초 회원가입/로그인</button>
+        </div>
+    </div>
+
+    <!-- 하단: 바닥글 -->
+    <footer>
+        <p>| (주)로로베이커리 |</p>
+        <p>| 경기도 성남시 중원구 하대원동 |</p>
+        <p>| 대표자명: 김로로 |</p><br>
+        <p>| 대표번호: 031-3333-3333 |</p>
+        <p>| 통산판매업신고: 제 2025-경기성남-0714호 |</p><br>
+        <p>Copyright (주)로로베이커리 All right reserved.</p>
+    </footer>
+</div>  
+</body>
+</html>

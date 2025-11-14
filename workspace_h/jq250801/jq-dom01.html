@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery DOM 01</title>
+    <style>
+
+    </style>
+    <!-- jQuery를 사용하는 1번 방법 -->
+    <!-- <script src="jq/jquery-3.7.1.min.js"></script> -->
+    <!-- jQuery를 사용하는 2번 방법 :CDN 링크로 사용하는 방법 (트렌드, 권장) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script>
+        // jQuery의 이벤트 모델
+        /*
+        // 1번 방법 - 정식(익명 함수) -> 권장
+        $(document).ready(function() { });
+        // 2번 방법 - 정식(화살표 함수) -> 권장, 수업시간에 사용하는 방법
+        $(document).ready(() => { });
+        // 3번 방법 - 약식(익명 함수)
+        $(function() { });
+        // 4번 방법 - 약식(화살표 함수)
+        $(() => { });
+        */
+        // jQuery 안에서는 자바스크립트의 문법을 그대로 사용 가능
+        $(document).ready(() => {
+            // 1. 태그 선택 -> 모든 태그에 적용
+            $("p").css("backgroundColor","yellow");
+            $("p").css("color", "red");
+            $("p").css("width", "150px");
+            $("p").css("height", "30px");
+            // 2. 클래스 선택 -> 모든 클래스에 적용
+            $(".b1").css("backgroundColor", "skyblue");
+            $(".b1").css("color", "blue");
+            $(".b1").css("width", "300px");
+            $(".b1").css("height", "60px");
+            // 3. 아이디 선택 -> 첫번째 아이디만 적용, 에러가 발생하지 않음. 
+            $("#box").css("backgroundColor", "pink");
+            $("#box").css("color", "green");
+            $("#box").css("width", "200px");
+            $("#box").css("height", "40px");
+        });
+    </script>
+</head>
+<body>
+    <div imd="container">
+        <h2>jQuery Programming</h2>
+        <p id="box" class="b1">HTML5</p>
+        <p id="box" class="b1">CSS3</p>
+        <p id="box" class="b1">Javascript</p>
+        <p id="box" class="b1">jQuery</p>
+        <p id="box" class="b1">Bootstrap</p>
+    </div>
+</body>
+</html>

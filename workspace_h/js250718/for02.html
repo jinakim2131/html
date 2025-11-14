@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for 02</title>
+</head>
+<body>
+    <script>
+        // 문제1) 정수를 입력하여 입력한 수에 대한 팩토리얼을 구하시오.
+        // factorial: 1부터 1씩 증가하면서 해당하는 수까지 곱한 값
+        //  5! = 1 * 2 * 3 * 4 * 5
+        // 출력형식 설계 -> 입력값이 5라고 가정했을 때 -> 웹화면으로 출력
+        // 5! = 1 * 2 * 3 * 4 * 5 = 120
+
+        let n = Number(prompt("팩토리얼을 구합니다.\n정수를 입력하시오."));
+        let fact = 1; //곱해서 누적해야하니 초기값 1로 설정
+
+        // for문
+        document.write(n + "! = ");
+        for(let i=1; i<=n; i++) {
+            fact *= i;
+            if(i < n) {
+            document.write(i + " * ");
+            } else {
+            document.write(i + " = ");                
+            }
+        }
+        document.write(fact);
+               
+    </script>
+</body>
+</html>

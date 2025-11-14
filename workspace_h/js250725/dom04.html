@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM 04</title>
+    <style>
+        #box { 
+            width: 300px; height: 300px;
+            border: 1px solid #000;
+            text-align: center;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let btnStyle = document.getElementById("btnStyle");
+            let box = document.getElementById("box");
+
+            // 1.익명 함수로 사용
+            /*
+            btnStyle.addEventListener("click", () => {
+                box.innerHTML = "Javascript";
+                box.style.fontSize = "24px";
+                box.style.fontWeight = "bold";
+                box.style.color = "blue";
+                box.style.backgroundColor = "skyblue";
+                box.style.width = "400px";
+                box.style.height = "400px";
+                box.style.borderRadius = "50%";
+                box.style.lineHeight = "400px";
+                box.style.textShadow = "2px 2px 3px yellow";
+                box.style.boxShadow = "-10px -10px 10px pink";                
+            });
+
+            btnStyle.addEventListener("mouseover", () => {
+                box.innerHTML = "Javascript";
+                box.style.fontSize = "24px";
+                box.style.fontWeight = "bold";
+                box.style.color = "blue";
+                box.style.backgroundColor = "skyblue";
+                box.style.width = "400px";
+                box.style.height = "400px";
+                box.style.borderRadius = "50%";
+                box.style.lineHeight = "400px";
+                box.style.textShadow = "2px 2px 3px yellow";
+                box.style.boxShadow = "-10px -10px 10px pink";                  
+            });
+
+            box.addEventListener("mouseover", () => {
+                box.innerHTML = "Javascript";
+                box.style.fontSize = "24px";
+                box.style.fontWeight = "bold";
+                box.style.color = "blue";
+                box.style.backgroundColor = "skyblue";
+                box.style.width = "400px";
+                box.style.height = "400px";
+                box.style.borderRadius = "50%";
+                box.style.lineHeight = "400px";
+                box.style.textShadow = "2px 2px 3px yellow";
+                box.style.boxShadow = "-10px -10px 10px pink";                   
+            });
+            */
+
+            // 2. 함수명으로 사용
+
+            btnStyle.addEventListener("click", changeStyle);
+            btnStyle.addEventListener("mouseover", changeStyle);
+            box.addEventListener("mouseover", changeStyle);
+            
+            // 함수명 정의
+            function changeStyle() {
+                // 다양한 스타일 변경
+                box.innerHTML = "Javascript";
+                box.style.fontSize = "24px";
+                box.style.fontWeight = "bold";
+                box.style.color = "blue";
+                box.style.backgroundColor = "skyblue";
+                box.style.width = "400px";
+                box.style.height = "400px";
+                box.style.borderRadius = "50%";
+                box.style.lineHeight = "400px";
+                box.style.textShadow = "2px 2px 3px yellow";
+                box.style.boxShadow = "-10px -10px 10px pink";
+            } 
+        });
+
+    </script>
+</head>
+<body>
+    <h2>document 객체의 다양한 스타일 변경</h2>
+    <button id="btnStyle">스타일 변경</button>
+    <br><br>
+    <div id="box">DOM 객체</div>
+</body>
+</html>

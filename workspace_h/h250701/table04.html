@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>테이블 응용 04</title>
+    <style>
+        table {
+            width: 800px;
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        tr {
+            height: 30px;
+        }
+        th, td{
+            border: 1px solid black;
+        }
+        th {
+            font-weight: normal;
+        }    
+        td {
+            text-align: right;
+        }
+        figcaption {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <h2>Quiz 2번</h2>
+    <table>
+        <!-- 테이블에서 열단위로 작업할 때 사용하는 태그 -->
+         <colgroup>
+            <col>
+            <col>
+            <col span="3" style="background-color: yellow;">
+        </colgroup>
+        <tr>
+            <th>구분</th>
+            <th>2016년</th>
+            <th>2017년</th>
+            <th>2018년</th>
+            <th>2019년</th>
+            <th>합계</th>
+        </tr>
+        <tr>
+            <th>사이버명예훼손</th>
+            <td>14,908</td>
+            <td>13,348</td>
+            <td>15,926</td>
+            <td>16,623</td>
+            <td></td>
+        </tr>
+                <tr>
+            <th>사이버도박</th>
+            <td>9,538</td>
+            <td>5,130</td>
+            <td>3,012</td>
+            <td>5,346</td>
+            <td></td>
+        </tr>
+                <tr>
+            <th>사이버음란물</th>
+            <td>3,777</td>
+            <td>2,646</td>
+            <td>3,883</td>
+            <td>2,690</td>
+            <td></td>
+        </tr>
+        <tr>
+            <th>사이버스토킹</th>
+            <td>56</td>
+            <td>59</td>
+            <td>60</td>
+            <td>25</td>
+            <td></td>
+        </tr>
+    </table>
+    <figcaption>사이버 범죄 발생 현황(단위: 건)</figcaption>
+</body>
+</html>

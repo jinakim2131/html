@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>함수 09</title>
+</head>
+<body>
+    <script>
+        // 익명함수 종합 응용 문제
+        // 문제1) arr 배열에서 합격점이 80점 이상인 학생을 저장하는 pass 배열을 생성하여,
+        // 오름차순으로 저장하시오.
+        // 합격한 학생에게는 가산점 2점씩을 부여하고, 최고점수와 최저점수를 구하시오.
+
+        // 문제2) arr 배열에서 재시험 점수인 80점 미만 학생을 골라서, 10%의 가산점을 부여하여
+        // 내림차순으로 출력하시오.
+
+        let arr = [75, 67, 85, 96, 52, 88, 58, 65, 74, 92, 55, 63];
+
+        let pass = [];
+        /*지나푼거
+        pass = arr.filter(i => i>=80).sort().map(i => i + 2);
+        console.log(`최고점수: ${pass[pass.length-1]}, 최저점수: ${pass[0]}`);
+        console.log("------");
+
+        let nonpass = [];
+        nonpass = arr.filter(i => i<80).map(i => i+i*0.1).sort().reverse();
+        console.log(`${nonpass}`);
+        */
+
+        // 문제1) arr 배열에서 합격점이 80점 이상인 학생을 저장하는 pass 배열을 생성하여,
+        // 오름차순으로 저장하시오.
+        // 합격한 학생에게는 가산점 2점씩을 부여하고, 최고점수와 최저점수를 구하시오.
+        pass = arr.filter(i => i >= 80).sort();
+        console.log(pass);
+        pass = pass.map(i => i + 2);
+        console.log(pass);
+        //최고 점수와 최저 점수
+        console.log(`최고 점수: ${pass[pass.length-1]}, 최저 점수: ${pass[0]}`);
+        console.log(`최고 점수: ${Math.max(...pass)}, 최저 점수: ${Math.min(...pass)}`);
+
+        // 문제2) arr 배열에서 재시험 점수인 80점 미만 학생을 골라서, 10%의 가산점을 부여하여
+        // 내림차순으로 출력하시오.
+
+        arr.filter(i => i<80).map(i => i+i*0.1).sort((a,b) => b-a).forEach((v,i) => console.log(`${i+1}번 점수: ${v}`));
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>do while 04</title>
+</head>
+<body>
+    <script>
+        // do~while문을 사용해야만 하는 문제
+        // 문제1) 메뉴를 선택하고, 메뉴 선택에 따른 결과를 출력하시오.
+        // 메뉴는 1~4 중에서 입력하고, 이 외의 정수를 입력했을 때는 다시 메뉴를 보여주고,
+        // 다시 입력화면에서 입력하도록 하시오.
+
+        let menu;
+
+        do {
+            console.log("*** 1~4번 중에서 메뉴 선택 ***");
+            console.log("*** 1 - 파일 열기 ***");
+            console.log("*** 2 - 파일 읽기 ***");
+            console.log("*** 3 - 파일 쓰기 ***");
+            console.log("*** 4 - 파일 저장 ***");
+            menu = Number(prompt("1~4 중에서 메뉴 번호를 입력하시오!"));
+        } while(!(menu >= 1 && menu <= 4)); // while(menu < 1 || menu > 4)
+        // 드 모르간의 법칙(논리 AND로 만든 수식을 논리 OR로 변경하는 법칙)
+
+        // 결과 출력
+        switch(menu) {
+        case 1:
+            console.log("1번 - 파일 열기를 선택하였습니다.");
+            break;
+        case 2:
+            console.log("2번 - 파일 읽기를 선택하였습니다.");
+            break;
+        case 3:
+            console.log("3번 - 파일 쓰기를 선택하였습니다.");
+            break;
+        case 4:
+            console.log("4번 - 파일 저장을 선택하였습니다.");
+            break;
+        }
+
+    </script>
+</body>
+</html>

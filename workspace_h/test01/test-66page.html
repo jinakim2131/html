@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            width: 300px;
+            margin: 0 auto;
+        }
+        caption > a {
+            text-decoration: none;
+            color: green;
+            background: url("../first-work_250714/images/bakery.png") no-repeat center left;
+            padding-left: 35px;
+        }
+        table {
+            width: 100%;
+            border: 1px solid #000;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        tr {
+            height: 30px;
+        }
+        th, td {
+            border: 1px solid #000;
+        }
+        td {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <script>
+/*
+        let price1 = 3000;
+        let price2 = 3000;
+        let price3 = 3000;
+
+        let tot = price1 + price2 + price3;
+        let result;
+
+        if (tot > 10000) {
+            console.log(`${tot-10000}원 초과`);
+        } else {
+            console.log(`돈 관리 잘했어요!`);
+        }
+*/
+
+        let q1 = 1200, q2 = 1300, q3 = 1000;
+        let q4 = Number(prompt("4분기 판매량을 입력하시오."));
+
+        let tot = q1 + q2 + q3 + q4
+        let avg = tot / 4
+
+        if(q4 >= avg) {
+            result = "이상";
+        } else {
+            result = "미만";
+        }
+
+        document.write(`<table><caption><a href='#'>분기별 판매량</a></caption>`);
+        document.write(`<tr><th>구분</th><th>판매량</th></tr>`);
+        document.write(`<tr><th>1분기</th><td>${q1}</td></tr>`);
+        document.write(`<tr><th>2분기</th><td>${q2}</td></tr>`);
+        document.write(`<tr><th>3분기</th><td>${q3}</td></tr>`);
+        document.write(`<tr><th>4분기</th><td>${q4}</td></tr>`);
+        document.write(`<tr><th>평균</th><td>${avg.toFixed(2)}</td></tr>`);
+        document.write(`<tr><td colspan="2">4분기 판매량이 평균 ${result}입니다.</td></tr>`);
+        document.write(`</table>`);
+    </script>
+</body>
+</html>

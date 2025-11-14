@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery DOM 객체</title>
+    <style>
+        #container { width: 700px; margin: 20px auto;}
+        h2, #box, #btns { text-align: center;}
+        #box > img { width: 80px; height: 80px;}
+        #btns >button { margin: 5px; cursor: pointer;}
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        // DOM Tree를 활용하여 태그를 선택하는 방법 1
+        $(document).ready(() => {
+            // 태그를 생성하는 방법
+            let imgTag = $("<img>").attr("src", "images/wb7.png").css("width", "80px").css("height", "80px");
+
+            // 1. 첫번째 자식 노드로 추가 -> 엣지를 박스의 첫번째 요소로 추가
+            $("#btn1").click(() => {
+                $("#box").prepend(imgTag);
+            });
+
+            // 2. 마지막 자식 노드로 추가 -> 엣지를 박스의 마지막 요소로 추가
+            $("#btn2").click(() => {
+                $("#box").append(imgTag); 
+            });
+
+            // 3. 이전 형제 노드로 추가 -> 엣지를 박스의 이전 형제 요소로 추가
+            $("#btn3").click(() => {
+                $("#box").before(imgTag);
+            });
+
+            // 4. 다음 형제 노드로 추가 -> 엣지를 박스의 다음 형제 요소로 추가
+            $("#btn4").click(() => {
+                $("#box").after(imgTag);
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>jQuery에서 태그의 생성 및 추가</h2>
+        <div id="box">
+            <img src="images/wb1.PNG">
+            <img src="images/wb2.PNG">
+            <img src="images/wb3.PNG">
+            <img src="images/wb4.PNG">
+            <img src="images/wb5.PNG">
+            <img src="images/wb6.PNG">
+        </div>
+        <br><hr><br>
+        <div id="btns">
+            <button id="btn1">첫번째 자식 요소 추가</button><br>
+            <button id="btn2">마지막 자식 요소 추가</button><br>
+            <button id="btn3">이전 형제 요소 추가</button><br>
+            <button id="btn4">다음 형제 요소 추가</button>
+        </div>
+    </div>
+</body>
+</html>

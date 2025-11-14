@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM 02</title>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let txt1 = document.getElementById("txt1");
+            let btn1 = document.getElementById("btn1");
+            let btn2 = document.getElementById("btn2");
+
+            btn1.addEventListener("click", () => {
+                // 텍스트 쓰기(저장)
+                //txt1.innerText = "이제부터는 자바스크립트를 공부합니다." + "<h3>점심시간</h3>";
+                txt1.textContent = "이제부터는 자바스크립트를 공부합니다." + "<h3>점심시간</h3>";
+            });
+
+            btn2.addEventListener("click", () => {
+                // 텍스트 읽기
+                let txt = txt1.innerHTML;
+                txt += "<br><img src='images/js.PNG' width='200' height='200'>";
+                txt += "<h3>즐공, 열공 합시다!</h3>";
+                // 텍스트 쓰기
+                txt1.innerHTML = txt;
+            });
+        });
+    </script>
+</head>
+<body>
+    <h2>자바스크립트로는 무엇을 할 수 있습니까?</h2>
+    <p id="txt1">지금까지는 HTML5와 CSS3를 공부하였습니다.</p>
+    <button id="btn1">Next1</button>
+    <button id="btn2">Next2</button>
+</body>
+</html>

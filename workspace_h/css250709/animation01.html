@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>animation 속성 01</title>
+    <style>
+        #container {
+            width: 500px;
+            margin: 30px auto;
+        }
+        .box {
+            width: 100px;
+            height: 100px;
+            display: inline-block;
+            margin: 50px;
+        }
+        /* 
+        1번 - 박스1에는 3초 동안 테투리색이 5px 실선의 검정이 되고, 정원으로 변경하는 애니메이션
+        2번 - 박스2에는 1초 대기하고, 3초 동안 45도를 회전하는 애니메이션, 애니메이션명: rotate
+         */
+        #b1 {
+            background-color: limegreen;
+            border: 5px solid transparent;
+            /* 애니메이션 지정 */
+            animation-name: shape;
+            animation-duration: 3s;
+
+        }
+        #b2 {
+            background-color: purple;
+            /* 애니메이션 지정 */
+            /* animation: rotate 3s 1s; */
+            animation-name: rotate;
+            animation-duration: 3s;
+            animation-delay: 1s;
+            animation-direction: alternate;
+            animation-iteration-count: infinite;
+        }
+        /* 애니메이션 이름, 효과, 지점 설정 */
+        @keyframes shape {
+            /* 시작점 */
+            from {
+                border: 5px solid transparent;
+            }
+            /* 끝점 */
+            to {
+                border: 5px solid #000;
+                border-radius: 50%;
+            }
+        }
+        @keyframes rotate {
+            0% {
+                /* transform: rotate(0deg); 안적어도 무방함 */
+            }
+            100% {
+                transform: rotate(45deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div class="box" id="b1"></div>
+        <div class="box" id="b2"></div>
+    </div>
+</body>
+</html>

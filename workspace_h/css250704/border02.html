@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>border 속성 02</title>
+    <style>
+        .box1 div {
+            width: 300px; height: 200px;
+            border: 3px solid #000;
+            margin: 10px;
+            display: inline-block;
+        }
+        .b1 {
+            /* 둥근 박스 모서리 - 네 모서리 모두 같은 크기 */
+            border-radius: 50px;
+        }
+        .b2 {
+            /* 둥근 박스 모서리 - 네 모서리 각각의 크기로 지정 */
+            border-top-left-radius: 30px;
+            border-top-right-radius: 40px;
+            border-bottom-right-radius: 50px;
+            border-bottom-left-radius: 60px;
+        }
+        .b3 {
+            /* 상좌 - 상우 - 하우 - 하좌 순으로 적용 */
+            border-radius: 30px 40px 50px 60px;
+        }
+        .b4 { 
+            border-radius: 30px 50px;
+        }
+        .b5 {
+            border-radius: 30px 40px 50px;
+        }
+        .box2 div {
+            border: 3px solid #000;
+            display: inline-block;
+            margin: 10px;
+        }
+        .b6 {
+            width: 200px; height: 200px;
+            /* border-radius: 100px; 정사각형 -> 정원 (width와 height를 고려하는 방법) */
+            border-radius: 50%; 
+        }
+        .b7 {
+            width: 300px; height: 200px;
+            border-radius: 100px; /* 높이의 절반 */
+        }
+        .img1 {
+            border: 5px solid purple;
+            border-radius: 50%;
+        }
+        .img2 {
+            border-radius: 50%;
+            border: 5px solid skyblue;
+            box-shadow: 5px 5px 10px skyblue;
+        }
+    </style>
+</head>
+<body>
+    <h2>border 속성 02</h2>
+    <div class="box1">
+        <div class="b1"></div>
+        <div class="b2"></div>
+        <div class="b3"></div>
+        <div class="b4"></div>
+        <div class="b5"></div>
+    </div>
+    <div class="box2">
+        <div class="b6"></div>
+        <div class="b7"></div>
+    </div>
+    <div class="box3">
+        <img src="images/bear.jpg" class="img1">
+        <img src="images/photo.jpg" class="img2">
+    </div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>타이머 함수 01</title>
+    <style>
+        #container { width: 400px; margin: 20px auto;}
+        h2 { text-align: center;}
+        #timer { 
+            display: flex; justify-content: center; align-items: center; /* 3개 세트로 외워두면 좋음 */
+            width: 400px; height: 200px;
+            border: 1px solid gray; border-radius: 10px;
+            font-size: 100px; margin-bottom: 20px;
+        }
+        #btns { text-align: center;}
+        #btns > button { 
+            width: 110px; height: 40px; 
+            margin: 0 10px;
+            background-color: #000;
+            color: #fff; font-weight: 700;
+            border: none; border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        // 타이머 함수 활용
+        // 문제) 타이머 시작 버튼을 누르면 1초 간격으로 타이머가 동작하고,
+        // 타이머 종료 버튼을 누르면 타이머가 종료하는 프로그램을 작성하시오.
+        document.addEventListener("DOMContentLoaded", () => {
+            let timer = document.querySelector("#timer");
+            let btnStart = document.querySelector("#btnStart");
+            let btnStop = document.querySelector("#btnStop");
+            let timerId; // 타이머 함수
+            
+            // 시작 버튼 이벤트 -> 타이머 시작
+            btnStart.addEventListener("click", () => {
+                let cnt = 0;
+                timerId = setInterval(() => {
+                    timer.textContent = cnt++;
+                }, 1000); // 1초
+            });
+            // 종료 버튼 이벤트 -> 타이머 종료
+            btnStop.addEventListener("click", () => {
+                clearInterval(timerId);
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>타이머</h2>
+        <div id="timer">0</div>
+        <div id="btns">
+            <button id="btnStart">타이머 시작</button>
+            <button id="btnStop">타이머 종료</button>
+        </div>
+    </div>
+</body>
+</html>

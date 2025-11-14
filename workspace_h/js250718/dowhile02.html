@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>do while 02</title>
+</head>
+<body>
+    <script>
+        // 문제1) 1부터 입력한 정수까지 중에서 2의 배수 이면서 3의 배수인 수를 출력하고,
+        // 개수와 합계를 구하시오.
+        let n = Number(prompt("정수를 입력하시오."));
+        let cnt = 0, tot = 0;
+        let i = 1;
+        
+        do {
+            if(i % 2 == 0 && i % 3 == 0) {
+            console.log(i);
+            ++cnt;
+            tot += i;           
+            }
+            i++;
+        } while(i <= n);
+
+        console.log(`1부터 ${n}까지 중에서 2와 3의 배수의 개수:${cnt}`);
+        console.log(`1부터 ${n}까지 중에서 2와 3의 배수의 합계:${tot}`);
+
+    </script>
+</body>
+</html>

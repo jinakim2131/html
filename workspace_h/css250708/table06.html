@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>테이블 응용 06</title>
+    <style>
+        table {
+            width: 300px;
+            border: 1px solid #000;
+        }
+        tr {
+            height: 40px;
+        }
+        td {
+            border: 1px solid #000;
+            /* 내용이 없는 셀을 감추는 방법: show(기본값) */
+            empty-cells: hide;
+        }
+    </style>
+</head>
+<body>
+<div id="container">
+    <table>
+        <caption>프로축구 경기 일정</caption>
+        <tr>
+            <td>울산</td>
+            <td>울산 vs 인천</td>
+            <td>TV 중계</td>
+        </tr>
+        <tr>
+            <td>부산</td>
+            <td>부산 vs 대전</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>서울</td>
+            <td>서울 vs 강원</td>
+            <td></td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>

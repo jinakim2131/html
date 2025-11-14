@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이벤트 활용 앱 03</title>
+    <style>
+        #container { width: 600px; margin: 20px auto; padding: 20px;}
+        #subject { width: 350px; height: 30px; padding-left: 5px;}
+        #btnInsert { 
+            width: 100px; height: 35px; margin-left: 20px; border: none; border-radius: 5px;
+            color: #fff; background-color: #000; font-weight: 700;
+        }
+        #subjectList { padding: 20px;}
+        #subjectList > div { line-height: 2.5em; font-size: 1.1em; cursor: pointer;}
+    </style>
+    <script>
+        // 문제2) 입력상자에 과목을 입력하고, 추가 버튼 또는 엔터키를 눌렀을 때 subjectList 영역에 과목이 추가되도록 작성하시오.
+        // - 입력상자의 공백 입력에 대한 유효성 검사를 하시오.
+        // - 과목 추가 후에 입력상자의 내용은 지워지고, 포커스를 갖도록 설정하시오.
+        // - 추가한 과목을 체크했을 때는 추가 과목의 글자색이 빨간색, 취소선을 설정하고, 해제했을 때는 원래대로 돌아가도록 설정하시오.
+        document.addEventListener("DOMContentLoaded", () => {
+            let subject = document.querySelector("#subject");
+            let subjectList = document.querySelector("#subjectList");
+            let btnInsert = document.querySelector("#btnInsert");
+
+            // 입력 함수
+            let idx = 0;
+            let  insertSubject = () => {
+                // 전처리
+                if(!subject.value) {
+                    alert("공부할 과목을 입력하시오.");
+                    subject.focus();
+                    return;
+                }
+
+                // 본처리
+                // [1단계: 태그 생성, 속성 부착]
+                // div 태그 생성 -> 부모
+                let divTag = document.createElement("div");
+                // checkbox 태그 생성 -> 자식
+                let chkTag = document.createElement("input");
+                chkTag.type = "checkbox";
+                chkTag.id = "chk" + idx++;
+                chkTag.value = subject.value;
+                console.log(chkTag);
+                // label 태그 생성 -> 자식
+                let lblTag = document.createElement("label");
+                // lblTag.for = chkTag.id; -> 실행 안됨.
+                lblTag.setAttribute("for", chkTag.id)
+                let lblTextNode = document.createTextNode(subject.value);
+                lblTag.appendChild(lblTextNode);
+                console.log(lblTag);
+                // [2단계: div 태그에 chkTag, lblTag 자식으로 부착]
+                divTag.appendChild(chkTag);
+                divTag.appendChild(lblTag);
+                console.log(divTag);
+                // [3단계: subject 영역에 div 태그 부착]
+                subjectList.appendChild(divTag);
+
+                // 후처리
+                subject.value = "";
+                subject.focus();
+
+                // 추가한 체크박스와 레이블의 배열
+                let chkList = document.querySelectorAll("#subjectList input[type=checkbox]"); // 배열
+                let lblList = document.querySelectorAll("#subjectList label") // 배열
+                console.log(chkList);
+                console.log(lblList);
+
+                // 추가한 체크박스의 각 요소에 대한 이벤트
+                // 체크했을 때는 빨간색, 취소선 / 해제했을 때는 검정색, 선없음
+                // -> 기본 for문으로 바꿔서 실행할 것 
+                chkList.forEach((v, i) => {
+                    v.addEventListener("change", (e) => {
+                        if(e.currentTarget.checked) {
+                            lblList[i].style.color = "red";
+                            lblList[i].style.textDecoration = "line-through";
+                        } else {
+                            lblList[i].style.color = "black";
+                            lblList[i].style.textDecoration = "none";
+                        }
+                    });
+                });
+            }
+
+            // 추가 버튼의 클릭 이벤트
+            btnInsert.addEventListener("click", () => {
+                insertSubject();
+                });
+
+            // 입력상자의 키 이벤트
+            subject.addEventListener("keydown", (e) => {
+                // 누른 키가 엔터키(keyCode: 13)라면
+                if(e.keyCode == 13) {
+                    insertSubject();
+                }              
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h1>Web Programming</h1>
+        <p>공부할 과목을 기록해 보세요.</p>
+        <p>공부가 끝난 과목은 체크박스로 체크하고, 해제할 수 있습니다.</p>
+        <div id="content">
+            <input type="text" name="subject" id="subject" autofocus>
+            <button id="btnInsert">추가</button>
+        </div>
+        <hr>
+        <div id="subjectList"></div>
+    </div>
+</body>
+</html>

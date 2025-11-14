@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>padding 01</title>
+    <style>
+        /* padding */ /* F12(개발자도구) Elements 에서 실제 확인 가능 */
+        div {
+            border: 1px solid #000;
+            width: 200px;
+            height: 100px;
+        }
+        .b1 { padding: 20px;}
+        .b2 {
+            padding-top: 15px;
+            padding-bottom: 30px;
+            padding-left: 20px;
+            padding-right: 40px;
+        }
+        .b3 {
+            padding: 15px 40px 30px 20px; /* b2랑 같음, 위쪽부터 시계방향으로 적기 */
+        }
+        .b4 {
+            padding: 20px 40px; /* 상하 20px 좌우 40px */
+        }
+        .b5 {
+            padding: 10px 15px 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>padding 속성</h2>
+    <div class="b1">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed et voluptas non mollitia
+    </div>
+    <br>
+    <div class="b2">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed et voluptas non mollitia
+    </div>
+    <br>
+    <div class="b3">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed et voluptas non mollitia
+    </div>
+    <br>
+    <div class="b4">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed et voluptas non mollitia
+    </div>
+    <br>
+    <div class="b5">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed et voluptas non mollitia
+    </div>
+    <br>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2차원 배열 활용</title>
+    <style>
+        #container {
+            width: 800px;
+            margin: 0 auto;
+        }
+        table {
+            width: 100%;
+            border: 1px solid #000;
+            border-collapse: collapse;
+        }
+        tr { height: 50px;}
+        th, td {
+            border: 1px solid #000;
+            text-align: center;
+        }
+        img {
+            width: 200px; height: 200px;
+        }
+    </style>
+</head>
+<body>
+<div id="container">
+    <script>
+        // 문제2) 각 월별 꽃명, 꽃말, 이미지를 2차원 배열을 사용하여 저장하고,
+        // div 태그를 활용하여 웹화면에 출력하시오.
+        // < 출력 화면 >
+        // 1월/ 2월/ 3월/ 4월
+        // 5월/ 6월/ 7월/ 8월
+        // 9월/ 10월/ 11월/ 12월
+
+
+        let flowers = [
+            ["1월", "수선화", "고결, 신비, 자기애", "f01.jpg"],
+            ["2월", "물망초", "진실한 사랑", "f02.jpg"],
+            ["3월", "벚꽃", "순결", "f03.jpg"],
+            ["4월", "델피늄", "쉽게변함, 거만", "f04.jpg"],
+            ["5월", "튤립", "영원한 애정", "f05.jpg"],
+            ["6월", "장미", "낭만적인 사랑", "f06.jpg"],
+            ["7월", "해바라기", "애모, 숭배", "f07.jpg"],
+            ["8월", "양귀비", "위안", "f08.jpg"],
+            ["9월", "다알리아", "감사, 우아, 화려함", "f09.jpg"],
+            ["10월", "소국", "진실, 성실", "f10.jpg"],
+            ["11월", "금잔화", "겸손, 인내", "f11.jpg"],
+            ["12월", "동백꽃", "누구보다 당신을 사랑합니다", "f12.jpg"],
+        ];
+
+        document.write(`<table>`);
+        for(let i=0; i<flowers.length; i++) {
+            for(let j=0; j<flowers[i].length; j++) {
+                month = flowers[i][0];
+                flower = flowers[i][1];
+                word = flowers[i][2];
+                image = flowers[i][3];
+            }
+                // if (i < 4) {
+                // document.write(`<tr><td><h2>${month}</h2></td></tr>`);
+                // document.write(`<tr><td><p>${flower}</p></td></tr>`);
+                // document.write(`<tr><td><p>${word}</p></td></tr>`);
+                // document.write(`<tr><td><img src='images/${image}'></td></tr>`);
+                // }
+            document.write(`<tr><td><h2>${month}</h2></td></tr>`);
+            document.write(`<tr><td><p>${flower}</p></td></tr>`);
+            document.write(`<tr><td><p>${word}</p></td></tr>`);
+            document.write(`<tr><td><img src='images/${image}'></td></tr>`);               
+        }       
+        document.write(`</table>`);
+
+
+        /*
+        let flowers = [
+            ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
+            ["수선화","물망초", "벚꽃", "델피늄", "튤립", "장미", "해바라기", "양귀비", "다알리아", "소국", "금잔화", "동백꽃"],
+            ["고결, 신비, 자기애", "진실한 사랑", "순결", "쉽게변함, 거만", "영원한 애정", "낭만적인 사랑", "애모, 숭배", "위안", "감사, 우아, 화려함", "진실, 성실", "겸손, 인내", "누구보다 당신을 사랑합니다"],
+            ["f01.jpg", "f02.jpg", "f03.jpg", "f04.jpg", "f05.jpg", "f06.jpg", "f07.jpg", "f08.jpg", "f09.jpg", "f10.jpg", "f11.jpg", "f12.jpg"]
+        ];
+        let month, flower, word, image;
+
+        document.write(`<table>`);
+        for(let i=0; i<flowers.length; i++) {
+            document.write(`<tr>`);
+            for(let j=0; j<flowers[i].length; j++) {
+                month = flowers[0][j];
+                flower = flowers[1][j];
+                word = flowers[2][j];
+                image = flowers[3][j];
+                document.write(`<td>${month}<br>${flower}<br>${word}<br><img src='images/${image}'></td>`);
+            }
+            document.write(`</tr>`);
+        }
+        document.write(`</table>`);
+        */
+    </script>
+</div>
+</body>
+</html>

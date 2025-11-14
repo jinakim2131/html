@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery DOM 05</title>
+    <style>
+
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        // DOM Tree 접근 방법 -> jQuery를 사용
+        $(document).ready(() => {
+            // 1. 태그, 아이디, 클래스
+            // 장점: 동일한 방법으로 3가지 요소에 접근이 가능
+            $("ol").css("border", "3px solid red"); // 태그
+            $("#current").css("border", "3px solid green"); // 아이디
+            $(".now").css("border", "3px solid blue"); // 클래스
+
+            // 2. 자식, 자손 요소
+            // 장점: CSS의 문법을 그대로 사용 가능
+            $("#list li").css("border", "3px solid green"); // 자식, 자손
+            $("#list>li").css("border", "3px solid blue"); // 자식
+
+            // 3. 형제 요소
+            $("#subject + .web").css("border", "3px solid red"); // 인접한 다음 형제요소 1개 선택
+            $("#subject ~ .web").css("border", "3px solid blue"); // 인접한 모든 다음 형제요소
+
+            // 4. 여러 요소를 나열
+            $("#p1, #p2, .p3").css("border", "3px solid hotpink");
+
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>jQuery DOM 객체 다루기</h2>
+        <h3 class="header">DOM Tree 활용</h3>
+        <hr>
+        <ul id="list">
+            <li>웹프로그래밍</li>
+            <ol id="current" class="now">
+                <li class="web">HTML5</li>
+                <li class="web">CSS3</li>
+                <li class="web" id="subject">Javascript</li>
+                <li class="web">jQuery</li>
+                <li class="web">Bootstrap</li>
+            </ol>
+            <li id="p1">JAVA</li>
+            <li id="p2">Oracle</li>
+            <li class="p3">JSP</li>
+            <li>Spring Boot</li>
+        </ul>
+    </div>
+</body>
+</html>

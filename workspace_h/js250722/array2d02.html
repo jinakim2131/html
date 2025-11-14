@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2차원 배열 02</title>
+    <style>
+        #container {
+            width: 800px;
+            margin: 30px auto;
+        }
+        h2 { text-align: center;}
+        table {
+            width: 100%;
+            border: 1px solid #000;
+            border-collapse: collapse;
+        }
+        tr { height: 50px;}
+        th, td {
+            width: 100px;
+            border: 1px solid #000;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div id="container">
+    <script>
+        // 문제1) 2차원 배열 students를 테이블을 활용하여 웹화면에 출력하시오.
+        // 문제2) 각 학생에 대해 총점, 평균, 학점, 석차를 저장하시오.
+        // 문제3) 모든 학생의 중간(평균), 기말(평균), 총점(평균), 평균(평균)을 저장하시오.
+        // 문제4) 테이블 왼쪽에 학생번호를 출력하시오.
+        // 문제5) 테이블 보기 좋게 꾸미시오.
+
+
+        // 1차원 배열
+        /*
+        let s1 = ["오이영", "컴공", 88, 76];
+        let s2 = ["표남경", "수학", 70, 83];
+        let s3 = ["엄재일", "행정", 92, 95];
+        let s4 = ["김사비", "물리", 85, 92];
+        let s5 = ["구도원", "건축", 97, 88];
+        */
+
+        // 2차원 배열
+        // 행은 학생
+        // 열은 이름, 전공, 중간, 기말, 총점, 평균
+        let students = [
+            ["오이영", "컴공", 88, 76],
+            ["표남경", "수학", 70, 83],
+            ["엄재일", "행정", 92, 95],
+            ["김사비", "물리", 85, 92],
+            ["구도원", "건축", 97, 88]
+        ];
+        let titles = ["학생명", "전공", "중간", "기말", "총점", "평균", "학점", "석차"];
+        let order = ["번호", "1", "2", "3", "4", "5", "평균"];
+
+        // 총점, 평균, 학점 계산
+        /*
+        students[0][4] = students[0][2] + students[0][3];
+        students[1][4] = students[1][2] + students[1][3];
+        students[2][4] = students[2][2] + students[2][3];
+        students[3][4] = students[3][2] + students[3][3];
+        students[4][4] = students[4][2] + students[4][3];
+        */
+
+        for(let i=0; i<students.length; i++) {
+            // 총점, 평균
+            students[i][4] = students[i][2] + students[i][3];
+            students[i][5] = students[i][4] / 2;
+            // 학점
+            switch(parseInt(students[i][5] / 10)) {
+            case 10: case 9:
+                students[i][6] = "A";
+                break;
+            case 8:
+                students[i][6] = "B";
+                break;
+            case 7:
+                students[i][6] = "C";
+                break;
+            case 6:
+                students[i][6] = "D";
+                break;
+            default:
+                students[i][6] = "F";
+                break;
+            }
+        }
+
+        // 석차 - 7번 열
+        for(let i=0; i<students.length; i++) {
+            students[i][7] = 1;
+            for(let j=0; j<students.length; j++) {
+                if(students[i][4] < students[j][4]) {
+                    students[i][7]++;
+                } 
+            }
+        }
+
+        // 모든 학생에 대한 중간, 기말, 총점, 평균의 평균을 저장
+        // -> 1차원 배열을 생성하여 저장
+        let tots = [0, 0, 0, 0];
+        let avgs = [0, 0, 0, 0];
+        for(let i=0; i<students.length; i++) {
+            tots[0] += students[i][2];
+            tots[1] += students[i][3];
+            tots[2] += students[i][4];
+            tots[3] += students[i][5];
+        }
+        avgs[0] = tots[0] / students.length;
+        avgs[1] = tots[1] / students.length;
+        avgs[2] = tots[2] / students.length;
+        avgs[3] = tots[3] / students.length;
+
+        console.log(tots[0]); // 중간 합계
+        console.log(tots[1]); // 기말 합계
+        console.log(tots[2]); // 총점 합계
+        console.log(tots[3]); // 평균 합계
+
+        console.log(avgs[0]); // 중간 평균
+        console.log(avgs[1]); // 기말 평균
+        console.log(avgs[2]); // 총점 평균
+        console.log(avgs[3]); // 평균 평균
+
+
+        // 화면 출력
+        document.write(`<h2>하이 대학교 성적</h2>`);
+        document.write(`<table>`);
+        // 순서
+        for(let i=0; i<order.length; i++) {
+            document.write(`<tr><td>${order[i]}</td></tr>`);
+        }
+        document.write(`<tr>`);
+        // 타이틀
+        for(let i=0; i<titles.length; i++) {
+            document.write(`<th>${titles[i]}</th>`)
+        }
+        document.write(`</tr>`)
+
+        for(let i=0; i<students.length; i++) {
+            document.write(`<tr>`);
+            for(let j=0; j<students[i].length; j++) {
+                document.write(`<td>${students[i][j]}</td>`);
+            }
+            document.write(`</tr>`);
+        }
+        // 모든 학생에 대한 중간, 기말, 총점, 평균의 평균 출력
+        document.write(`<tr><td colspan='2'></td>`);
+        for(let i=0; i<avgs.length; i++) {
+        document.write(`<td>${avgs[i]}</td>`);
+        }
+        document.write(`</tr>`)
+        document.write(`</table>`);
+
+        /*
+        // 중간+기말 총점
+        students[0][4] = students[0][2] + students[0][3];
+        students[1][4] = students[1][2] + students[1][3];
+        students[2][4] = students[2][2] + students[2][3];
+        students[3][4] = students[3][2] + students[3][3];
+        students[4][4] = students[4][2] + students[4][3];
+
+        // 중간,기말 평균
+        students[0][5] = students[0][4] / 2;
+        students[1][5] = students[1][4] / 2;
+        students[2][5] = students[2][4] / 2;
+        students[3][5] = students[3][4] / 2;
+        students[4][5] = students[4][4] / 2;
+
+
+        let i = 0, j = 0;
+        let tot = 0, avg = 0.0, cnt = 0;
+        
+        document.write(`<table>`);
+        document.write(`<tr>`);
+        for(let i=0; i<students.length; i++) {
+            for(let j=0; j<students[i].length; j++) {
+                document.write(`<td>${students[i][j]}</td>`);
+            }
+            document.write(`</tr>`);
+        }
+        document.write(`</table>`);
+
+        // 모든 학생의 중간(평균), 기말(평균), 총점(평균), 평균(평균)
+        // let new Array = [students[5]];
+        // students[5][2] = (students[0][2] + students[1][2] + students[2][2] + students[3][2] + students[4][2]) / 5;
+        // students[5][3] = (students[0][3] + students[1][3] + students[2][3] + students[3][3] + students[4][3]) / 5;
+        // students[5][4] = (students[0][4] + students[1][4] + students[2][4] + students[3][4] + students[4][4]) / 5;
+        // students[5][5] = (students[0][5] + students[1][5] + students[2][5] + students[3][5] + students[4][5]) / 5;
+        // console.log(newArray);
+        */
+</script>
+</div>
+</body>
+</html>

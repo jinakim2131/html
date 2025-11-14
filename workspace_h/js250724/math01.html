@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>math 01</title>
+</head>
+<body>
+    <script>
+    // Math 객체: 수학과 관련된 다양한 프로퍼티와 메서드를 정의해 놓은 객체
+    // ★★★★★ 1 ~ 4, 9 ~ 11 중요!
+
+    // < Math 객체의 프로퍼티 >
+    // 1. 원주율 (파이)
+    console.log(Math.PI); // 3.141592653589793
+
+    // < Math 객체의 메서드 >
+    // 1. Math.round(): 소수점 첫째자리에서 반올림하여 정수로 만듦
+    // 반올림 함수
+    console.log(Math.round(4.9)); // 5
+    console.log(Math.round(4.5)); // 5
+    console.log(Math.round(4.4)); // 4
+    console.log(Math.round(4.1)); // 4
+    console.log(Math.round(-4.2)); // -4
+    console.log(Math.round(-4.9)); // -5
+    console.log("-----");
+
+    // 2. Math.ceil(): 소수점 첫째자리에서 무조건 올림하여 정수로 만듦
+    // 올림 함수
+    console.log(Math.ceil(4.9)); // 5
+    console.log(Math.ceil(4.5)); // 5
+    console.log(Math.ceil(4.1)); // 5
+    console.log(Math.ceil(4.1)); // 4
+    console.log(Math.ceil(-4.2)); // -4
+    console.log(Math.ceil(-4.9)); // -4
+    console.log(Math.ceil(-4.0)); // -4
+    console.log("-----");
+
+    // 3. Math.floor(): 소수점 첫째자리에서 무조건 내림하여 정수로 만듦
+    // 내림 함수
+    console.log(Math.floor(4.9)); // 4
+    console.log(Math.floor(4.5)); // 4
+    console.log(Math.floor(4.1)); // 4
+    console.log(Math.floor(4.0)); // 4
+    console.log(Math.floor(-4.2)); // -5
+    console.log(Math.floor(-4.9)); // -5
+    console.log(Math.floor(-4.0)); // -4
+    console.log("-----");
+
+    // 4. Math.trunc(): 소수점 이하를 모두 버려서 정수로 만듦
+    // truncate: 자른다
+    // 버림 함수
+    console.log(Math.trunc(4.9)); // 4
+    console.log(Math.trunc(4.5)); // 4
+    console.log(Math.trunc(4.1)); // 4
+    console.log(Math.trunc(4.0)); // 4
+    console.log(Math.trunc(-4.2)); // 4
+    console.log(Math.trunc(-4.9)); // -4
+    console.log(Math.trunc(-4.0)); // -4
+    console.log("-----");
+
+    // 5. Math.sign(): 숫자의 양수, 음수, 0인지를 확인
+    // positive: 양수, negative: 음수, zero
+    // Math.sin: 사인 삼각함수
+    console.log(Math.sign(10)); // 1 -> 양수
+    console.log(Math.sign(-7)); // -1 -> 음수
+    console.log(Math.sign(0)); // 0
+    console.log("-----");
+
+    // 6. Math.pow(): 숫자의 승수를 구함
+    //  Math.pow(숫자, 승수)
+    // power: 승수
+    // **: 승수 연산자 
+    console.log(Math.pow(2, 5)); // 32 <- 2^5
+    console.log(Math.pow(3, 4)); // 81 <- 3^4
+    console.log(Math.pow(3, 3.3)); // 37.540507598529544 <- 3^3.3
+    console.log(Math.pow(3.5, 4.3)); // 218.5207038546141 <-3.5^3.3
+    console.log(Math.pow(0, 5)); // 0
+    console.log(Math.pow(5, 0)); // 1 <- 모든수의 0승은 1
+    console.log(2 ** 5); // 32 <- 2^5
+    console.log(3 ** 4); // 81 <- 3^4
+    console.log(3 ** 3.3); // 37.540507598529544 <- 3^3.3
+    console.log(3.5 ** 4.3); // 218.5207038546141 <-3.5^3.3
+    console.log(0 ** 5); // 0
+    console.log(5 ** 0); // 1 
+    console.log("-----");
+
+    // 7. Math.sqrt(): 숫자의 루트값
+    console.log(Math.sqrt(4)); // 2
+    console.log(Math.sqrt(9)); // 3
+    console.log(Math.sqrt(16)); // 4
+    console.log(Math.sqrt(25)); // 5
+    console.log(Math.sqrt(5)); // 2.23606797749979
+    console.log(Math.sqrt(8)); // 2.8284271247461903
+    console.log("-----");
+
+    // 8. Math.abs(): 숫자의 절대값
+    // 모든 수를 양의 수로 표현하는 방법
+    console.log(Math.abs(-10));
+    console.log(Math.abs(10));
+    console.log("-----");
+
+    // 9. Math.max(): 숫자들 중에서 최대값
+    // 10. Math.min(): 숫자들 중에서 최소값
+    console.log(Math.max(80, 20, 90, 40, 30)); // 90
+    console.log(Math.min(80, 20, 90, 40, 30)); // 20
+
+    let arr = [80, 20, 90, 40, 30];
+    console.log(Math.max(arr)); // NaN -> 2차원 배열이 되서..
+    console.log(Math.max(...arr)); // 90, 전개(spread) 연산자
+    console.log(Math.min(arr));
+    console.log(Math.min(...arr)); // 20, 전개(spread) 연산자: 펼쳐서 던진드아아ㅏㅇ
+
+    arr.sort(); // 오름차순 정렬
+    console.log(arr); // (5) [20, 30, 40, 80, 90]
+    console.log(arr[0]); // 20
+    console.log(arr[arr.length-1]); // 90
+    console.log("-----");
+
+    // ★★★★★
+    // 11. Math.random(): 0부터 1미만의 난수를 생성
+    // 범위: 0 ~ 0.99999...
+    // 난수(random number): 임의의 수, 무작위 수
+    let rn = Math.random();
+    console.log(rn);
+    </script>
+</body>
+</html>

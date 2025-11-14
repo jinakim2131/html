@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Animation 04</title>
+    <style>
+        #container { width: 800px; margin: 40px auto;}
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        // 문제1) 페이지를 로딩할 때, 박스의 배치 방법은 절대배치, 크기는 너비를 100px, 높이를 100px, 
+        // 배경색을 red, 테두리를 2px solid black, 정원으로 설정하시오.
+        // 문제2) 버튼을 클릭할 때, 박스를 3초동안 크기를 2배, 반투명, 오른쪽으로 200px만큼 이동하도록 하고,
+        // 그 다음 3초 동안 배경색을 blue, 불투명, 아래로 400px만큼 이동하도록 설정하시오.
+
+        $(document).ready(() => {
+            // 1. 페이지를 로딩할 때
+            $("#box").css({
+                "position": "absolute",
+                "width": "100px",
+                "height": "100px",
+                "backgroundColor": "red",
+                "border": "2px solid black",
+                "borderRadius": "50%"
+            });
+            // 2. 버튼을 클릭할 때
+            $("#btnAni").click(() => {
+                $("#box").animate({
+                    "scale": "2",
+                    "opacity": "0.5",
+                    "right": "200px"
+                },3000).animate({
+                    "backgroundColor": "blue", // animate() 에서 적용 안됨.
+                    "opacity": "1",
+                    "bottom": "400px"
+                },3000);
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>jQuery Animation 04</h2>
+        <button id="btnAni">Animation</button>
+        <br><hr><br>
+        <div id="box"></div>
+    </div>
+</body>
+</html>

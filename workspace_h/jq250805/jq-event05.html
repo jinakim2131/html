@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Event 05</title>
+    <style>
+        #container { width: 800px; margin: 30px auto; text-align: center;}
+        #pic { width: 700px; height: 450px;}
+        .btns > button { 
+            width: 120px; height: 50px; border: 3px solid #000;
+            font-size: 1.05em; font-weight: 700; border-radius: 7px; margin: 0 20px;
+            background-color: #000; color: #fff; cursor: pointer;
+        }
+        .btns > button:hover { background-color: #fff; color: #000;}
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        // ★ Javascript로 작성  
+        document.addEventListener("DOMContentLoaded", () => {
+            // 이미지의 배열
+            let imgList = ["images/jeju01.jpg", "images/jeju02.jpg", "images/jeju03.jpg", "images/jeju04.jpg", "images/jeju05.jpg",
+            "images/jeju06.jpg", "images/jeju07.jpg", "images/jeju08.jpg", "images/jeju09.jpg", "images/jeju10.jpg"];
+            let idx = 0;
+
+            let pic = document.querySelector("#pic");
+            let btnPrev = document.querySelector("#btnPrev");
+            let btnNext = document.querySelector("#btnNext");
+
+            // 1번 방법 - 범위를 벗어났을 때 멈추게 하는 방법
+            /*
+            // 이전 버튼 이벤트
+            btnPrev.addEventListener("click", () => {
+                if(idx == 0) {
+                    alert("첫번째 이미지 입니다.");
+                    return;
+                }
+                pic.src = imgList[--idx];
+            });
+            // 다음 버튼 이벤트
+            // imgList.length: 10
+            btnNext.addEventListener("click", () => {
+                if(idx == imgList.length-1) {
+                    alert("마지막 이미지 입니다.");
+                    return;
+                }
+                pic.src = imgList[++idx];
+            });
+            */
+          
+            // 2번 방법 - 범위를 벗어났을 때 처음이나 끝에서 다시 반복하도록 해주는 방법
+            /*
+            // 이전 버튼 이벤트 
+            btnPrev.addEventListener("click", () => {
+                if(idx == 0) {
+                    idx = imgList.length; // 밑에서 --를 해주니까 idx imgList.length-1번을 가기위해 imgList.length로 설정
+                }
+                pic.src = imgList[--idx];
+
+            });
+            // 다음 버튼 이벤트
+            // imgList.length: 10
+            btnNext.addEventListener("click", () => {
+                if(idx == imgList.length-1) {
+                    idx = -1; // 밑에서 ++을 해주니까 idx 0번을 가기위해 -1로 설정
+                }
+                pic.src = imgList[++idx]; 
+            });
+            */
+
+            // 3번 방법 - 위의 1번과 2번 방법을 함수를 2개에서 1개로 만들어 호출하여 사용하는 방법
+            // 익명 함수
+            let changeImage = (flag) => {
+                if(flag) {
+                    if(idx == 0) {
+                        alert("첫번째 이미지 입니다.");
+                        return;
+                    }
+                    pic.src = imgList[--idx];
+                } else {
+                    if(idx == imgList.length-1) {
+                        alert("마지막 이미지 입니다.");
+                        return;
+                    }
+                    pic.src = imgList[++idx];
+                }
+            }
+
+            // 함수 호출
+            btnPrev.addEventListener("click", () => changeImage(1));
+            btnNext.addEventListener("click", () => changeImage(0));
+        });
+
+        // ★ jQuery로 작성
+        
+        $(document).ready(() => {
+        // 이미지의 배열
+        let imgList = ["images/jeju01.jpg", "images/jeju02.jpg", "images/jeju03.jpg", "images/jeju04.jpg", "images/jeju05.jpg",
+            "images/jeju06.jpg", "images/jeju07.jpg", "images/jeju08.jpg", "images/jeju09.jpg", "images/jeju10.jpg"];
+        let idx = 0;
+
+
+            // 1번 방법 - 범위를 벗어났을 때 멈추게 하는 방법
+            // 이전 버튼 이벤트
+            /*
+            $("#btnPrev").click(() => {
+                if(idx == 0) {
+                    alert("첫번째 이미지 입니다.");
+                    return;
+                }
+                $("#pic").attr("src", imgList[--idx]);
+            });
+
+            // 다음 버튼 이벤트
+            $("#btnNext").click(() => {
+                if(idx == imgList.length-1) {
+                    alert("마지막 이미지 입니다.");
+                    return;
+                }
+                $("#pic").attr("src", imgList[++idx]);
+            });
+            */
+
+            // 2번 방법 - 범위를 벗어났을 때 처음이나 끝에서 다시 반복하도록 해주는 방법
+            // 이전 버튼 이벤트
+            /*
+            $("#btnPrev").click(() => {
+                if(idx == 0) {
+                    idx = imgList.length; // 밑에서 --를 해주니까 idx imgList.length-1번을 가기위해 imgList.length로 설정
+                }
+                $("#pic").attr("src", imgList[--idx]);
+            });
+
+            // 다음 버튼 이벤트
+            $("#btnNext").click(() => {
+                if(idx == imgList.length-1) {
+                    idx = -1; // 밑에서 ++을 해주니까 idx 0번을 가기위해 -1로 설정
+                }
+                $("#pic").attr("src", imgList[++idx]);
+            });
+            */
+        });
+        
+    </script>
+</head>
+<body>
+    <!-- Javascript & jQuery -->
+    <div id="container">
+        <h2>제주 관광지 갤러리</h2>
+        <div class="pics">
+            <img src="images/jeju01.jpg" id="pic">
+        </div>
+        <br><hr><br>
+        <div class="btns">
+            <button id="btnPrev">이전</button>
+            <button id="btnNext">다음</button>
+        </div>
+    </div>
+</body>
+</html>

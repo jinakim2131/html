@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>box-sizing 속성</title>
+    <style>
+        .box div {
+            width: 300px;
+            height: 200px;
+            border: 10px solid green;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .box .b1 {
+            /* 1번 - 콘텐트 박스: 박스의 크기에 패딩, 보더를 추가하는 방법 */
+            /* 패딩과 보더를 추가할 때 전체 박스의 크기가 늘어남 */
+            /* 
+            너비: 300 + 20*2 + 10*2 = 360
+            높이: 200 + 20*2 + 10*2 = 260
+            */
+            box-sizing: content-box; /* 보더, 패딩 포함 크기: 360x260 */
+        }
+            /* 2번 - 보더 박스: 박스의 크기에 패딩과 보더가 포함되어 있는 방법 */
+            /* 패딩과 보더에 변화에 상관없이 일정한 크기를 가짐 */
+            /* 전체적인 설계를 끝낸 후에 사용하는 방법 - 전문가용 방법 */
+            /* 
+            너비: 300 = 20*2 + 10*2 + 240(내용) -> 패딩과 보더의 크기에 따라 내용의 너비가 결정됨
+            높이: 200 = 20*2 + 10*2 + 140(내용) -> 패딩과 보더의 크기에 따라 내용의 높이가 결정됨
+            */
+        .box .b2 {
+            box-sizing: border-box; /* 보더, 패딩 포함 크기: 300x200 */
+        }
+    </style>
+</head>
+<body>
+    <h2>box-sizing</h2>
+    <div class="box">
+        <div class="b1">content-box</div>
+        <div class="b2">border-box</div>
+    </div>
+</body>
+</html>

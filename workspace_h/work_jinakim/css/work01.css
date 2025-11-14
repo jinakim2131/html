@@ -1,0 +1,190 @@
+#container {
+   width: 1600px;
+   margin: 0 auto; 
+}
+body {
+    width: 100%;
+    background-color: #fff;
+}
+/* 상단 타이틀 */
+header {
+    width: 100%;
+    height: 200px;
+    background: url("../images/baking.png") no-repeat center left;
+    background-size: cover;
+}
+/* 상단 로그인 */
+header > .login { padding-top: 15px; margin-left: 30px;}
+header > .login > a {
+    width: 200px; height: 30px;
+    margin: 10px; line-height: 1.2em;
+    text-decoration: none;
+    color: #000;
+    text-shadow: 2px 2px 2px rgba(229, 128, 179, 0.912);
+    font-size: 1.5em;
+    font-family: "Do Hyeon", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+header > .login > #nonClick {cursor: default;}   
+header > .login > a:first-child { margin-left: 1350px;}
+/* 상단 로그인: hover */
+header > .login > .click:hover {
+    text-shadow: 2px 2px 2px #fff;
+}
+/* 상단 타이틀 글씨 */
+header > h1 { text-align: center; margin-top: 50px;}
+#headerTitle {
+    text-decoration: none;
+    font-family: "Shrikhand", serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 60px;
+    color: #000;
+    text-shadow: 5px 5px 5px rgba(229, 128, 179, 0.5);
+    line-height: 1.7em;
+}
+/* 상단 메뉴 */
+nav { 
+    width: 100%;
+    text-align: left;
+    background-color: #f6e5e5;
+    font-family: "Do Hyeon", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+.menu {
+    width: 100%;
+}
+.menu .dropdown {
+    display: inline-block;
+    width: 100px; height: 50px;
+    margin-left: 160px; padding: 10px;
+    line-height: 50px;
+    position: relative; z-index: 10; /* 슬라이드가 드롭다운메뉴 가리는 문제 해결 */
+}
+.menu .dropdown a {
+    text-decoration: none;
+    font-size: 1.6em;
+    color: #000;
+    text-shadow: 2px 2px 2px rgba(229, 128, 179, 0.912);
+}
+/* 상단 메뉴: hover 효과 */
+.dropdown > a:hover {
+    color: rgb(215, 127, 95);
+    text-shadow: 1px 1px 2px rgb(229, 128, 179);
+    text-decoration: underline;
+}
+/* 서브 메뉴 */
+.menu .dropdown .dropdown-content {
+    display: none;
+    position: absolute;
+}
+.dropdown .dropdown-content > a {
+    display: block;
+    width: 200px; height: 60px;
+    padding-top: 15px;
+    background-color: #faecec;
+    color: #000;
+    text-decoration: none;
+    font-size: 1.4em;
+    text-align: center;
+}
+/* 서브 메뉴: hover 효과 */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+.dropdown-content > a:hover {
+    background-color: #ffd5d5;
+}
+/* 중단 */
+article {
+    width: 100%;
+    margin-left: 25px;
+    font-family: "Orbit", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.1em;
+}
+.new-menu > h2, .recommend-menu > h2, .best-menu > h2 {
+    background: url("../images/bakery.png") no-repeat center left;
+    margin: 40px 0 15px 0; 
+    padding: 10px 0; padding-left: 35px;
+}
+.new-menu > h2 { margin-top: -20px;}
+.new { float: left;}
+.recommend-menu { clear: both;}
+.recommend { float: left;}
+.best-menu { clear: both;}
+.best {float: left;}
+article img {
+    width: 350px; height: 250px;
+    margin: 20px;
+    cursor: pointer;
+    background-size: cover;
+    border-radius: 5px;
+    border: 1px dashed transparent;
+    transition: 0.1s;
+}
+
+/* 이미지: hover */
+.new img:hover, .recommend img:hover, .best img:hover {
+    transform: scale(1.01);
+    border: 1px dashed rgb(229, 128, 179);
+}
+/* 이미지 캡션 */
+.new h4, .recommend h4, .best h4 {
+    /* display: flex; */
+    text-align: center;
+    margin-top: -10px;
+}
+.new p, .recommend p, .best p {
+    text-align: center;
+    margin: -20px 0 50px; 
+}
+.new h4::after {
+    content: "★NEW★";
+    padding: 5px;
+    border-radius: 3px;
+    background-color: rgb(242, 188, 231);
+    color: #fff;
+    font-size: 0.5em;
+    margin-left: 2px;
+    /* align-items: baseline; 133행 flex 하면 text-align이 안됨.. */
+}
+.recommend h4::after {
+    content: "♥추천♥";
+    padding: 5px;
+    border-radius: 3px;
+    background-color: rgba(245, 133, 239, 0.684);
+    color: #fff;
+    font-size: 0.5em;
+    margin-left: 2px;
+    /* align-items: baseline; 133행 flex 하면 text-align이 안됨.. */
+}
+/* 이미지 이름, 캡션 줄 맞추기 */
+
+/* 하단 */
+footer {
+    clear: both;
+    width: 100%; height: 180px;
+    background-color: #f6e5e5;
+    font-family: "Orbit", sans-serif;
+    font-weight: 400;
+    font-style: normal;    
+}
+footer > p {
+    display: inline;
+    margin-left: 30px;
+    font-size: 1.2em;
+    line-height: 3em;
+}
+footer p:first-child {
+    margin-left: 505px;   
+}
+footer p:nth-of-type(4) {
+    margin-left: 510px;
+}
+footer p:last-child {
+    margin-left: 610px;     
+}

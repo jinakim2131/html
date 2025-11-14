@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Event 07</title>
+    <style>
+        #container { width: 500px; margin: 20px auto;}
+        .accent { background-color: blue; color: #fff; text-align: center; font-weight: bold;}
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        // jQuery 이벤트 함수 활용 방법
+        $(document).ready(() => {
+        // 1. 메서드 체이닝과 JSON의 비교
+        /*
+            $("p").mouseover(() => {
+                // 메서드 체이닝
+                // 장점: jQuery 메서드는 모두 체이닝이 가능
+                // 단점: 같은 함수를 여러번 사용함.
+                // $("p").css("backgroundColor", "blue").css("color", "white").css("textAlign", "center").css("fontWeight", "bold");
+                // JSON
+                // 장점: 같은 함수에 대해서 속성과 속성값을 나열하면 됨.
+                // 단점: 메서드 체이닝과 함께 사용하면 보기에 좋지 않음. (굳이 찾아보자면..)
+                $("p").css({
+                    "backgroundColor": "blue",
+                    "color": "white",
+                    "textAlign": "center",
+                    "fontWeight": "bold"
+                });
+            });
+            */
+
+            // 2. 이벤트 함수를 작성하는 방법 1
+            // CSS로 꾸밀 것이 많을 때는 class를 활용
+            // addClass("클래스명"): 요소에 클래스를 부착하는 함수
+            // removeClass("클래스명"): 요소에 클래스를 제거하는 함수
+            /*
+            $("p").mouseover(() => {
+                $("p").addClass("accent");
+                // $("p").attr("class", "accent");
+            });
+            $("p").mouseout(() => {
+                $("p").removeClass("accent");
+                // $("p").attr("class", "");
+            });
+            */
+
+            // 3. 이벤트 함수를 작성하는 방법 2 - 메서드 체이닝 사용
+            /*
+            $("p").mouseover(() => {
+                $("p").addClass("accent");
+            }).mouseout(() => {
+                $("p").removeClass("accent");
+            });
+            */
+
+            // 4. 이벤트 함수를 작성하는 방법 3 - 메서드 체이닝 및 $(this)사용
+            // this: 이벤트가 발생할 때의 자신만을 지칭, 모든 요소 중에서 접근하는 요소만 동작함.
+            // this는 화살표 함수에서는 사용이 불가하고, 익명 함수에서는 사용이 가능함.
+            // 상기 경우 모든 p들이 한번에 바뀜! but 하기 경우엔, 마우스오버 글씨의 css만 바뀜.
+            /*
+            $("p").mouseover(function() {
+                $(this).addClass("accent");
+            }).mouseout(() => {
+                $(this).removeClass("accent");
+            });
+            */
+
+            // 사용불가 - this는 화살표 함수에서는 사용 불가, 익명함수를 사용해야 함. (function() {});
+            /*
+            $("p").mouseover(() => {
+                $(this).addClass("accent");
+            }).mouseout(() => {
+                $(this).removeClass("accent");
+            });
+            */
+
+            // 5. on() 함수 - 메서드 체이닝
+            /*
+            $("p").on("mouseover", () => {
+                $("p").addClass("accent");
+            }).on("mouseout", () => {
+                $("p").removeClass("accent");
+            });
+            */
+
+            // 6. on() 함수 - JSON
+            /*
+            $("p").on({
+                "mouseover": () => { $("p").addClass("accent")},
+                "mouseout": () => { $("p").removeClass("accent")}
+            });
+            */
+
+            // 7. 이벤트 함수 - class의 toggle
+            // mouseover 이벤트에 대한 토글 - 마우스 올리면 클래스 부착, 다시 마우스를 올리면 클래스 제거
+            /*
+            $("p").mouseover(() => {
+                $("p").toggleClass("accent");
+            });
+            */
+
+            $("p").mouseover(function() {
+                $(this).toggleClass("accent");
+            });
+
+            $("p").click(() => {
+                $("p").toggleClass("accent");
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h3>Web Programming</h3>
+        <p id="p1">HTML5</p>
+        <p id="p2">CSS3</p>
+        <p id="p3">Javascript</p>
+        <p id="p4">jQuery</p>
+        <p id="p5">Bootstrap</p>
+
+    </div>
+</body>
+</html>

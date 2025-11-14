@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시맨틱 태그 활용</title>
+    <style>
+        /* 전체 영역 */
+        #container {
+            width: 500px;
+            margin: 0 auto;
+        }
+        /* 상단 타이틀 */
+        header {
+            background-color: dimgray;
+            color: white;
+            height: 50px;
+            text-align: center;
+        }
+        /* 상단 메뉴 */
+        #menu {
+            background-color: lightgray;
+            color: white;            
+        }
+        /* 본문 */
+
+        /* 본문 - 사이드 */
+
+        /* 하단 */
+        footer {
+            background-color: darkgray;
+            height: 50px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <header>웹페이지 타이틀</header>
+        <!-- 주석 단축키:ctrl + / -->
+        <!-- a href="#"은 나중에 적겠다는 뜻, 현재는 아무것도 작동X-->
+         <!-- 메뉴, navigation -->
+        <nav id="menu">
+            <a href="#">메뉴항목1</a>
+            <a href="#">메뉴항목2</a>
+            <a href="#">메뉴항목3</a>
+        </nav>
+        <!-- 본문 (큰 본문) -->
+        <article>
+            <!-- 본문 (각 항목에 대한 본문) -->
+            <h3>내용1</h3>
+            <section id="content1">
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. A reiciendis facilis, quam, natus provident laudantium culpa modi odio neque ab beatae rem nam mollitia quaerat non, voluptates dicta? Facilis, quidem!
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Iusto praesentium aut assumenda vero, similique saepe officiis placeat facere cumque sequi? Iure dolores culpa explicabo quam facilis esse quidem officiis perspiciatis.
+                </p>
+            </section>
+            <h3>내용2</h3>
+            <section id="content2">
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. A reiciendis facilis, quam, natus provident laudantium culpa modi odio neque ab beatae rem nam mollitia quaerat non, voluptates dicta? Facilis, quidem!
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Iusto praesentium aut assumenda vero, similique saepe officiis placeat facere cumque sequi? Iure dolores culpa explicabo quam facilis esse quidem officiis perspiciatis.
+                </p>
+            </section>
+            <h3>내용3</h3>
+            <section id="content3">
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. A reiciendis facilis, quam, natus provident laudantium culpa modi odio neque ab beatae rem nam mollitia quaerat non, voluptates dicta? Facilis, quidem!
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Iusto praesentium aut assumenda vero, similique saepe officiis placeat facere cumque sequi? Iure dolores culpa explicabo quam facilis esse quidem officiis perspiciatis.
+                </p>
+            </section>
+            <h3>내용4</h3>
+            <section id="content4">
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. A reiciendis facilis, quam, natus provident laudantium culpa modi odio neque ab beatae rem nam mollitia quaerat non, voluptates dicta? Facilis, quidem!
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Iusto praesentium aut assumenda vero, similique saepe officiis placeat facere cumque sequi? Iure dolores culpa explicabo quam facilis esse quidem officiis perspiciatis.
+                </p>
+            </section>
+        </article>
+        <!-- 서브 메뉴, 참고 내용 -->
+        <aside>
+            <h4>참고 내용</h4>
+            <ul>
+                <li><a href="#">참고 내용1</a></li>
+                <li><a href="#">참고 내용2</a></li>
+                <li><a href="#">참고 내용3</a></li>
+            </ul>
+        </aside>
+        <!-- 바닥글 -->
+        <footer>
+            <p>
+                연락처: 010-1234-1234<br>
+                쇼핑몰 관리자에게 모든 권한이 있습니다.
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가상 클래스 05</title>
+    <style>
+        #container p:nth-last-of-type(5) { /* p 중 뒤에서 5번째 적용 */
+            background-color: cyan;
+        }
+        #container h2:nth-last-of-type(1) { /* h2 중 뒤에서 5번째 적용 */
+            background-color: #ff0;
+        }
+        #container :nth-last-of-type(2) { /* 태그 상관없이 뒤에서 2번째 적용 */
+            color: red;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h2>이용 안내</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+        <h2>객실 소개</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+        <h2>예약 방법</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+    </div>
+</body>
+</html>

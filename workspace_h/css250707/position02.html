@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>position 02</title>
+</head>
+    <style>
+        p {
+            width: 500px;
+            height: 200px;
+            border: 1px solid gray;
+            background-color: lightgray;
+            padding: 10px;
+            line-height: 2em;
+        }
+        #p1 {
+            /* 기본값 */
+            position: static;
+        }
+        #p2 {
+            background-color: aqua;
+            /* position: static; */
+        }
+        #p3 {
+            background-color: orange;
+            /* 상대적인 배치 - 정적(static) 위치 기준, 겹쳐질 수 있음! */
+            position: relative;
+            left: 50px;
+            top: -50px;
+        }
+        #p4 {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            border-radius: 50%; /* 정사각형 -> 정원 */
+            /* 정해진 위치에 고정 - 스크롤해도 고정 */
+            position: fixed;
+            bottom: 0px;
+            right: 0px;
+        }
+    </style>
+<body>
+<div id="container">
+    <p id="p1">
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Tempora ducimus dolor quos harum culpa sed repudiandae unde est expedita laboriosam libero dicta eius amet, optio dignissimos, fugit temporibus veritatis voluptatem.
+    </p>
+    <p id="p2">
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Tempora ducimus dolor quos harum culpa sed repudiandae unde est expedita laboriosam libero dicta eius amet, optio dignissimos, fugit temporibus veritatis voluptatem.
+    </p>
+    <p id="p3">
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Tempora ducimus dolor quos harum culpa sed repudiandae unde est expedita laboriosam libero dicta eius amet, optio dignissimos, fugit temporibus veritatis voluptatem.
+    </p>
+    <p id="p4"></p>
+</div>
+</body>
+</html>

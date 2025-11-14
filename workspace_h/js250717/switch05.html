@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>switch 05</title>
+</head>
+<body>
+    <script>
+        // 문제4) 국어, 영어, 수학 점수를 입력하여 총점, 평균, 학점을 구하시오.
+        // 평균은 소수점 2째 자리까지 반올림하여 표시하시오. 
+        // 학점은 평균이 90점 이상일 때 A, 80점 이상일 때 B, 70점 이상일 때 C, 60점 이상일 때 D
+        //  60점 미만은 F로 표시하시오.
+        // 학점이 B이상일 때는 통과, C 이하일 때는 재시험이라고 학점 옆에 표시하시오.
+        // 학점의 계산 부분은 switch문으로 처리하시오.
+        // kor, eng, mat, tot, avg, grd, pass 변수를 사용하시오.
+
+        // 입력 부분
+        let kor = Number(prompt("국어 점수를 입력하시오."));
+        let eng = Number(prompt("영어 점수를 입력하시오."));
+        let mat = Number(prompt("수학 점수를 입력하시오."));
+
+        // 계산 부분
+        let tot = kor + eng + mat;
+        let avg = tot / 3;
+        let grd = "";
+
+        // 학점 계산, 통과 여부 -> switch문으로 작성하시오.
+        switch(parseInt(avg /10)) {
+        case 10: case 9:
+            grd = "A";
+            pass = "통과";
+            break;
+        case 8:
+            grd = "B";
+            pass = "통과";
+            break;
+        case 7:
+            grd = "C";
+            pass = "재시험"
+            break;
+        case 6:
+            grd = "D";
+            pass = "재시험"
+            break;
+        default:
+            grd = "F";
+            pass = "재시험"
+            break;
+        }
+
+        // 출력 부분
+        console.log(`국어: ${kor}점`);
+        console.log(`영어: ${eng}점`);
+        console.log(`수학: ${mat}점`);
+        console.log(`총점: ${tot}점`);
+        console.log(`평균: ${avg.toFixed(2)}점`);
+        console.log(`학점: ${grd} (${pass})`);
+
+/*        if(avg >= 90) {
+            grd = "A";
+        } else if(avg >= 80) {
+            grd = "B";
+        } else if(avg >= 70) {
+            grd = "C";            
+        } else if(avg >= 60) {
+            grd = "D";            
+        } else {
+            grd = "F";            
+        }
+
+        switch(true) {
+        case(avg >= 90):
+            grd = "A";
+            break;
+        case(avg >=80):
+            grd = "B";
+            break;
+        case(avg >= 70):
+            grd = "C";
+            break;
+        case(avg >= 60):
+            grd = "D";
+            break;
+        case(avg < 60):
+            grd = "F";
+        }
+     
+        switch(grd) {
+        case "A": case "B":
+            pass = "통과";
+            break;
+        case "C": case "D": case "F":
+            pass = "재시험"
+            break;
+        }
+*/
+    </script>
+</body>
+</html>

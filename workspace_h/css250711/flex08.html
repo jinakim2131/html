@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>플렉스 박스 레이아웃 08</title>
+    <style>
+        body {background: url("images/bg5.jpg") no-repeat left top;
+        background-size: cover;
+        /* 플렉스 박스 레이아웃 설정 */
+        /* 항상 버튼이 배경 한가운데 배치되도록 하는 설정 */
+        display: flex;
+        justify-content: center; /* 주축의 가운데 배치 */
+        align-items: center; /* 교차축의 가운데 배치 */
+        min-height: 100vh; /* 이거 써줘야 화면 가운데 배치 됨! */
+    }
+    </style>
+</head>
+<body>
+    <input type="button" value="클릭">
+</body>
+</html>

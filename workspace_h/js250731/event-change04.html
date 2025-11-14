@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>change 이벤트 04</title>
+    <style>
+        #container { width: 500px; margin: 20px auto;}
+        #txt1, #txt2 { width: 100px;text-align: right; padding-right: 3px;}
+        #txt2 { display: inline-block;}
+        #unit { width: 100px;}
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let txt1 = document.querySelector("#txt1");
+            let txt2 = document.querySelector("#txt2");
+            let unit = document.querySelector("#unit"); // 변수
+
+            // select에 대한 change 이벤트
+            unit.addEventListener("change", (e) => {
+                // 전처리
+                if(!txt1.value) {
+                    alert("센티미터를 입력하시오.");
+                    txt1.focus();
+                    return;
+                }
+
+                // 본처리
+                let options = e.currentTarget.options; // select안에 option에 대한 배열
+                let idx = e.currentTarget.options.selectedIndex; // 선택한 인덱스
+                let unitValue = options[idx].value; // 선택한 옵션의 값
+                txt2.textContent = (txt1.value * unitValue).toFixed(4); // *는 문자열을 꺼내서 숫자로 처리해주므로 Number 안써도 계산 가능!
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>길이 변환 프로그램</h2>
+        <p>센티미터를 다양한 길이로 변환합니다.</p>
+        <input type="text" name="txt1" id="txt1" autofocus> cm = <span id="txt2"></span>
+        <select name="unit" id="unit">
+            <option value="10">mm</option>
+            <option value="100">m</option>
+            <option value="0.393701">inch</option>
+            <option value="0.0109361">yard</option>
+        </select>
+    </div>
+</body>
+</html>

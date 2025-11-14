@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>radial-gradient 02</title>
+    <style>
+        .box {
+            float: left;
+            width: 300px; height: 300px;
+            margin: 10px;
+            border: 1px solid gray;
+            border-radius: 50%;
+        }
+        #b1 { background: radial-gradient(circle at 20% 20%, white, blue);}
+        #b2 { background: radial-gradient(circle, yellow, white, orange);}
+        #b3 { background: radial-gradient(circle, yellow, white, orange 60%);}
+    </style>
+</head>
+<body>
+    <div class="box" id="b1"></div>
+    <div class="box" id="b2"></div>
+    <div class="box" id="b3"></div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>string 02</title>
+</head>
+<body>
+    <script>
+
+        let s = "Welcome to Javascript!";
+
+        // 15. charCodeAt(): 인덱스에 해당하는 한 문자에 대한 아스키 코드를 반환
+        // 아스키(ASCII, American Standard Code for Information Interchange) 코드
+        // : 문자를 2진수로 정의하여 정보의 전달을 위해서 만들어진 코드 체계
+        // 7비트로 구성, 128문자를 표현
+        // A: 65, a: 97 -> 외우기
+        // A:65, B:66, C:67, D:68, E:69, F:70, G:71, H:72, I:73, J:74 ...
+
+        let n = s.charCodeAt(12);
+        console.log(n); // a <- 97
+
+        n = s.charCodeAt(11); // J <- 74
+        console.log(n);
+
+        // 16. fromCharCode(): 아스키 코드값에 해당하는 한 문자를 반환
+        console.log(String.fromCharCode(65)); // A
+        console.log(String.fromCharCode(90)); // Z
+        console.log(String.fromCharCode(97)); // a
+        console.log(String.fromCharCode(122)); // z
+
+        // 17. padStart(): 문자열 앞에 지정한 문자를 길이만큼 채움
+        // padStart(전체길이, 채울문자)
+        let a = "5";
+        console.log(a.padStart(4, 0)); // 0005
+        console.log(a.padStart(6, 3)); // 333335
+
+        // 18. padEnd(): 문자열 뒤에 지정한 문자를 길이만큼 채움
+        // padEnd(전체길이, 채울문자)
+        console.log(a.padEnd(4, 0)); // 5000
+
+        // 19. startsWith(): 문자열이 특정문자로 시작하는지의 여부를 알려줌 (논리값)
+        let url = "http://www.naver.com";
+        let url2 = "ftp://naver.com"
+        console.log(url.startsWith("http://")); // true
+        console.log(url.startsWith("ftp://")); // false
+
+        // 올바른 URL인지를 확인
+        if(url2.startsWith("http://") || url2.startsWith("https://")) {
+            console.log("올바른 URL입니다.");
+        } else {
+            console.log("올바른 URL이 아닙니다.");
+        }
+        // 올바른 URL이 아닙니다.
+
+        // 20. endsWith(): 문자열이 특정문자로 끝나는지의 여부를 알려줌 (논리값)
+        let file1 = "homeword01.JPG";
+        console.log(file1.endsWith(".JPG")); // true
+        console.log(file1.endsWith(".jpg")); // false -> 대소문자 구분 못함 (대소문자 문제는 61, 69행 if문 활용)
+
+        // 업로드하는 파일이 jpg 파일인 경우만 허용하는 코드
+        if(file1.endsWith(".jpg") || file1.endsWith(".JPG")) {
+            console.log("허용하는 이미지 파일 형식입니다.");
+            console.log("업로드 되었습니다.");
+        } else {
+            console.log("허용하는 이미지 파일 형식이 아닙니다.");
+        }
+
+        if(file1.toLowerCase().endsWith(".jpg")) {
+            console.log("허용하는 이미지 파일 형식입니다.");
+            console.log("업로드 되었습니다.");
+        } else {
+            console.log("허용하는 이미지 파일 형식이 아닙니다.");
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>math 02</title>
+</head>
+<body>
+    <script>
+        // Math.random()을 사용한 난수 생성 방법
+        // 0부터 1 미만의 난수
+        // 0 ~ 0.999999.........사이의 난수
+        let rn = Math.random();
+
+        // 1. 00 ~ 0.999999 사이의 난수
+        console.log(rn);
+
+        // 2. 0 ~ 9까지 중에서 정수 난수
+        let n = Math.random() * 10; // 0 ~ 9.999999....
+        console.log(n);
+
+        n = parseInt(Math.random() * 10) // 0 ~ 9
+        console.log(n);
+
+        // 3. 1 ~ 10까지 중에서 정수 난수
+        // 0 ~ 9.999999.... -> 0 ~ 9 -> 1 ~ 10 사이의 정수 난수
+        n = parseInt(Math.random() * 10) + 1; // 소수점 이하 버리기
+        // n = Math.floor(Math.random() * 10) + 1; // 소수점 첫째자리에서 무조건 내림하여 정수로 만듦
+        // n = Math.trunc(Math.random() * 10) + 1; // 소수점 이하를 모두 버려서 정수로 만듦
+        console.log(n);
+        console.log("-----");
+
+        // 문제1) 6면 주사위에 해당하는 난수를 생성하시오. (1 ~ 6)
+        // 0 ~ 0.9999 -> 0 ~ 5.4... -> 0 ~ 5 -> 1 ~ 6
+        let n1 = parseInt(Math.random() * 6) + 1;
+        console.log("주사위: " + n1);
+        // 0 ~ 0.9999 -> 0 ~ 44.99.... -> 0 ~ 44 -> 1 ~ 45
+        // 문제2) 로또 번호를 난수로 생성하시오. (1 ~ 45)
+        let n2 = parseInt(Math.random() * 45) + 1;
+        console.log("로또번호: " + n2);
+
+        // 문제3) 50 ~ 100 까지의 난수를 생성하시오. (50 ~ 100)
+        // 0 ~ 0.9999 -> 0 ~ 50.999 -> 0 ~ 50 -> 50 ~ 100
+        let n3 = parseInt(Math.random() * 51) + 50;
+        console.log(n3);
+
+        // 문제4) 로또번호 6개를 생성하여 1차원 배열 lotto에 저장하시오.
+        // 중복된 수가 없도록 하시오.
+
+        let lotto = [];
+        
+        // for(let i=0; i<6; i++) {
+        //     lottoNum = parseInt(Math.random() * 45) + 1;
+        //     lotto[i] = lottoNum;
+        // }
+
+        for(let i=0; i<6; i++) {
+            lottoNum = parseInt(Math.random() * 45) + 1;
+            lotto[i] = lottoNum;
+            for(let j=0; j<6; j++) {
+                lottoNum = parseInt(Math.random() * 45) + 1;
+                lotto[j] = lottoNum;
+                    if(lotto[i] !== lotto[j]) {
+                    }
+            }
+        }
+        console.log(lotto);
+
+
+        // 문제5) 로또 장수를 입력하면, 자동으로 입력한 장수만큼 생성되는 lotto2를 저장하시오.
+        // 2차원 배열
+        // 같은 장에 대해서는 중복된 수가 없도록 하시오.
+        // 배열을 다루는 함수를 사용해야 함.
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>

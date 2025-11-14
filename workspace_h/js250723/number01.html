@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>넘버 01</title>
+</head>
+<body>
+    <script>
+        // 숫자를 다루는 객체인 Number와 관련된 함수
+        // 1. Number 객체의 프로퍼티
+        console.log(Number.MAX_VALUE); // 1.7976931348623157e+308, 자바스크립트에서 숫자가 가지는 가장 큰 값
+        console.log(Number.MIN_VALUE); // 5e-324, 자바스크립트에서 숫자가 가지는 가장 작은 값
+        console.log(Number.POSITIVE_INFINITY); // Infinity, 양의 무한대
+        console.log(Number.NEGATIVE_INFINITY); // -Infinity, 음의 무한대
+        console.log(Number.NaN); // NaN
+        console.log(NaN); // NaN
+
+        // 2. toString(): 숫자를 문자열로 변환
+        let n = 123;
+        console.log(`${n}, ${typeof(n)}`); // 123, number
+        let s = n.toString();
+        console.log(`${s}, ${typeof(s)}`); // 123, string
+
+        // ★★★★★
+        // 3. toFixed(): 소수점을 지정한 자릿수까지 반올림하여 표현
+        // - 소수점 이하 자리만을 반올림하여 사용
+        n = 10.656;
+        console.log(n.toFixed(2)); // 10.66
+        console.log(n.toFixed(4)); // 10.6560
+        console.log(n.toFixed(0)); // 11 -> 소수점 첫째자리에서 1의 자리까지 반올림해서 표현
+        console.log(n.toFixed()); // 11 -> (0)과 동일한 결과
+        // console.log(n.toFixed(-1)); 에러 발생 -> ()사이는 0~100 사이의 숫자를 입력
+        console.log("-----");
+
+        // ★★★
+        // 4. toPrecision(): 소수점을 포함한 전체 자릿수를 지정하고, 반올림하여 표현
+        // - 소수점 또는 정수 자리도 반올림하여 사용할 수 있음.
+        console.log(n.toPrecision(2)); // 11 
+        console.log(n.toPrecision(4)); // 10.66
+        console.log(n.toPrecision(6)); // 10.6560
+        console.log(n.toPrecision(3)); // 10.7
+        console.log(n.toPrecision()); // 10.656 -> 원래값 그대로 표현
+        // console.log(n.toPrecision(0)); 에러 발생 -> ()사이는 1~100 사이의 숫자를 입력
+
+        n = 34567;
+        console.log(n.toPrecision(4)); // 3.457e+4, 3.457 * 10^4 -> 34570 
+        console.log(n.toPrecision(3)); // 3.46e+4, 3.46 * 10^4 -> 34600
+        console.log("-----");
+
+        // 5. toExponential(): 지수승의 형태로 지정한 수만큼의 소수점 이하로 표현
+        
+        n = 10.656;
+        console.log(n.toExponential(0)); // 1e+1, 1 * 10^1 -> 10, 소수점없이 표현
+        console.log(n.toExponential(1)); // 1.1e+1, 1.1 * 10^1 -> 11, 소수점 1째 자리로 표현
+        console.log(n.toExponential(2)); // 1.07e+1, 1.07 * 10^1 -> 10.7, 소수점 2째 자리로 표현
+        console.log(n.toExponential(3)); // 1.066e+1, 1.066 * 10^1 -> 10.66, 소수점 3째 자리로 표현
+        console.log(n.toExponential(4)); // 1.0656e+1, 1.0656 * 10^1 -> 10.656, 소수점 4째 자리로 표현
+        console.log(n.toExponential(5)); // 1.06560e+1, 1.06560 * 10^1 -> 10.6560, 소수점 5째 자리로 표현
+
+        // ★★★★★
+        // 6. isNaN(): NaN인지 여부를 알려주는 함수
+        // NaN: Not a Number, 숫자로 취급할 수 없는 값
+        n = 10 - "5";
+        console.log(n); // 5
+
+        n = 10 - "five";
+        console.log(n); // NaN
+
+        // 실제 활용 방법
+        if(!isNaN(n)) {
+            console.log("숫자로 처리가 가능합니다.");
+        } else {
+            console.log("숫자로 처리가 불가합니다.");
+        }
+    </script>
+</body>
+</html>

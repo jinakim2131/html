@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang=ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery DOM 11번</title>
+    <style>
+
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        // jQuery DOM - 요소의 생성, 추가, 삭제, 복제
+        $(document).ready(() => {
+            // 문제1) 클래스 box 영역에 w6인 Web Programming 태그를 만들어 추가하시오.
+            // 1. 부모의 마지막 자식 요소로 추가
+            $("#btn1").click(() => {
+                // ★★★ 태그 생성 방법
+                let newTag = $("<li>").attr("class", "w6").text("Web Programming");
+                // 1. 부모의 마지막 자식 요소로 추가
+                // $(".box").append(newTag);
+
+                // 2. 부모의 첫번째 자식 요소로 추가
+                // $(".box").prepend(newTag);
+
+                // 3. 이전 형제 요소로 추가
+                //$(".box>li:first-child").before(newTag);
+
+                // 4. 다음 형제 요소로 추가
+                // $(".box>li:last-child").after(newTag);
+            });
+            // 문제2) 클래스 box 영역에서 3번째 요소인 Javascript를 삭제하시오.
+            $("#btn2").click(() => {
+                // 1. 순서 기반 - CSS 문법을 그대로 적용
+                // $(".box>li:nth-child(3)").remove();
+
+                // 2. 인덱스 기반 - jQuery 문법, 0번부터 시작
+                $(".box>li:eq(2)").remove();
+            });
+
+            // 문제3) 클래스 box 영역의 4번째 요소인 jQuery를 복제하여 box 영역의 마지막 요소로 부착하시오.
+            $("#btn3").click(() => {
+                let cloneTag = $(".box>li:eq(3)").clone();
+                $(".box").append(cloneTag);
+            });
+
+            // 문제4) 클래스 box 영역의 모든 하위 요소를 삭제하시오.
+            $("#btn4").click(() => {
+                $(".box").empty();
+            });
+
+            // 문제5) 클래스 box 영역에서 2번째인 요소를 class가 w6이고, 내용이 JAVA인 요소로 변경하시오.
+            // 변경 함수는 없음.
+            // 해결방법: 추가 요소를 생성하여 추가 -> 이전 요소를 삭제
+            $("#btn5").click(() => {
+                let newTag = $("<li>").attr("class", "w6").text("JAVA");
+                $(".box>li:eq(1)").after(newTag);
+                $(".box>li:eq(1)").remove();
+                // $(".box>li:nth-child(2)").after(newTag);
+                // $(".box>li:nth-child(2)").remove();
+            });
+
+            // 문제6) 클래스 box 영역에서 class가 w2이고 내용이 CSS인 요소를, 
+            // class가 w6이고 내용이 JAVA인 요소로 변경하시오.
+            // 변경 함수는 없음.
+            $("#btn6").click(() => {
+                let newTag = $("<li>").attr("class", "w6").text("JAVA");
+                    // class로 찾는 경우
+                    // $(".box").find(".w2").after(newTag);
+                    // $(".box").find(".w2").remove();
+                    // 텍스트로 찾는 경우
+                    // $(".box>li:contains(CSS3)").after(newTag);
+                    // $(".box>li:contains(CSS3)").remove();
+
+            });
+            // 지나 풀이
+            $("#btn6").click(() => {
+                // $(".box>li:nth-child(2)").attr("class", "w6").text("JAVA");
+                $(".box>li:eq(1)").attr("class", "w6").text("JAVA");
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h1>jQuery DOM - 요소의 생성, 추가, 삭제</h1>
+        <ul class="box"> 
+            <li class="w1">HTML5</li>
+            <li class="w2">CSS3</li>
+            <li class="w3">Javascript</li>
+            <li class="w4">jQuery</li>
+            <li class="w5">Bootstrap</li>
+        </ul>
+        <br><hr><br>
+        <div id="btns">
+            <button id="btn1">목록 추가</button>
+            <button id="btn2">목록 삭제</button>
+            <button id="btn3">목록 복제</button>
+            <button id="btn4">목록 전체 삭제</button>
+            <button id="btn5">목록 요소 변경(1)</button>
+            <button id="btn6">목록 요소 변경(2)</button>
+        </div>
+    </div>
+</body>
+</html>

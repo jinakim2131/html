@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>animation 속성 02</title>
+    <style>
+        .box {
+            padding: 20px;
+            height: 60px;
+            border: 1px solid #000;
+            /* 애니메이션 지정 */
+            animation-name: moving;
+            animation-duration: 3s;
+            animation-direction: alternate;
+            animation-iteration-count: infinite;
+        }
+        @keyframes moving {
+            0% {
+                width: 200px;
+                background-color: #faef7c;
+                opacity: 0.5;
+                transform: scale(0.5) rotate(15deg);
+            }
+            100% {
+                width: 400px;
+                background-color: #ff9400;
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+        /*
+        시작점 설정: 너비 200px, 배경색: #faef7c, 반투명, 크기 0.5배, 15도 회전
+        끝점 설정: 너비 2배, 배경색: #ff9400, 불투명, 크기 1배, 0도 회전
+        애니메이션명: moving
+        지속시간: 3s
+        무한반복, 되돌아가면서도 애니메이션 실행
+          */
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h3>CSS3 Animation</h3>
+    </div>
+</body>
+</html>

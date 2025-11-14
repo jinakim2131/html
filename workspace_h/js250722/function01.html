@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>함수 01</title>
+</head>
+<body>
+    <script>
+        // 문제1) 2개의 변수를 더해서 되돌려주는 함수를 정의하고, 사용하시오.
+
+        function add(a, b) {
+            let c = a + b;
+            return c;  //이 두줄을 return a + b; 로 적어도 됨.
+        }
+
+        let result = add(10, 20);
+        console.log(result); // 이 두줄을 console.log(add(10,20)); // 30 <- 10 + 20
+        console.log(add(15)); // NaN <- a는 15, b는 undefined로 되므로 NaN으로 나옴.
+        console.log(add()); // NaN <- undefined + undefined
+        console.log(add(10, 20, 40)); // 30 <- 10 + 20 : 40은 버려짐..
+
+        // 문제2) 사각형의 면적을 구하여 되돌려주는 함수를 정의하고, 사용하시오.
+        // 함수명: getArea(width, height)
+
+        function getArea(width, height) {
+            return width * height;
+        }
+        console.log(`면적: ${getArea(10, 5)}`); // 면적: 50
+
+        // 문제3) 학생들의 점수를 저장한 scores 배열을 전달하여 평균을 돌려주는 함수를 정의하고, 사용하시오.
+        // 함수명: getAverage()
+
+        let scores = [95, 87, 72, 68, 77];
+        let tot = 0, avg = 0.0;
+
+        for(let i=0; i<scores.length; i++) {
+            tot += scores[i];
+            avg = tot / scores.length;
+            function getAverage(scores) {
+                return avg;
+            }
+        }
+        console.log(tot);
+        console.log(avg);
+        console.log(getAverage(scores));
+
+        // 선생님 풀이
+        function getAverage(a) { //56행의 scores를 a로 받은거임.
+            tot = 0;
+            for(let i=0; i<a.length; i++) {
+                tot += a[i];
+            }
+            return tot / a.length;
+        }
+        console.log(`A반 평균: ${getAverage(scores)}`);
+        console.log("-----");
+
+        // 문제4) scores 배열의 값을 출력하는 함수를 정의하고, 사용하시오.
+        // 함수명: showScore()
+
+        function showScore(a) {
+            for(let i=0; i<a.length; i++) {
+                console.log(`${i+1}번 학생 점수 : ${a[i]}`);
+            }
+        }
+        showScore(scores);
+        console.log("-----");
+
+        // 문제5) 사원명, 시급, 시간을 매개변수로 전달하여 한달 급여를 계산하는 함수를 정의하고, 사용하시오.
+        // showPay(name, pay, hours)
+        // 급여 = 시급 * 시간
+        // 디폴트 매개변수(default parameter): 매개변수로 값을 전달하지 않았을 때 사용하는 값
+
+        function showPay(name, pay=90000, hours=30) {
+            console.log(`사원명: ${name}, 시급: ${pay}, 시간: ${hours}, 급여: ${pay*hours}`);
+        }
+        showPay("조성진", 100000, 120); // 사원명: 조성진, 시급: 100000, 시간: 120, 급여: 12000000
+        showPay("임윤찬", 110000); // 사원명: 임윤찬, 시급: 110000, 시간: undefined, 급여: NaN
+                                  // 사원명: 임윤찬, 시급: 110000, 시간: 30, 급여: 3300000 <74행에 디폴트 매개변수(hours=30) 줘서 결과 나옴>
+        showPay("손열음"); // 사원명: 손열음, 시급: undefined, 시간: 30, 급여: NaN
+                          // 사원명: 손열음, 시급: 90000, 시간: 30, 급여: 2700000 <74행에 디폴트 매개변수(pay=90000) 줘서 결과 나옴>
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document 객체 01</title>
+    <style>
+        #container { width: 500px; margin: 20px auto;}
+        h2, p { text-align: center;}
+        .content { width: 100%; padding: 20px;}
+        li { margin: 5px; color: #00f;}
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let country = document.querySelector("#country");
+            let countryList = document.querySelector("#countryList");
+            let btnInsert = document.querySelector("#btnInsert");
+
+            // 이벤트 2개 함수1개
+            let insertCountry = () => {
+
+                // 전처리 - 입력상자에 대한 유효성 검사
+                if(!country.value) {
+                    alert("여행하고 싶은 나라를 입력하시오.");
+                    country.focus();
+                    return;
+                }
+
+                // 태그를 생성하는 단계
+                let newTag = document.createElement("li"); // 1단계: li 태그 생성
+                let newNode = document.createTextNode(country.value); // 2단계: 입력값을 텍스트노드로 생성
+                newTag.appendChild(newNode); // 3단계: li 태그에 텍스트노드를 자식으로 결합
+                countryList.appendChild(newTag); // 4단계: ul 태그에 li 태그를 자식으로 결합
+
+                // 생성 후 처리
+                country.value = ""; // 입력 후 목록 추가하면 입력값 초기화
+                country.focus(); // 입력 후 목록 추가하면 입력칸에 바로 입력할 수 있도록 자동으로 커서 깜빡이게 해줌.                
+            };
+            // 버튼 클릭 이벤트
+            btnInsert.addEventListener("click", () => insertCountry());
+            // 키 이벤트
+            country.addEventListener("keydown", (e) => {
+                if(e.keyCode == 13) {
+                    insertCountry();
+                }
+            });
+
+            // 이벤트 2개 함수 2개
+            /*
+            // 버튼 클릭 이벤트
+            btnInsert.addEventListener("click", () => {
+                let txt = country.value;
+                
+                // 태그를 생성하는 단계
+                let newTag = document.createElement("li"); // 1단계: li 태그 생성
+                let newNode = document.createTextNode(txt); // 2단계: 입력값을 텍스트노드로 생성
+                newTag.appendChild(newNode); // 3단계: li 태그에 텍스트노드를 자식으로 결합
+                countryList.appendChild(newTag); // 4단계: ul 태그에 li 태그를 자식으로 결합
+
+                // 생성 후 처리
+                country.value = ""; // 입력 후 목록 추가하면 입력값 초기화
+                country.focus(); // 입력 후 목록 추가하면 입력칸에 바로 입력할 수 있도록 자동으로 커서 깜빡이게 해줌.
+            });
+
+            // 키 이벤트
+            country.addEventListener("keydown", (e) => {
+                if(e.keyCode == 13) {
+                let txt = country.value;
+                
+                // 태그를 생성하는 단계
+                let newTag = document.createElement("li"); // 1단계: li 태그 생성
+                let newNode = document.createTextNode(txt); // 2단계: 입력값을 텍스트노드로 생성
+                newTag.appendChild(newNode); // 3단계: li 태그에 텍스트노드를 자식으로 결합
+                countryList.appendChild(newTag); // 4단계: ul 태그에 li 태그를 자식으로 결합
+
+                // 생성 후 처리
+                country.value = ""; // 입력 후 목록 추가하면 입력값 초기화
+                country.focus(); // 입력 후 목록 추가하면 입력칸에 바로 입력할 수 있도록 자동으로 커서 깜빡이게 해줌.
+                }
+            });
+            */
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>하나 투어</h2>
+        <p>- 꿈꾸는 대로, 펼쳐지다 -</p>
+        <div class="content">
+            여행하고싶은 나라: <input type="text" name="country" id="country" autofocus>
+            <button id="btnInsert">목록 추가</button>
+            <br><hr><br>
+            <ul id="countryList"></ul>
+        </div>
+    </div>
+</body>
+</html>

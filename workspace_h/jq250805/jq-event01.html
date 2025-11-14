@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Event 01</title>
+    <style>
+
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        $(document).ready(() => {
+            // 입력 함수
+            let insertCountry = () => {
+                
+                // 전처리 - 입력상자에 대한 유효성 검사
+                if(!$("#country").val()) {
+                    alert("여행하고 싶은 나라를 입력하시오.");
+                    $("#country").focus();
+                    return;
+                }
+                // 태그를 생성하는 단계
+                // 장점: 자바스크립트에서는 4줄로 작성, 제이쿼리에서는 1줄로 작성 가능
+                $("#countryList").append($("<li>").text($("#country").val()));
+
+                // 생성 후 처리
+                $("#country").val("").focus();
+            };
+            // 버튼 클릭 이벤트
+            $("#btnInsert").click(() => {
+                insertCountry();
+            });
+            // 키 이벤트
+            $("#country").keyup((e) => {
+                if(e.keyCode == 13) {
+                    insertCountry();
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h2>하나 투어(jQuery)</h2>
+        <p>- 꿈꾸는 대로, 펼쳐지다 -</p>
+        <div class="content">
+            여행하고싶은 나라: <input type="text" name="country" id="country" autofocus>
+            <button id="btnInsert">목록 추가</button>
+            <br><hr><br>
+            <ul id="countryList"></ul>
+        </div>
+    </div>
+</body>
+</html>

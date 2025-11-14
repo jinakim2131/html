@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>함수 08</title>
+</head>
+<body>
+    <script>
+        // 익명함수, 화살표함수, forEach() 함수
+        //
+        let scores = [95, 78, 65, 87, 55, 83];
+
+        // 문제1) 배열의 인덱스와 값을 출력하시오.
+        scores.forEach(function(v, i, a) {
+            console.log(`${i+1}번 학생 점수: ${v}`);
+        });
+        console.log("-----");
+
+        scores.forEach((v, i) => console.log(`${i+1}번 학생 점수: ${v}`));
+        console.log("-----");
+
+        // 문제2) scores 배열의 모든 요소에 가산점 2점을 부여하여 scores2 배열에 저장하시오.
+        // 1번 - 기본 for문
+        /*
+        let scores2 = [];
+
+        for(let i=0; i<scores.length; i++) {
+            scores2[i] = scores[i] + 2;
+        }
+        console.log(scores2);
+        */
+
+        // 2번 - 익명함수
+        /*
+        let scores2 = [];
+        scores2 = scores.map(function(v, i) {
+            return v + 2;
+        });
+        console.log(scores2);
+        */
+        // 3번 - 화살표함수
+        // map() 함수 : 내부에 익명함수를 사용
+        // - 익명함수에서 리턴한 값을 기반으로 새로운 배열을 생성하는 함수
+
+        let scores2 = [];
+        scores2 = scores.map(i => i + 2);
+        console.log(scores2);
+        console.log("-----");
+
+        // 문제3) scores 배열에서 80점 이상인 값만 저장하여 scores3 배열을 생성하시오.
+        // 1. 기본 for문
+        /*
+        let scores3 = [];
+        let idx = 0;
+        for(let i=0; i<scores.length; i++) {
+            if(scores[i] >= 80) {
+                scores3[idx++] = scores[i];
+            }
+        }
+        console.log(scores3);
+        */
+
+        // 익명함수
+        /*
+        let scores3 = [];
+        scores3 = scores.filter(function(v, i, a) {
+            return v >= 80;
+        });
+        console.log(scores3);
+        */
+
+        // 화살표 함수
+        // filter() 함수 : 내부에 익명함수를 사용
+        // - 익명함수에서 리턴한 값 중 true인 값만 저장하여 새로운 배열을 생성하는 함수
+        let scores3 = [];
+        scores3 = scores.filter(i => i >= 80);
+        console.log(scores3);
+        console.log("-----");
+
+        // let scores = [95, 78, 65, 87, 55, 83];
+        // 문제4) scores 배열의 값을 오름차순으로 정렬하여 저장하시오.
+        // 최대값과 최소값을 구하시오.
+
+        // 오름차순 정렬
+        scores.sort(); // 자신의 값을 정렬하여 저장 (화살표 함수로는 scores.sort((a, b) => a-b);이지만 함수만 써도 가능)
+        console.log(`오름차순 정렬: ${scores}`);
+        console.log(`최저점수: ${scores[0]}, 최고점수: ${scores[scores.length-1]}`);
+
+        // 내림차순 정렬 - 방법 1
+        // scores.sort(function(a, b) { return b-a});
+        scores.sort((a, b) => b-a);
+        console.log(`내림차순 정렬: ${scores}`);
+        console.log(`최고점수: ${scores[0]}, 최저점수: ${scores[scores.length-1]}`);
+
+        // 내림차순 정렬 - 방법 2
+        // 오름차순 정렬(98행) 후에 거꾸로 뒤집어 줌.(99행)
+        // scores.sort(); 
+        // scores.reverse();
+
+        // 메서드 체이닝(method chaining)
+        // 98~99행 한줄로 쓰는 방법(103행)
+        scores.sort().reverse();
+        console.log(scores);
+    </script>
+</body>
+</html>

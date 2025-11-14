@@ -1,0 +1,140 @@
+/* 반응형웹 전체 */
+* {
+    width: 1200px;
+    margin: 0;
+}
+body {
+    width: 100%;
+    background-color: #fff;
+    border: 1px solid gray;
+}
+/* 상단 타이틀 */
+header {
+    width: 100%;
+    height: 200px;
+    background: url("images/baking.png") no-repeat center left;
+    background-size: cover;
+}
+header > h1 {
+    text-align: center;
+    font-family: "Shrikhand", serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 60px;
+    color: #000;
+    text-shadow: 5px 5px 5px burlywood;
+    line-height:4.5em;
+}
+/* 상단 메뉴 */
+nav { 
+    width: 100%;
+    text-align: left;
+    background-color: #eee;
+    font-family: "Do Hyeon", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+.menu {
+    width: 100%;
+}
+.menu .dropdown {
+    display: inline-block;
+    width: 100px; height: 50px;
+    margin-left: 100px; padding: 10px;
+    line-height: 50px;
+}
+.menu .dropdown a {
+    text-decoration: none;
+    font-size: 1.5em;
+    color: #000;
+    text-shadow: 2px 2px 2px burlywood;
+}
+/* 서브 메뉴 */
+.menu .dropdown .dropdown-content {
+    display: none;
+    position: absolute;
+}
+.dropdown .dropdown-content > a {
+    display: block;
+    width: 150px; height: 50px;
+    background-color: blanchedalmond;
+    color: #000;
+    text-decoration: none;
+    font-size: 1.2em;
+    text-align: center;
+}
+/* hover 효과 */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+.dropdown > a:hover {
+    color: bisque;
+    text-shadow: 1px 1px 2px brown;
+    text-decoration: underline;
+}
+.dropdown-content > a:hover {
+    background-color: burlywood;
+}
+/* 중단 */
+article {
+    position: relative;
+    width: 100%;
+    font-family: "Orbit", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.1em;
+}
+article > section > h2 {
+    margin-left: 10px; padding: 10px;
+}
+section { position: relative;}
+article img {
+    width: 150px; height: 150px;
+    border-radius: 5px;
+}
+.recommend { position: absolute;}
+
+.product1 { left: 40px; top: 200px;}
+.product2 { left: 210px; top: 200px;}
+.product3 { left: 410px; top: 200px;}
+.product4 { left: 610px; top: 200px;}
+.product5 { left: 40px; top: 400px;}
+.product6 { left: 210px; top: 400px;}
+.product7 { left: 410px; top: 400px;}
+.product8 { left: 610px; top: 400px;}
+.product9 { left: 40px; top: 600px;}
+.product10 { left: 210px; top: 600px;}
+.product11 { left: 410px; top: 600px;}
+.product12 { left: 610px; top: 600px;}
+
+/* 이미지: hover */
+img:hover {
+    transform: scale(1.01);
+    border: 2px dashed rgb(226, 161, 20);
+}
+/* 중단: 로그인 & 회원가입 */
+fieldset {
+    font-size: 1.1em;
+}
+form {
+    font-size: 1.1em;
+}
+/* 하단 */
+footer {
+    width: 100%; height: 100px;
+    background-color: rgb(243, 243, 190);
+}
+footer > p {
+    display: inline;
+    margin-left: 30px;
+    line-height: 2em;
+}
+footer p:first-child {
+    margin-left: 300px;    
+}
+footer p:nth-of-type(4) {
+    margin-left: 310px;
+}
+footer p:last-child {
+    margin-left: 400px;     
+}

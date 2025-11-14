@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>string 01</title>
+</head>
+<body>
+    <script>
+        // 문자열 객체를 다루는 함수
+        let s = "Welcome to Javascript!";
+
+        // 1. 문자열의 길이
+        console.log(`문자열의 길이 : ${s.length}`); // 문자열의 길이 : 22
+
+        // 2. 문자열의 인덱싱
+        // - 문자열에서 각 문자에 해당하는 값을 얻는 방법
+        console.log(s[0]); // W -> 첫문자
+        console.log(s[21]); // ! -> 마지막 문자
+        console.log(s[s.length]); // undefined
+        console.log(s[s.length-1]); // ! -> 마지막 문자, 항상 문자열에서 마지막 문자를 구하는 방법
+
+        // < 문자열의 메서드 >
+        // 1. charAt(): 인덱스에 해당하는 한 문자를 구하는 방법
+        console.log(s[11]); // J -> 11번째 (Java에서는 안됨)
+        console.log(s.charAt(11)); // J -> 11번째 
+
+        // 2. indexOf(): 문자에 해당하는 인덱스를 구함. charAt()의 반대로 생각하면 됨.
+        //  - 정규표현식을 사용할 수 없음.
+        console.log(s.indexOf("J")); // 11, J가 여러개라면 왼쪽부터 시작해서 제일 먼저 나오는 자리 알려줌.
+        console.log(s.indexOf("Java")); // 11
+        console.log(s.indexOf("java")); // -1, 해당하는 문자를 찾지 못했다는 뜻(j가 소문자)
+
+        // 3. lastIndexOf(): 문자에 해당하는 인덱스를 문자열의 끝에서부터 구함.
+        console.log(s.indexOf("t")); // 8 -> to의 t
+        console.log(s.lastIndexOf("t")); // 20 -> Javascript의 t
+
+        // 4. match(): 문자에 해당하는 인덱스에 관한 정보를 배열로 구함.
+        // - 정규표현식을 사용하여 자세한 정보를 찾을 수 있음.
+        // - 정규표현식(Regular Expression): 값을 찾을 때의 일정한 패턴을 정해주는 것
+        console.log(s.match("a")); // ['a', index: 12, input: 'Welcome to Javascript!', groups: undefined]
+        console.log(s.match("Java")); // ['Java', index: 11, input: 'Welcome to Javascript!', groups: undefined]
+        console.log(s.match("java")); // null -> 해당하는 정보를 찾지 못함.
+
+        // 5. search()
+        // - 정규표현식을 사용하여 자세한 정보를 찾을 수 있음. (indexOf()와 동일해보이지만..)
+        console.log(s.search("to")); // 8
+        console.log(s.search("To")); // -1, 해당하는 문자를 찾지 못했다는 뜻(T가 대문자)
+
+        // 6. replace(): 특정 문자를 지정한 문자로 변경함.
+        // !fmf ?로 변경
+        console.log(s.replace("!", "?")); // Welcome to Javascript? -> 일시적으로 바뀜.
+        console.log(s); // Welcome to Javascript!
+
+        // 문자를 변경하여 저장
+        s = s.replace("!", "?");
+        console.log(s); //  Welcome to Javascript? -> 저장!
+        console.log("-----");
+
+        // < replace 응용 문제 > - 정규식을 활용
+        // - replace()는 기본적으로 처음에 찾은 1개의 문자열만 변경
+        // - 정규식을 사용하면 다양한 방법으로 문자열을 변경할 수 있게 됨.
+        let s1 = "Please visit Seoul and Seoul and Seoul!";
+        let s2 = s1.replace("Seoul", "Jeju");
+        console.log(s2); // Please visit Jeju and Seoul and Seoul!, 맨 앞에 서울만 제주로 바꿔줌.
+        
+        // 정규식 활용
+        // g(global, 전역의): 모든 문자를 변경
+        let s3 = s1.replace(/Seoul/g, "Jeju");
+        console.log(s3); // Please visit Jeju and Jeju and Jeju!
+
+        s1 = "Please visit Seoul and seoul and SEOUL!";
+        let s4 = s1.replace("seoul", "jeju");
+        console.log(s4); // Please visit Seoul and jeju and SEOUL! -> 대소문자를 구분하므로 seoul만 바뀜.
+
+        // 정규식 활용
+        // i(insenstive, 민감하지 않은(대소문자 구분 없이))
+        let s5 = s1.replace(/SEOUL/i, "JEJU"); // Please visit JEJU and seoul and SEOUL! -> 대소문자 구분은 안했지만 맨처음 Seoul만 바뀜.
+        console.log(s5);
+        
+        // 정규식 활용
+        let s6 = s1.replace(/SEOUL/gi, "JEJU"); // gi를 ig로 바꿔써도 됨.
+        console.log(s6); // Please visit JEJU and JEJU and JEJU!
+
+        // 7. substring(): 문자열에서 특정 문자열을 추출함.
+        // 사용방법 1번: substring(시작 인덱스, 끝 인덱스): 끝 인덱스는 포함하지 않고 출력하므로 +1 해야함.
+        s = "Welcome to Javascript!";
+        s2 = s.substring(11, 21); // 11번째부터 20번째까지 추출
+        console.log(s2); // Javascript
+
+        // 사용방법 2번: substring(시작 인덱스): 시작 인덱스부터 끝까지 추출
+        s3 = s.substring(11);
+        console.log(s3);
+
+        // 8. slice(): 문자열에서 특정 문자열을 추출함.
+        // - 음수(-)를 사용하여 문자열의 뒤에서부터 접근할 수 있음.
+        // - substring() 함수에 음수(-)를 사용하여 뒤에서부터 접근하는 방법을 추가한 함수
+        // - 문자열이 길고, 뒤에서부터 추출하는 것이 빠를 때 사용하면 좋음.
+        // - 끝 인덱스는 포함하지 않고 출력하므로 +1 해야함.
+        s2 = s.slice(11, 21);
+        console.log(s2); // Javascript -> 11번부터 21 앞까지 (20 까지)
+        
+        s3 = s.slice(-11, -1);
+        console.log(s3); // Javascript -> -11부터 -1 앞까지 (-2 까지)
+        
+        s4 = s.slice(-11);
+        console.log(s4); // Javascript! -> -11부터 끝까지
+
+        // 9. substr(): 문자열에서 특정 문자열을 시작 인덱스부터 입력한 문자수만큼 추출
+        // 사용방법: substr(시작인덱스, 추출할 문자수)
+        s2 = s.substr(0, 7);
+        console.log(s2); // Welcome -> 0번부터 7글자 추출
+
+        s3 = s.substr(11, 10);
+        console.log(s3); // Javascript -> 11번부터 10글자 추출
+
+        // 10. split(): 문자열을 특정 구분자(seperator)를 기준으로 분리하여 문자열의 배열을 생성함.
+        let kbo = "한화,LG,롯데,KIA,KT,삼성,SSG,NC,두산,키움";
+        let baseball = kbo.split(",");
+        console.log(baseball); // (10), ['한화', 'LG', '롯데', 'KIA', 'KT', '삼성', 'SSG', 'NC', '두산', '키움']
+        console.log(typeof baseball); // object
+        baseball.forEach((v, i) => console.log(`${i+1}위 - ${v}`));
+
+        /*10번까지 중요!!*/
+
+        // 11. toLowerCase(): 모든 문자열을 소문자로 변경
+        s2 = s.toLowerCase();
+        console.log(s2); // welcome to javascript!
+
+        // 12. toUpperCase(): 모든 문자열을 대문자로 변경
+        s3 = s.toUpperCase();
+        console.log(s3); // WELCOME TO JAVASCRIPT!
+
+        // 13. concat(): 문자열을 연결
+        // concatenate, 연결시키다
+        let a = "Good", b = "Luck";
+        let c = a.concat(b); // let c = a + b; 로 써도 같은 결과
+        console.log(c); // GoodLuck
+
+        // 14. trim(): 문자열의 앞 뒤에 있는 공백을 제거
+        // trimLeft(), trimStart(): 문자열의 왼쪽 공백을 제거함.
+        // trimRight(), trimEnd(): 문자열의 오른쪽 공백을 제거함.
+        a = "     Good     Luck     ";
+        console.log(a + "♥"); // '     Good     Luck     ♥'
+
+        b = a.trim();
+        console.log(b + "♥"); // 'Good     Luck♥' -> 앞 뒤 공백만 제거
+
+        // b = a.trimLeft();
+        b = a.trimStart();
+        console.log(b + "♥"); // 'Good     Luck     ♥' -> 앞(왼쪽) 공백만 제거
+
+        // b = a.trimRight();
+        b = a.trimEnd();
+        console.log(b + "♥"); // '     Good     Luck♥' -> 뒤(오른쪽) 공백만 제거
+</script>
+</body>
+</html>

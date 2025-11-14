@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery DOM 04</title>
+    <style>
+        #container { width: 500px; margin: 20px auto; text-align: center;}
+        h3, button, img { margin-bottom: 50px;}
+        img { width: 200px;}
+        #btnLight { width: 100px; height: 40px; font-size: 1.1em; background-color: yellow;
+            border: 1px solid gray; border-radius: 5px; font-weight: 700; color: gray;}
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        // 문제) 버튼을 클릭했을 때, 점등과 소등이 이루어지는 프로그래밍을 작성하시오.
+        // Javascript와 jQuery의 방식으로 작성하시오.
+        // 버튼 1개 - 토글 버튼
+
+        // 1번 - Javascript
+        /*
+        document.addEventListener("DOMContentLoaded", () => {
+            let light = document.querySelector("#light");
+            let btnLight = document.querySelector("#btnLight");
+
+            // 버튼 클릭 이벤트
+            btnLight.addEventListener("click", () => {
+                if(btnLight.textContent == "점등") {
+                    light.src = "images/on.png";
+                    btnLight.textContent = "소등";
+                    btnLight.style.backgroundColor = "gray";
+                    btnLight.style.color = "yellow";
+                } else {
+                    light.src = "images/off.png";
+                    btnLight.textContent = "점등";
+                    btnLight.style.backgroundColor = "yellow";  
+                    btnLight.style.color = "gray";                  
+                }
+            });
+        });
+        */
+
+        // 2번 - jQuery
+        // 이벤트 함수 1번 방법 - click()
+        /*
+        $(document).ready(() => {
+            $("#btnLight").click(() => {
+                if($("#btnLight").text() == "점등") {
+                    $("#light").attr("src", "images/on.png");
+                    $("#btnLight").text("소등").css("backgroundColor", "gray").css("color", "yellow");
+                } else {
+                    $("#light").attr("src", "images/off.png");
+                    $("#btnLight").text("점등").css("backgroundColor", "yellow").css("color", "gray");
+                }
+            });
+        });
+        */
+
+        // 3번 - jQuery
+        // 이벤트 함수 2번 방법 - on() 함수 사용
+        // on(이벤트명, 익명함수) -> JS의 addEventListener 역할과 같음.
+        $(document).ready(() => {
+            $("#btnLight").on("click", () => {
+                if($("#btnLight").text() == "점등") {
+                    $("#light").attr("src", "images/on.png");
+                    $("#btnLight").text("소등").css("backgroundColor", "gray").css("color", "yellow");
+                } else {
+                    $("#light").attr("src", "images/off.png");
+                    $("#btnLight").text("점등").css("backgroundColor", "yellow").css("color", "gray");
+                }
+            });
+        });
+
+
+
+
+        /* 지나 풀이
+        $(document).ready(() => {
+            btnLight.addEventListener("click", () => {             풀이 => $("#btnLight").click(() => {
+                if(btnLight.textContent == "점등") {               풀이 => if($("#btnLight").text() == "점등") {
+                    $("#light").attr("src", "images/on.png");
+                    $("#btnLight").text("소등").css("backgroundColor", "gray").css("color", "yellow");
+                } else {
+                    $("#light").attr("src", "images/off.png");
+                    $("#btnLight").text("점등").css("backgroundColor", "yellow").css("color", "gray");                   
+                }
+            });
+        });
+        */
+    </script>
+</head>
+<body>
+    <div id="container">
+        <h3>전구의 점등과 소등</h3>
+        <img src="images/off.png" id="light">
+        <br><hr><br>
+        <button id="btnLight">점등</button>
+    </div>
+</body>
+</html>

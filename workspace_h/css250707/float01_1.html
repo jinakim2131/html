@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>float</title>
+    <style>
+        #container {
+            width: 1000px;
+            margin: 0 auto;
+        }
+        /* 상단 */
+        /* 1. 사이트 상단 타이틀과 메뉴를 직접 꾸미세요. (배경색: #f46075) */
+        /* 2. 본문의 각 제목 왼쪽 해당 아이콘을 삽입하시오. */
+        /* 3. 본문 오른쪽 강아지 3마리를 배치하시오. */
+        /* 중단 */
+        nav {
+            width: 1000px;
+            height: 200px;
+            background-color: #f46075;
+            color:#fff;
+            text-indent: 100px;
+            background-image: url("images/nav2.png");
+            background-repeat: no-repeat;
+            background-position: right;
+        }
+        article {
+            margin: 30px 0;
+        }
+        article > section {
+            width: 350px;
+            height: 350px;
+            border: 2px solid #ccc;
+            padding: 10px;
+            margin: 10px;
+            float: left;
+            /* display: inline-block; */
+        }
+        article > h2 {
+            text-align: left;
+        }
+        article > section > h3 {
+            margin-left: 5px;
+        }
+        article > section > p {
+            text-align: justify;
+            line-height: 2em;
+        }
+        #content1 {
+            background-color: rgba(255,0,0,0.3);
+            border: 2px dotted rgb(255,0,0);
+            /* background-color: #f00;
+            opacity: 0.5; 투명도/ 글씨도 흐려지므로 background-color 사용 */
+            background-image: url("images/house.png");
+            background-repeat: no-repeat;
+            background-position: top left;
+        }
+        #content2 {
+            background-color: rgba(0,255,0,0.3);
+            border: 2px dotted rgb(0,255,0);
+            background-image: url("images/dog-food.png");
+            background-repeat: no-repeat;
+            background-position: top left;
+        }
+        #content3 {
+            background-color: rgba(0,0,255,0.3);
+            border: 2px dotted rgb(0,0,255);
+            background-image: url("images/water.png");
+            background-repeat: no-repeat;
+            background-position: top left;
+        }
+        #content4 {
+            background-color: rgba(255,255,0,0.3);
+            border: 2px dotted rgb(255, 255, 0);
+            background-image: url("images/dog-tag.png");
+            background-repeat: no-repeat;
+            background-position: top left;
+        }
+        #dog {
+            background-repeat: no-repeat;
+            background-position: right;
+            border: 1px solid olive;
+        }
+        /* 하단 */
+        footer {
+            clear: both; /* 24행 float 속성(left로 기재해도 됨)을 없애주기 위해서! */
+            width: 96%;
+            height: 100px;
+            margin-left: 10px;
+            background-color: darkolivegreen;
+        }
+        footer > h3, footer > p {
+            color: #fff;
+            text-align: center;
+        }
+        footer > h3 {
+            line-height: 2.5em;
+        }
+        footer > p {
+            line-height: 0.5em;
+        }
+    </style>
+</head>
+<body>
+<div id="container">
+    <!-- 상단 -->
+    <header>
+        <!-- 상단 타이틀 -->
+        <div id="title">
+
+        </div>
+        <!-- 상단 메뉴 -->
+        <nav>
+            애완견 종류
+            입양하기
+            건강돌보기
+            더불어살기
+        </nav>
+    </header>
+    <!-- 본문 -->
+     <article>
+        <h2>강아지 용품 준비하기</h2>
+        <section id="content1">
+            <h3>강아지 집</h3>
+            <p>
+                강아지가 편히 쉴 수 있는 포근한 집이 필요합니다. 강아지의 집은 강아지가 다 큰 후에도 계속 쓸 수 있는 집으로 구입하세요.집을 구입하실 때는 박음질이 잘 되어 있는지, 세탁이 간편한 제품인지 꼭 확인하시고 고르시는 것이 좋습니다.
+            </p>
+        </section>
+        <section id="content2">
+            <h3>강아지 먹이</h3>
+            <p>
+               강아지의 먹이는 꼭 어린 강아지용으로 나와있는 사료를 선택하세요. 강아지들은 사람에 비해 성장속도가 8배정도 빠르답니다. 따라서 강아지에게는 성장속도에 맞는 사료를 급여하셔야 합니다. 사람이 먹는 음식을 먹게 되면 양념과 향신료에 입맛이 익숙해지고, 비만이 될 가능성이 매우 높아집니다. 강아지용 사료는 생후 12개월까지 급여하셔야 합니다. 
+            </p>
+        </section>
+        <section id="content3">
+            <h3>밥그릇, 물병</h3>
+            <p>
+                밥그릇은 쉽게 넘어지지 않도록 바닥이 넓은 것이 좋습니다.물병은 대롱이 달린 것으로 선택하세요. 밥그릇에 물을 주게 되면 입 주변에 털이 모두 젖기 때문에 비위생적이므로 대롱을 통해서 물을 먹을 수 있는 물병을 마련하시는 것이 좋습니다.  
+            </p>
+        </section>
+        <section id="content4">
+            <h3>이름표, 목줄</h3>
+            <p>
+                강아지를 잃어버릴 염려가 있으니 산책할 무렵이 되면 이름표를 꼭 목에 걸어주도록 하세요. 그리고 방울이 달린 목걸이를 하고자 하실 때는 신중하셔야 합니다. 움직일 때마다 방울이 딸랑 거리면 신경이 예민한 강아지들에게는 좋지 않은 영향을 끼칠 수 있기 때문입니다.  
+            </p>
+        </section>
+        <div id="dog">
+            <div id="d1"><img src="images/1.png"></div>
+            <div id="d2"><img src="images/2.png"></div>
+            <div id="d3"><img src="images/3.png"></div>
+        </div>
+     </article>
+     <!-- 바닥글 -->
+     <footer>
+        <h3>강사모</h3>
+        <p>모든 권리는 강사모에 있습니다.</p>
+     </footer>
+</div>
+</body>
+</html>

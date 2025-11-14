@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자바스크립트 출력 방법</title>
+    <script> 
+        // 내부 자바스크립트 1  -> 한 줄 주석
+        // 페이지 전체적으로 적용할 자바스크립트
+        // - 수업에서 주로 사용하는 방식
+        document.write("<h2>내부자바스크립트 파일입니다.</h2>");
+    </script>
+    <script src="js/print01.js"></script>
+</head>
+<body>
+    <script>
+        /* -> 여러 줄 주석
+        내부 자바스크립트 2 
+        - 해당 내용 바로 위에서 적용할 자바스크립트
+        */
+
+        // 출력방법 1 -> 웹페이지로 출력, 출력문 안에 태그를 인식하여 웹페이지로 반영
+        // 출력물 안에 태그를 인식하여 웹페이지로 반영
+        // 줄바꿈을 하지 않음. 빈 칸은 한 칸만 인식 -> 웹페이지의 특징
+        document.write("자바스크립트를 공부합니다.");
+        document.write("<h1>자바스크립트</h1>");
+        document.write("웹페이지로 출력합니다.<br>");
+        document.write("HTML5      /      CSS3&ensp;&ensp;&ensp;/웹프로그래밍");
+        document.write("Javascript");
+
+        // 출력방법 2 -> 콘솔로 출력
+        // - 자바스크립트의 문법 오류를 확인 -> 디버그(debug)를 확인
+        console.log("콘솔로 출력합니다.");
+        console.log(10 + 20);
+
+        // 출력방법 3 -> 알림창(경고창)으로 출력
+        // - 다음페이지로 이동하기 전에 알림(경고)을 주기 위해 사용
+        alert("알림창으로 출력합니다.");
+    </script>
+</body>
+</html>
